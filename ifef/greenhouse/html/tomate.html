@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tomate auswählen · Greenhouse Challenge</title>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="greenhouse.css">
+<link rel="stylesheet" href="tomate.css">
+<script type="module" src="tomate.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="../../index.html">✳ IF EF · Informatik</a><a href="../../../index.html">Alle Projekte</a></header>
+<main>
+<section class="hero">
+<p class="eyebrow">Greenhouse Challenge · Gemeinsame Übung</p>
+<h1>Welche Tomate kauft der Kunde?</h1>
+<p>Ein Kunde möchte Tomaten kaufen. Er kauft eine Tomate, wenn sie sehr rot oder perfekt rund ist. Hat sie Druckstellen, kauft er sie auf keinen Fall.</p>
+</section>
+<nav class="lessons" aria-label="Einheiten"><a href="operatoren.html">Operatoren</a> <a href="wahrheitstabellen.html">Wahrheitstabellen</a> <a href="tomate.html" aria-current="page">Übung Tomate</a></nav>
+<section class="panel">
+<h2>1. Legen Sie die Kaufregel</h2>
+<p>Ziehen Sie die Karten in das Regelfeld oder wählen Sie sie an, um sie anzuhängen. Ziehen Sie abgelegte Karten an eine andere Stelle oder wählen Sie sie an, um sie zu entfernen.</p>
+<div id="cards" class="tomato-cards" aria-label="Karten für Eingänge, Operatoren und Klammern"></div>
+<h3 id="rule-title">Regelfeld</h3>
+<div id="rule-area" class="tomato-cards tomato-rule" role="group" aria-labelledby="rule-title"></div>
+<div class="controls">
+<button id="check-rule" type="button">Kaufregel prüfen</button>
+<button id="clear-rule" class="secondary" type="button">Regelfeld leeren</button>
+</div>
+<p id="rule-feedback" role="status"></p>
+</section>
+<section class="panel">
+<h2>2. Füllen Sie die Wahrheitstabelle aus</h2>
+<p id="table-help">Tragen Sie in jeder Zeile <strong>1</strong> für „Der Kunde kauft die Tomate“ oder <strong>0</strong> für „Der Kunde kauft die Tomate nicht“ ein. Über das Fragezeichen können Sie sich die Situation ansehen.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Wahrheitstabelle zum Tomatenkauf">
+<table class="rule-table" aria-describedby="table-help">
+<caption>Ausgang für alle acht Eingangskombinationen</caption>
+<thead><tr><th scope="col">Situation</th><th scope="col"><abbr title="Sehr rot">R</abbr></th><th scope="col"><abbr title="Perfekt rund">K</abbr></th><th scope="col"><abbr title="Hat Druckstellen">D</abbr></th><th scope="col">Ausgang</th><th scope="col">Regelprüfung</th></tr></thead>
+<tbody id="tomato-rows"></tbody>
+</table>
+</div>
+<button id="check-table" type="button">Tabelle mit Kaufregel vergleichen</button>
+<p id="table-feedback" role="status"></p>
+</section>
+</main>
+<footer>Informatik · Einführungsphase NRW <span class="footer-legal">· <a href="../../../impressum.html">Impressum</a></span></footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+.tomato-cards { display: flex; flex-wrap: wrap; gap: .65rem; }
+.tomato-card {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-width: 4.25rem;
+  min-height: 4rem;
+  padding: .45rem .65rem;
+  border: 1px solid #8caba7;
+  background: #eaf4f0;
+  color: #145b55;
+  line-height: 1.2;
+  cursor: grab;
+}
+.tomato-card strong { font: 700 1.65rem/1.15 monospace; }
+.tomato-card small { font-size: .85rem; }
+.tomato-rule {
+  min-height: 5.5rem;
+  padding: .65rem;
+  border: 2px dashed #8caba7;
+  border-radius: 12px;
+}
+.tomato-rule:empty::before { content: "Karten hier ablegen"; align-self: center; color: #456461; }
+.tomato-rule .tomato-card { min-width: 2.75rem; }
+.tomato-rule.is-dragging { border-color: #126b64; background: #f0f8f5; }
+.tomato-cards button:active { cursor: grabbing; }
