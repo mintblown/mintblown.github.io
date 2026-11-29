@@ -1,0 +1,55 @@
+.materials-group { margin-block: 2rem; }
+.print-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+.print-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .3em;
+  width: 8rem;
+  height: 8rem;
+  border: 1px solid #21313c;
+  line-height: 1;
+  text-align: center;
+}
+.print-card--input { background: #80bee8; }
+.print-card--operator { background: #8fd197; }
+.print-card--not { background: #f29898; }
+.print-card--bracket { width: 4rem; background: #ffe270; }
+.print-card-symbol { font: 700 3rem/1 "DejaVu Sans", Arial, sans-serif; }
+.print-card-label { font-size: 1rem; font-weight: 700; }
+.print-card--input .print-card-label {
+  max-width: 90%;
+  font-size: .85rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+@page { size: A4 portrait; margin: 5mm; }
+
+@media print {
+  :root, body { background: white; }
+  .site-header, .hero, footer, .materials-group h2 { display: none; }
+  main { width: auto; max-width: none; margin: 0; padding: 0; }
+  .materials-group, .print-cards { display: contents; }
+  .print-card {
+    width: 20cm;
+    height: 20cm;
+    margin: 0 auto;
+    break-inside: avoid;
+    break-after: page;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .print-card--bracket { width: 10cm; }
+  .materials-group:last-child .print-card:last-child { break-after: auto; }
+  .print-card-symbol { font-size: 10cm; }
+  .print-card-label { font-size: 1.8cm; }
+  .print-card--input .print-card-label { font-size: 1.4cm; }
+}

@@ -7,7 +7,7 @@ export const systems = {
       ["Der Wassertank ist leer.", "Der Wassertank ist gefüllt."],
       ["Es gibt kein manuelles Startsignal.", "Jemand startet die Bewässerung manuell."]
     ],
-    brief: "Unter den Tomaten bröselt die Erde schon zwischen den Fingern. Das Beet braucht Wasser. Manchmal drückt die Gärtnerin den Startknopf auch bei feuchter Erde, etwa um frisch gesetzte Pflanzen anzugießen. Ein Blick in den Tank gehört in beiden Fällen dazu. Wenn er leer ist, würde die Pumpe trocken laufen.",
+    brief: "Unter den Tomaten bröselt die Erde schon zwischen den Fingern. Das Beet braucht Wasser. Manchmal startet die Gärtnerin die Bewässerung auch bei feuchter Erde manuell, etwa um frisch gesetzte Pflanzen anzugießen. Ein Blick in den Tank gehört in beiden Fällen dazu. Wenn er leer ist, würde die Pumpe trocken laufen und darf nicht gestartet werden.",
     expected: ([dry, tank, manual]) => Boolean(tank && (dry || manual))
   },
   air: {
@@ -18,7 +18,7 @@ export const systems = {
       ["Die Luft ist nicht zu feucht.", "Die Luft ist zu feucht."],
       ["Es gibt keinen Sturm.", "Draußen stürmt es."]
     ],
-    brief: "An sonnigen Tagen staut sich die Hitze unter dem Glas. An anderen Tagen ist es kühl, aber die Scheiben beschlagen, weil die Luft im Gewächshaus zu feucht ist. Ein offenes Fenster hilft in beiden Situationen. Bei Sturm können Böen ein offenes Fenster beschädigen. Dann muss es geschlossen bleiben.",
+    brief: "An sonnigen Tagen staut sich die Hitze unter dem Glas. An anderen Tagen ist es kühl und die Scheiben beschlagen, weil die Luft im Gewächshaus zu feucht ist. Ein offenes Fenster hilft in beiden Situationen. Bei Sturm können Böen ein offenes Fenster beschädigen. Dann muss es geschlossen bleiben.",
     expected: ([hot, humid, storm]) => Boolean((hot || humid) && !storm)
   },
   light: {
@@ -29,7 +29,7 @@ export const systems = {
       ["Die Beleuchtungszeit ist nicht freigegeben.", "Die Beleuchtungszeit ist freigegeben."],
       ["Der Energiesparmodus ist aus.", "Der Energiesparmodus ist an."]
     ],
-    brief: "An einem trüben Nachmittag fällt so wenig Licht auf die Tomaten, dass die Lampe aushelfen soll. Die Zeitschaltuhr gibt dafür bestimmte Stunden frei. Scheint in dieser Zeit doch genug Sonne durchs Dach, brauchen die Pflanzen kein zusätzliches Licht. Ist der Energiesparmodus eingeschaltet, bleibt die Lampe auch an einem dunklen Nachmittag aus.",
+    brief: "An einem trüben Nachmittag fällt so wenig Licht auf die Tomaten, dass die Lampe aushelfen soll. Die Zeitschaltuhr gibt dafür einen Zeitraum von 6 Uhr morgens bis 6 Uhr abends frei. Scheint in dieser Zeit doch genug Sonne durchs Dach, brauchen die Pflanzen kein zusätzliches Licht. Ist der Energiesparmodus eingeschaltet, bleibt die Lampe auch an einem dunklen Nachmittag aus.",
     expected: ([dark, allowed, saving]) => Boolean(dark && allowed && !saving)
   }
 };
@@ -44,7 +44,7 @@ const extensions = {
   water: {
     letter: "R", label: "Reservetank gefüllt",
     descriptions: ["Der Reservetank ist leer.", "Der Reservetank ist gefüllt."],
-    brief: "Heute ist der Haupttank leer, aber neben dem Beet steht ein gefüllter Reservetank, aus dem dieselbe Pumpe Wasser ziehen kann. Die Erde kann inzwischen trocken geworden sein. Die Gärtnerin kann auch wie bisher von Hand starten. Sind beide Tanks leer, würde die Pumpe trocken laufen.",
+    brief: "Heute ist der Haupttank leer, aber neben dem Beet steht ein gefüllter Reservetank, aus dem dieselbe Pumpe Wasser ziehen kann. Die Erde kann inzwischen trocken geworden sein. Die Gärtnerin kann die Bewässerung auch wie bisher manuell starten. Sind beide Tanks leer, würde die Pumpe trocken laufen und darf nicht gestartet werden.",
     expected: ([dry, tank, manual, reserve]) => Boolean((tank || reserve) && (dry || manual))
   },
   air: {
