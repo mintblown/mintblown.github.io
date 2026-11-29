@@ -1,5 +1,6 @@
 import {
-  systems, stages, combinations, compileRule, exportCode, importCode, tableOutput, seasonImpact
+  systems, extendedSystems, stages, combinations, extendedCombinations,
+  compileRule, exportCode, importCode, tableOutput, stageInputs, seasonImpact
 } from "./challenge-data.js";
 
 const $ = selector => document.querySelector(selector);
@@ -8,8 +9,16 @@ const greenhouse = $("#greenhouse");
 const experiment = $("#experiment");
 const season = $("#season");
 const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+const modes = {
+  base: { systems, combinations },
+  extended: { systems: extendedSystems, combinations: extendedCombinations }
+};
 const states = Object.fromEntries(keys.map(key => [key, {
-  source: "", choice: 0, answers: Array(8).fill(""), outputs: null, done: false, imported: false
+  mode: "base",
+  ...Object.fromEntries(Object.entries(modes).map(([mode, data]) => [mode, {
+    source: "", choice: 0, answers: Array(data.combinations.length).fill(""),
+    outputs: null, done: false, imported: false
+  }]))
 }]));
 let active = "water";
 let stageIndex = -1;
@@ -32,10 +41,11 @@ function showHouse(outputs, caption, growth = 0, fruitSize = 1, tank = true) {
 }
 
 function updateProgress() {
-  const completed = keys.filter(key => states[key].done);
+  const extendedCount = keys.filter(key => states[key].extended.done).length;
+  const completed = keys.filter(key => states[key].base.done || states[key].extended.done);
   tabs.at(-1).disabled = completed.length !== keys.length;
   $("#progress").textContent = completed.length === keys.length
-    ? "Alle Steuerungen übernommen. Die Simulation ist bereit."
+    ? "Alle Steuerungen übernommen, davon " + extendedCount + " mit Erweiterung. Die Simulation ist bereit."
     : completed.length + " von 3 Steuerungen übernommen.";
 }
 
@@ -82,14 +92,24 @@ tabs.forEach(tab => {
 });
 
 function showExperiment(key) {
-  const system = systems[key];
-  const state = states[key];
+  const department = states[key];
+  const mode = department.mode;
+  const state = department[mode];
+  const system = modes[mode].systems[key];
+  const cases = modes[mode].combinations;
   const inputs = Object.entries(system.inputs);
   const stageLabel = stage => "Tag " + stage.day + " · " + stage.name;
   const action = value => value ? "an" : "aus";
 
   experiment.innerHTML = `
     <h2>${system.name}</h2>
+    <div class="controls">
+      <label for="rule-mode">Aufgabe</label>
+      <select id="rule-mode">
+        <option value="base">Grundaufgabe · 3 Eingänge</option>
+        <option value="extended">Erweiterung · 4 Eingänge</option>
+      </select>
+    </div>
     <p>${system.brief}</p>
     <div class="scenario">
       <label for="case">Situation aus der Saison</label>
@@ -103,7 +123,7 @@ function showExperiment(key) {
       <thead><tr><th scope="col"><span class="visually-hidden">Situation</span></th>
         ${inputs.map(([letter, label]) => '<th scope="col"><abbr title="' + label + '">' + letter + '</abbr></th>').join("")}
         <th scope="col">Ausgang</th><th scope="col">Regelprüfung</th></tr></thead>
-      <tbody id="rule-rows">${combinations.map((values, index) => {
+      <tbody id="rule-rows">${cases.map((values, index) => {
         const combination = values.join("");
         const tooltip = "row-situation-" + index;
         const description = values.map((value, input) => system.descriptions[input][value]).join(" ");
@@ -137,7 +157,7 @@ function showExperiment(key) {
           <button id="copy-code" class="secondary" type="button">Code kopieren</button>
         </div>
         <p id="copy-status" role="status"></p>
-        <p>Der Buchstabe vor dem Doppelpunkt kennzeichnet die Steuerung. Danach folgt Ihre Regel mit &amp; für UND, | für ODER und ! für NICHT.</p>
+        <p>Der Buchstabe vor dem Doppelpunkt kennzeichnet die Steuerung. Ein Plus steht für die Erweiterung. Danach folgt Ihre Regel mit &amp; für UND, | für ODER und ! für NICHT.</p>
       </div>
     </div>
     <details class="import-box">
@@ -156,10 +176,17 @@ function showExperiment(key) {
   rule.value = state.source;
   scenario.value = state.choice;
   const rows = Array.from($("#rule-rows").rows);
+  const modeSelector = $("#rule-mode");
+  modeSelector.value = mode;
+  modeSelector.addEventListener("change", () => {
+    department.mode = modeSelector.value;
+    showExperiment(key);
+    $("#rule-mode").focus();
+  });
 
   function showScenario() {
     const stage = stages[state.choice];
-    const values = stage[key];
+    const values = stageInputs(stage, key, mode === "extended");
     $("#case-description").textContent = stage.event;
     $("#sensors").innerHTML = inputs.map(([letter, label], index) =>
       '<div class="choice"><span>' + letter + " · " + label + '</span><strong>' + values[index] + "</strong></div>"
@@ -177,7 +204,7 @@ function showExperiment(key) {
     const output = tableOutput(state.outputs, values);
     $("#case-result").textContent = system.device + " laut Regel " + action(output) +
       ". Laut Anforderung " + action(system.expected(values)) + ".";
-    showHouse({ [key]: output }, stageLabel(stage), 0, 1, Boolean(stage.water[1]));
+    showHouse({ [key]: output }, stageLabel(stage), 0, 1, Boolean(stage.water[1] || stage.extra?.water));
   }
 
   function showTable() {
@@ -190,7 +217,7 @@ function showExperiment(key) {
         return;
       }
       const output = state.outputs[index];
-      const correct = system.expected(combinations[index]) === output;
+      const correct = system.expected(cases[index]) === output;
       if (correct) matches += 1;
       const value = String(Number(output));
       const answer = state.answers[index];
@@ -199,8 +226,8 @@ function showExperiment(key) {
     });
     if (!state.outputs) return;
     result.textContent = (state.imported ? "Code übernommen. " : state.done ? "Steuerung übernommen. " : "") +
-      matches + " von 8 Ausgängen Ihrer Regel erfüllen die Anforderungen." +
-      (matches < 8 ? " Prüfen Sie die Abweichungen oder untersuchen Sie deren Folgen in der Simulation." : "");
+      matches + " von " + cases.length + " Ausgängen Ihrer Regel erfüllen die Anforderungen." +
+      (matches < cases.length ? " Prüfen Sie die Abweichungen oder untersuchen Sie deren Folgen in der Simulation." : "");
     $("#complete").hidden = state.done;
     $("#transfer").hidden = !state.done;
     $("#transfer-code").value = state.done ? exportCode(system, state.source) : "";
@@ -245,7 +272,7 @@ function showExperiment(key) {
     event.preventDefault();
     try {
       const evaluate = compileRule(state.source, Object.keys(system.inputs));
-      updateOutputs(combinations.map(evaluate), false);
+      updateOutputs(cases.map(evaluate), false);
     } catch (error) {
       result.textContent = error.message;
     }
@@ -253,6 +280,7 @@ function showExperiment(key) {
 
   $("#complete").addEventListener("click", () => {
     state.done = true;
+    resetSeason();
     showTable();
     updateProgress();
     $("#transfer-code").focus();
@@ -276,12 +304,19 @@ function showExperiment(key) {
     const field = $("#incoming-code");
     const status = $("#import-status");
     try {
-      const expression = importCode(system, field.value);
-      const evaluate = compileRule(expression, Object.keys(system.inputs));
-      rule.value = state.source = expression;
-      field.value = "";
-      updateOutputs(combinations.map(evaluate), true, true);
-      status.textContent = "Code übernommen. Regel und Wahrheitstabelle sind oben sichtbar.";
+      const incomingMode = /^[a-z]\+:/i.test(field.value.trim()) ? "extended" : "base";
+      const { systems: incomingSystems, combinations: incomingCases } = modes[incomingMode];
+      const incomingSystem = incomingSystems[key];
+      const expression = importCode(incomingSystem, field.value);
+      const evaluate = compileRule(expression, Object.keys(incomingSystem.inputs));
+      Object.assign(department[incomingMode], {
+        source: expression, outputs: incomingCases.map(evaluate), done: true, imported: true
+      });
+      department.mode = incomingMode;
+      resetSeason();
+      updateProgress();
+      showExperiment(key);
+      $("#transfer-code").focus();
     } catch (error) {
       status.textContent = error.message;
     }
@@ -320,7 +355,12 @@ function advance() {
   }
 
   const stage = stages[++stageIndex];
-  seasonOutputs = Object.fromEntries(keys.map(key => [key, tableOutput(states[key].outputs, stage[key])]));
+  seasonOutputs = Object.fromEntries(keys.map(key => {
+    const department = states[key];
+    const extended = department.extended.done;
+    const state = extended ? department.extended : department.base;
+    return [key, tableOutput(state.outputs, stageInputs(stage, key, extended))];
+  }));
   const effects = seasonImpact(stage, seasonOutputs);
   scores = scores.map((value, index) =>
     Math.max(0, value - effects.reduce((loss, [, penalties]) => loss + penalties[index], 0))
@@ -340,7 +380,7 @@ function advance() {
 function showSeasonHouse() {
   const stage = stages[stageIndex];
   showHouse(seasonOutputs, stage.name + " · Tag " + stage.day, stageIndex,
-    0.65 + scores[0] / 285, Boolean(stage.water[1]));
+    0.65 + scores[0] / 285, Boolean(stage.water[1] || stage.extra?.water));
 }
 
 function scheduleAdvance() {

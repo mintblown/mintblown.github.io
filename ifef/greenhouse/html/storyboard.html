@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyboard · Greenhouse Challenge</title>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="greenhouse.css">
+<link rel="stylesheet" href="storyboard.css">
+<script type="module" src="storyboard.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="../../index.html">✳ IF EF · Informatik</a><a href="../../../index.html">Alle Projekte</a></header>
+<main class="storyboard-page">
+<section class="hero">
+<p class="eyebrow">Greenhouse Challenge · Lehrkraftmaterial</p>
+<h1>Storyboard fürs Gewächshaus</h1>
+<p>Übersicht für die Lehrkraft mit den acht Eingangskombinationen je Abteilung, den modellhaften Schaltregeln und Vorschlägen zur Differenzierung.</p>
+</section>
+<nav class="lessons" aria-label="Gewächshaus-Challenge">
+<a href="#light">Beleuchtung</a>
+<a href="#water">Bewässerung</a>
+<a href="#air">Belüftung</a>
+<a href="challenge.html">Zur Challenge</a>
+</nav>
+<section class="panel" id="light" aria-labelledby="light-title">
+<h2 id="light-title">Beleuchtung</h2>
+</section>
+<section class="panel" id="water" aria-labelledby="water-title">
+<h2 id="water-title">Bewässerung</h2>
+</section>
+<section class="panel" id="air" aria-labelledby="air-title">
+<h2 id="air-title">Belüftung</h2>
+</section>
+<section class="panel" aria-labelledby="extension-title">
+<h2 id="extension-title">Zusatzaufträge für schnelle Gruppen</h2>
+<p>Jede Abteilung erhält genau einen zusätzlichen Eingang. Der bisherige Ausgang steuert weiterhin dasselbe Gerät. Die Gruppen können daraus eine Regel als Satz und als logischen Ausdruck formulieren. Die Modelllösungen und Prüfszenen zeigen, wie die optionalen Erweiterungen in der Simulation wirken.</p>
+
+<h3>Beleuchtung · Licht nachholen</h3>
+<p>Nach einem trüben Tag kann die Gärtnerin die Beleuchtung für kurze Zeit zusätzlich freigeben. Der neue Eingang <code>N</code> bedeutet „Nachbeleuchtung freigegeben“. Der einzige Ausgang bleibt die Lampe. Sie leuchtet weiterhin nur bei Dunkelheit und ausgeschaltetem Energiesparmodus.</p>
+<p><strong>Gesamtausdruck für die Lampe</strong> <code>D ∧ (Z ∨ N) ∧ ¬E</code>.</p>
+<p><strong>Prüfszene:</strong> An Tag 12 ist es am Ende eines trüben Tages zu dunkel, die normale Zeitfreigabe ist aus und der Energiesparmodus ist inaktiv. Die Zusatzfreigabe ist wahr. In der Simulation vermeidet die Nachbeleuchtung einen Abzug für Lichtmangel.</p>
+
+<h3>Bewässerung · Wasser aus dem Reservetank</h3>
+<p>Der neue Eingang <code>R</code> bedeutet „Reservetank gefüllt“. Im Modell kann die Pumpe über einen festen Zulauf Wasser aus beiden Tanks beziehen. Der einzige Ausgang bleibt die Pumpe. Sind beide Tanks leer, bleibt sie aus.</p>
+<p><strong>Gesamtausdruck für die Pumpe</strong> <code>(W ∨ R) ∧ (T ∨ M)</code>.</p>
+<p><strong>Prüfszene:</strong> An Tag 12 ist die Erde trocken und der Haupttank leer. Mit gefülltem Reservetank läuft die Pumpe. In der Simulation entfällt dadurch der Abzug für Trockenstress.</p>
+
+<h3>Belüftung · Nasse Blätter trocknen</h3>
+<p>Der neue Eingang <code>B</code> bedeutet „Blätter sind nass“. Nach einer kühlen Nacht kann sich noch Wasser auf den Blättern befinden, obwohl die Luft inzwischen weniger feucht ist. Der einzige Ausgang bleibt das Lüftungsfenster. Nasse Blätter sind ein weiterer Anlass zum Öffnen. Bei Sturm bleibt das Fenster geschlossen.</p>
+<p><strong>Gesamtausdruck für das Lüftungsfenster</strong> <code>(H ∨ F ∨ B) ∧ ¬S</code>.</p>
+<p><strong>Prüfszene:</strong> An Tag 54 ist es an einem windstillen Morgen weder zu heiß noch zu feucht, aber die Blätter sind nass. Die neue Regel öffnet das Fenster. In der Simulation trocknen die Blätter dadurch schneller und der Abzug bei der Konsistenz für anhaltende Blattnässe entfällt.</p>
+</section>
+</main>
+<footer>Informatik · Einführungsphase NRW <span class="footer-legal">· <a href="../../../impressum.html">Impressum</a></span></footer>
+</body>
+</html>
