@@ -150,6 +150,23 @@ table caption { text-align: left; font-weight: 700; }
 .rule-entry { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .rule-entry input { width: min(100%, 19rem); flex: auto; min-width: 0; }
 .scenario { margin: 16px 0; }
+.input-key {
+  display: grid;
+  gap: .65rem;
+  padding: .75rem 1rem;
+  border-radius: 12px;
+  background: #eaf4f0;
+}
+.input-key dt { font-weight: 700; }
+.input-key dt code {
+  display: inline-block;
+  min-width: 1.65em;
+  border-radius: 5px;
+  background: #126b64;
+  color: white;
+  text-align: center;
+}
+.input-key dd { margin: .2rem 0 0; }
 .scenario select { display: block; width: 100%; margin-top: 5px; }
 .harvest { display: grid; grid-template-columns: minmax(50px, .35fr) 1fr; gap: 12px; align-items: center; }
 #fruit {
@@ -210,3 +227,6 @@ table caption { text-align: left; font-weight: 700; }
 .situation-help:focus + .situation-tooltip { visibility: visible; }
 #table-help { font-size: .875rem; }
 #rule-form { margin-top: 20px; }
+.extra-rules { margin-top: 20px; }
+#extra-form button[type="submit"] { margin-top: 10px; }
+#extra-code { font-family: monospace; }

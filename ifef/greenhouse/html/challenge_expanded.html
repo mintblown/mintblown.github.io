@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenhouse Challenge · Extraregeln</title>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="greenhouse.css">
+<script type="module" src="challenge.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="../../index.html">✳ IF EF · Informatik</a><a href="../../../index.html">Alle Projekte</a></header>
+<main class="challenge-page" data-extra-rules>
+<section class="hero">
+<p class="eyebrow">Greenhouse Challenge · IF EF</p>
+<h1>Greenhouse Challenge</h1>
+<p>Die Erde ist trocken, der Wassertank ist leer und die Pumpe läuft trotzdem. Entwickeln Sie im Gruppenpuzzle drei Regeln, die solche Fehler verhindern.</p>
+</section>
+<nav class="lessons" aria-label="Einheiten"><a href="operatoren.html">Operatoren</a> <a href="wahrheitstabellen.html">Wahrheitstabellen</a> <a href="challenge_expanded.html" aria-current="page">Challenge</a></nav>
+<section class="panel guide">
+<h2>Arbeitsauftrag</h2>
+<h3>In der Expertengruppe</h3>
+<ol>
+<li><strong>Eingänge und Ausgang klären.</strong> Öffnen Sie den Tab Ihrer Abteilung. Lesen Sie den Einleitungstext und klären Sie, wofür die drei Eingangssymbole stehen. Die Werte 0 und 1 bedeuten falsch und wahr.</li>
+<li><strong>Wahrheitstabelle ausfüllen.</strong> Entscheiden Sie für jede der acht Eingangskombinationen, ob das Gerät an oder aus sein soll. Tragen Sie den jeweiligen Ausgang ein.</li>
+<li><strong>Grundregel prüfen.</strong> Formulieren Sie einen logischen Ausdruck für Ihre Schaltregel. Prüfen Sie ihn mit der Wahrheitstabelle, übernehmen Sie die Steuerung und notieren Sie den Code.</li>
+<li><strong>Grundregel mit dem analogen Material dokumentieren.</strong> Halten Sie Ihre Schaltregel als Satz und als logischen Ausdruck fest. Notieren Sie die Bedeutung der Eingangssymbole und begründen Sie die Regel an einer Situation aus der Tabelle. Bringen Sie die Dokumentation in Ihre Stammgruppe mit.</li>
+<li><strong>Erweiterung bearbeiten (optional).</strong> Öffnen Sie anschließend „Extraregeln“. Lesen Sie das Zusatzszenario, verknüpfen Sie das neue Eingangssymbol mit Ihrer bisherigen Regel im eigenen Regelfeld und übernehmen Sie die Extraregel. Notieren Sie ihren Code.</li>
+</ol>
+<h3>Zurück in der Stammgruppe</h3>
+<ol>
+<li><strong>Regeln vorstellen.</strong> Erklären Sie einander die Schaltregeln Ihrer Abteilungen anhand der analogen Dokumentation.</li>
+<li><strong>Steuerungen zusammenführen.</strong> Geben Sie an einem gemeinsamen Rechner in jedem Abteilungstab den Code der Expertengruppe ein. Wenn eine Gruppe eine Extraregel fertiggestellt hat, verwenden Sie für diese Abteilung den Code der Erweiterung.</li>
+<li><strong>Saison simulieren und auswerten.</strong> Starten Sie die Simulation. Beobachten Sie die Steuerungen im Saisonverlauf und halten Sie fest, wie sich ihre Entscheidungen auf die Ernte auswirken.</li>
+</ol>
+</section>
+<div class="lab">
+<section class="panel scene-card" aria-labelledby="scene-title">
+<h2 id="scene-title">Tomatengewächshaus</h2>
+<div class="greenhouse" id="greenhouse" aria-hidden="true">
+<img src="gewaechshaus.webp" alt="" width="1050" height="700">
+<div class="lamp"></div><div class="air">≋ ≋</div>
+<div class="rain"><i></i><i></i><i></i></div>
+<div class="plants"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+</div>
+<ul class="devices" id="devices" aria-label="Gerätezustände"></ul>
+<p id="scene-caption"></p>
+</section>
+<section class="panel workbench" aria-label="Steuerungen und Saison">
+<div class="tab-bar" role="tablist" aria-label="Gewächshaussteuerung">
+<button type="button" id="tab-water" role="tab" aria-controls="experiment" aria-selected="true">Bewässerung</button>
+<button type="button" id="tab-air" role="tab" aria-controls="experiment" aria-selected="false" tabindex="-1">Belüftung</button>
+<button type="button" id="tab-light" role="tab" aria-controls="experiment" aria-selected="false" tabindex="-1">Beleuchtung</button>
+<button type="button" id="tab-season" role="tab" aria-controls="season" aria-selected="false" tabindex="-1" disabled>Simulation</button>
+</div>
+<p id="progress" class="progress" role="status"></p>
+<div id="experiment" role="tabpanel" aria-labelledby="tab-water"></div>
+<div id="season" role="tabpanel" aria-labelledby="tab-season" hidden>
+<h2>Von der Pflanzung bis zur Ernte</h2>
+<p>Die Steuerungen reagieren auf wechselnde Bedingungen. Beobachten Sie pro Station, welche Geräte laufen und wo die Pflanzen Stress haben.</p>
+<div class="controls">
+<button type="button" id="start-season">Simulation starten</button>
+<button type="button" class="secondary" id="next-stage" disabled>Nächste Station</button>
+</div>
+<ol class="timeline" id="timeline" aria-label="Saisonverlauf"></ol>
+<div id="stage" aria-live="polite"></div>
+<div id="harvest" hidden>
+<h3>Ihre Tomatenernte</h3>
+<div class="harvest"><div id="fruit" aria-hidden="true">🍅</div><dl id="kpis"></dl></div>
+<p>Die Prozentwerte sind vereinfachte Modellwerte. Sie ergeben sich aus den ausgelösten Geräten und den Stresssituationen im Saisonverlauf.</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer>Informatik · Einführungsphase NRW <span class="footer-legal">· <a href="../../../impressum.html">Impressum</a></span></footer>
+</body>
+</html>

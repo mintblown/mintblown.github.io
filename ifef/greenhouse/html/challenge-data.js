@@ -7,7 +7,7 @@ export const systems = {
       ["Der Wassertank ist leer.", "Der Wassertank ist gefüllt."],
       ["Es gibt kein manuelles Startsignal.", "Jemand startet die Bewässerung manuell."]
     ],
-    brief: "Ein leerer Tank sperrt die Pumpe. Bei Wasser im Tank reichen trockene Erde oder ein manueller Start jeweils als Auslöser.",
+    brief: "Unter den Tomaten bröselt die Erde schon zwischen den Fingern. Das Beet braucht Wasser. Manchmal drückt die Gärtnerin den Startknopf auch bei feuchter Erde, etwa um frisch gesetzte Pflanzen anzugießen. Ein Blick in den Tank gehört in beiden Fällen dazu. Wenn er leer ist, würde die Pumpe trocken laufen.",
     expected: ([dry, tank, manual]) => Boolean(tank && (dry || manual))
   },
   air: {
@@ -18,7 +18,7 @@ export const systems = {
       ["Die Luft ist nicht zu feucht.", "Die Luft ist zu feucht."],
       ["Es gibt keinen Sturm.", "Draußen stürmt es."]
     ],
-    brief: "Bei Sturm muss die Lüftung geschlossen bleiben. Sonst soll sie bei Hitze oder hoher Luftfeuchtigkeit öffnen.",
+    brief: "An sonnigen Tagen staut sich die Hitze unter dem Glas. An anderen Tagen ist es kühl, aber die Scheiben beschlagen, weil die Luft im Gewächshaus zu feucht ist. Ein offenes Fenster hilft in beiden Situationen. Bei Sturm können Böen ein offenes Fenster beschädigen. Dann muss es geschlossen bleiben.",
     expected: ([hot, humid, storm]) => Boolean((hot || humid) && !storm)
   },
   light: {
@@ -29,7 +29,7 @@ export const systems = {
       ["Die Beleuchtungszeit ist nicht freigegeben.", "Die Beleuchtungszeit ist freigegeben."],
       ["Der Energiesparmodus ist aus.", "Der Energiesparmodus ist an."]
     ],
-    brief: "Die Lampe soll bei Dunkelheit in der freigegebenen Zeit leuchten. Der Energiesparmodus hat Vorrang und hält die Lampe aus.",
+    brief: "An einem trüben Nachmittag fällt so wenig Licht auf die Tomaten, dass die Lampe aushelfen soll. Die Zeitschaltuhr gibt dafür bestimmte Stunden frei. Scheint in dieser Zeit doch genug Sonne durchs Dach, brauchen die Pflanzen kein zusätzliches Licht. Ist der Energiesparmodus eingeschaltet, bleibt die Lampe auch an einem dunklen Nachmittag aus.",
     expected: ([dark, allowed, saving]) => Boolean(dark && allowed && !saving)
   }
 };
@@ -44,19 +44,19 @@ const extensions = {
   water: {
     letter: "R", label: "Reservetank gefüllt",
     descriptions: ["Der Reservetank ist leer.", "Der Reservetank ist gefüllt."],
-    brief: "Die Pumpe kann Wasser aus dem Haupttank oder dem Reservetank beziehen. Bei verfügbarem Wasser reichen trockene Erde oder ein manueller Start jeweils als Auslöser.",
+    brief: "Heute ist der Haupttank leer, aber neben dem Beet steht ein gefüllter Reservetank, aus dem dieselbe Pumpe Wasser ziehen kann. Die Erde kann inzwischen trocken geworden sein. Die Gärtnerin kann auch wie bisher von Hand starten. Sind beide Tanks leer, würde die Pumpe trocken laufen.",
     expected: ([dry, tank, manual, reserve]) => Boolean((tank || reserve) && (dry || manual))
   },
   air: {
     letter: "B", label: "Blätter nass",
     descriptions: ["Die Blätter sind trocken.", "Die Blätter sind nass."],
-    brief: "Bei Sturm bleibt das Fenster geschlossen. Ohne Sturm soll es bei Hitze, zu feuchter Luft oder nassen Blättern öffnen.",
+    brief: "Am Morgen hängen noch Tropfen an den Tomatenblättern, obwohl es im Gewächshaus inzwischen weder zu heiß noch zu feucht ist. Durch das offene Fenster können die Blätter schneller trocknen. Auch bei Hitze oder zu feuchter Luft hilft frische Luft. Bei Sturm muss das Fenster vor den Böen geschützt bleiben und bleibt geschlossen.",
     expected: ([hot, humid, storm, wetLeaves]) => Boolean((hot || humid || wetLeaves) && !storm)
   },
   light: {
     letter: "N", label: "Nachbeleuchtung freigegeben",
     descriptions: ["Die Nachbeleuchtung ist nicht freigegeben.", "Die Nachbeleuchtung ist freigegeben."],
-    brief: "Bei Dunkelheit reicht die normale Zeitfreigabe oder die Freigabe zur Nachbeleuchtung. Der Energiesparmodus hat in beiden Fällen Vorrang.",
+    brief: "Nach einem sehr trüben Tag ist die normale Beleuchtungszeit schon vorbei, doch die Tomaten haben wenig Licht bekommen. Die Gärtnerin kann dann noch eine kurze Nachbeleuchtung freigeben. Wird es vorher wieder hell genug, brauchen die Pflanzen die Lampe nicht. Im Energiesparmodus bleibt sie auch mit einer Freigabe aus.",
     expected: ([dark, allowed, saving, extraLight]) => Boolean(dark && (allowed || extraLight) && !saving)
   }
 };
@@ -98,6 +98,7 @@ export const stages = [
   { day: 1, name: "Pflanzung", event: "Trockene Erde und ein frisch gefüllter Tank. Draußen ist es bewölkt.",
     water: [1, 1, 0], air: [0, 0, 0], light: [1, 1, 0] },
   { day: 12, name: "Anwachsen", event: "Nach einem trüben Tag steht feuchte Luft im Gewächshaus. Die Erde ist trocken und der Haupttank leer. Wasser ist im Reservetank. Die normale Beleuchtungszeit ist vorbei, die Nachbeleuchtung ist freigegeben.",
+    baseEvent: "Nachts steht feuchte Luft im Gewächshaus. Die Erde ist trocken, der Haupttank ist leer und die normale Beleuchtungszeit ist vorbei.",
     extra: { water: 1, light: 1 },
     water: [1, 0, 0], air: [0, 1, 0], light: [1, 0, 0] },
   { day: 26, name: "Blüte", event: "Die Pflanzen blühen an einem heißen, sonnigen Tag.",
@@ -105,6 +106,7 @@ export const stages = [
   { day: 39, name: "Fruchtansatz", event: "Ein Sturm zieht auf. Die Luft ist feucht und die Sonne verschwindet hinter Wolken.",
     water: [0, 1, 0], air: [0, 1, 1], light: [1, 1, 0] },
   { day: 54, name: "Reifung", event: "An einem trüben, windstillen Morgen sind die Blätter noch nass, obwohl die Luftfeuchtigkeit wieder im normalen Bereich liegt. Es wird manuell nachgegossen. Der Energiesparmodus ist aktiv.",
+    baseEvent: "An einem trüben Tag wird manuell nachgegossen. Der Energiesparmodus ist aktiv.",
     extra: { air: 1 },
     water: [0, 1, 1], air: [0, 0, 0], light: [1, 1, 1] },
   { day: 70, name: "Ernte", event: "Bei trockenem Boden und warmem Wetter werden die reifen Tomaten geerntet.",

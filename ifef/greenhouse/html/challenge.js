@@ -6,12 +6,18 @@ import {
 const $ = selector => document.querySelector(selector);
 const keys = Object.keys(systems);
 const greenhouse = $("#greenhouse");
+const separateExtraRules = Boolean($("[data-extra-rules]"));
 const experiment = $("#experiment");
 const season = $("#season");
 const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
 const modes = {
   base: { systems, combinations },
   extended: { systems: extendedSystems, combinations: extendedCombinations }
+};
+const extraScenarios = {
+  water: "An Tag 12 ist die Erde trocken und der Haupttank leer. Im Reservetank ist noch Wasser. Die Pumpe kann aus beiden Tanks Wasser beziehen.",
+  air: "An Tag 54 sind die Blätter nach einer kühlen Nacht noch nass. Es ist weder zu heiß noch zu feucht, und es stürmt nicht. Das Fenster soll sich öffnen, damit die Blätter trocknen können. Bei Sturm bleibt es geschlossen.",
+  light: "An Tag 12 ist es nach einem trüben Tag zu dunkel, und die normale Beleuchtungszeit ist vorbei. Die Gärtnerin gibt die Nachbeleuchtung frei. Der Energiesparmodus hat weiterhin Vorrang."
 };
 const states = Object.fromEntries(keys.map(key => [key, {
   mode: "base",
@@ -91,26 +97,46 @@ tabs.forEach(tab => {
   });
 });
 
+function evaluateExtraRule(system, source) {
+  const evaluate = compileRule(source, Object.keys(system.inputs));
+  const outputs = extendedCombinations.map(evaluate);
+  if (extendedCombinations.some((values, index) => outputs[index] !== system.expected(values))) {
+    throw new Error("Die Extraregel passt noch nicht zu allen Situationen. Prüfen Sie, wann der neue Eingang den Ausgang ändern soll und welche Bedingungen weiterhin gelten.");
+  }
+  return outputs;
+}
+
 function showExperiment(key) {
   const department = states[key];
-  const mode = department.mode;
+  const mode = separateExtraRules ? "base" : department.mode;
   const state = department[mode];
   const system = modes[mode].systems[key];
   const cases = modes[mode].combinations;
   const inputs = Object.entries(system.inputs);
   const stageLabel = stage => "Tag " + stage.day + " · " + stage.name;
   const action = value => value ? "an" : "aus";
+  const extraSystem = extendedSystems[key];
+  const extraInput = Object.keys(extraSystem.inputs).at(-1);
+  const extra = department.extended;
 
   experiment.innerHTML = `
     <h2>${system.name}</h2>
+    ${separateExtraRules ? "" : `
     <div class="controls">
       <label for="rule-mode">Aufgabe</label>
       <select id="rule-mode">
         <option value="base">Grundaufgabe · 3 Eingänge</option>
         <option value="extended">Erweiterung · 4 Eingänge</option>
       </select>
-    </div>
+    </div>`}
     <p>${system.brief}</p>
+    <dl class="input-key" aria-label="Bedeutung der Eingangssymbole">
+      ${inputs.map(([letter, label], index) => `
+        <div>
+          <dt><code>${letter}</code> ${label}</dt>
+          <dd><strong>1 (wahr)</strong> ${system.descriptions[index][1]} <strong>0 (falsch)</strong> ${system.descriptions[index][0]}</dd>
+        </div>`).join("")}
+    </dl>
     <div class="scenario">
       <label for="case">Situation aus der Saison</label>
       <select id="case">${stages.map((stage, index) => '<option value="' + index + '">' + stageLabel(stage) + '</option>').join("")}</select>
@@ -160,6 +186,29 @@ function showExperiment(key) {
         <p>Der Buchstabe vor dem Doppelpunkt kennzeichnet die Steuerung. Ein Plus steht für die Erweiterung. Danach folgt Ihre Regel mit &amp; für UND, | für ODER und ! für NICHT.</p>
       </div>
     </div>
+    ${separateExtraRules ? `
+    <div class="extra-rules">
+      <button id="extra-toggle" type="button" class="secondary" aria-expanded="false" aria-controls="extra-rules">Extraregeln</button>
+      <section id="extra-rules" aria-label="Extraregeln" hidden>
+        <p>${extraScenarios[key]}</p>
+        <p>Zusätzlicher Eingang <strong><code>${extraInput}</code> · ${extraSystem.inputs[extraInput]}</strong>. Verknüpfen Sie dieses Symbol mit den bisherigen Eingängen in Ihrer Regel.</p>
+        <form id="extra-form">
+          <label for="extra-rule">Erweiterte Regel</label>
+          <div class="rule-entry">
+            <input id="extra-rule" type="text" maxlength="140" spellcheck="false" autocomplete="off" required>
+            <div class="symbols" aria-label="Zeichen einfügen">
+              ${["¬", "∧", "∨", "(", ")"].map(symbol => '<button class="secondary" type="button" data-symbol="' + symbol + '">' + symbol + '</button>').join("")}
+            </div>
+          </div>
+          <button type="submit">Extraregel prüfen und übernehmen</button>
+        </form>
+        <p id="extra-status" role="status"></p>
+        <div id="extra-transfer" hidden>
+          <label for="extra-code">Code der Extraregel</label>
+          <input id="extra-code" type="text" readonly>
+        </div>
+      </section>
+    </div>` : ""}
     <details class="import-box">
       <summary>Code einer Expertengruppe übernehmen</summary>
       <form id="import-form">
@@ -177,17 +226,70 @@ function showExperiment(key) {
   scenario.value = state.choice;
   const rows = Array.from($("#rule-rows").rows);
   const modeSelector = $("#rule-mode");
-  modeSelector.value = mode;
-  modeSelector.addEventListener("change", () => {
-    department.mode = modeSelector.value;
-    showExperiment(key);
-    $("#rule-mode").focus();
-  });
+  if (modeSelector) {
+    modeSelector.value = mode;
+    modeSelector.addEventListener("change", () => {
+      department.mode = modeSelector.value;
+      showExperiment(key);
+      $("#rule-mode").focus();
+    });
+  }
+
+  if (separateExtraRules) {
+    const toggle = $("#extra-toggle");
+    const panel = $("#extra-rules");
+    const extraRule = $("#extra-rule");
+    const status = $("#extra-status");
+    const transfer = $("#extra-transfer");
+    const code = $("#extra-code");
+    extraRule.value = extra.source || state.source;
+    panel.hidden = !department.extraOpen;
+    toggle.setAttribute("aria-expanded", String(!panel.hidden));
+
+    function showExtraRule() {
+      transfer.hidden = !extra.done;
+      code.value = extra.done ? exportCode(extraSystem, extra.source) : "";
+    }
+
+    toggle.addEventListener("click", () => {
+      department.extraOpen = panel.hidden;
+      panel.hidden = !department.extraOpen;
+      toggle.setAttribute("aria-expanded", String(department.extraOpen));
+      if (department.extraOpen && !extra.source) extraRule.value = state.source;
+    });
+
+    extraRule.addEventListener("input", () => {
+      extra.source = extraRule.value;
+      status.textContent = "";
+      if (extra.done) {
+        Object.assign(extra, { outputs: null, done: false, imported: false });
+        resetSeason();
+        updateProgress();
+        showExtraRule();
+      }
+    });
+
+    $("#extra-form").addEventListener("submit", event => {
+      event.preventDefault();
+      try {
+        const outputs = evaluateExtraRule(extraSystem, extraRule.value);
+        Object.assign(extra, { source: extraRule.value, outputs, done: true, imported: false });
+        resetSeason();
+        updateProgress();
+        showExtraRule();
+        status.textContent = "Extraregel übernommen. Sie wird in der Simulation verwendet.";
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    });
+
+    showExtraRule();
+  }
 
   function showScenario() {
     const stage = stages[state.choice];
     const values = stageInputs(stage, key, mode === "extended");
-    $("#case-description").textContent = stage.event;
+    $("#case-description").textContent = separateExtraRules ? stage.baseEvent ?? stage.event : stage.event;
     $("#sensors").innerHTML = inputs.map(([letter, label], index) =>
       '<div class="choice"><span>' + letter + " · " + label + '</span><strong>' + values[index] + "</strong></div>"
     ).join("");
@@ -258,9 +360,10 @@ function showExperiment(key) {
   });
 
   experiment.querySelectorAll("[data-symbol]").forEach(button => button.addEventListener("click", () => {
-    rule.setRangeText(button.dataset.symbol, rule.selectionStart, rule.selectionEnd, "end");
-    rule.focus();
-    rule.dispatchEvent(new Event("input"));
+    const field = button.closest("form").querySelector("input");
+    field.setRangeText(button.dataset.symbol, field.selectionStart, field.selectionEnd, "end");
+    field.focus();
+    field.dispatchEvent(new Event("input"));
   }));
 
   scenario.addEventListener("change", () => {
@@ -308,15 +411,24 @@ function showExperiment(key) {
       const { systems: incomingSystems, combinations: incomingCases } = modes[incomingMode];
       const incomingSystem = incomingSystems[key];
       const expression = importCode(incomingSystem, field.value);
-      const evaluate = compileRule(expression, Object.keys(incomingSystem.inputs));
+      const isSeparateExtra = separateExtraRules && incomingMode === "extended";
+      const outputs = isSeparateExtra
+        ? evaluateExtraRule(incomingSystem, expression)
+        : incomingCases.map(compileRule(expression, Object.keys(incomingSystem.inputs)));
       Object.assign(department[incomingMode], {
-        source: expression, outputs: incomingCases.map(evaluate), done: true, imported: true
+        source: expression, outputs, done: true, imported: true
       });
       department.mode = incomingMode;
+      if (isSeparateExtra) department.extraOpen = true;
       resetSeason();
       updateProgress();
       showExperiment(key);
-      $("#transfer-code").focus();
+      if (isSeparateExtra) {
+        $("#extra-status").textContent = "Code der Extraregel übernommen.";
+        $("#extra-code").focus();
+      } else {
+        $("#transfer-code").focus();
+      }
     } catch (error) {
       status.textContent = error.message;
     }
