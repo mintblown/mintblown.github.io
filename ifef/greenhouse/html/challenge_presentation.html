@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenhouse Challenge · Präsentation</title>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="greenhouse.css">
+<link rel="stylesheet" href="challenge_presentation.css">
+<script type="module" src="challenge_presentation.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="../../index.html">✳ IF EF · Informatik</a><a href="challenge_expanded.html">Zur Challenge</a></header>
+<main class="presentation">
+<h1>Greenhouse Challenge</h1>
+<div class="lab">
+<section class="panel" aria-labelledby="house-title">
+<h2 id="house-title">Tomatengewächshaus</h2>
+<div class="greenhouse" id="greenhouse" aria-hidden="true">
+<img src="gewaechshaus.webp" alt="" width="1050" height="700">
+<div class="lamp"></div><div class="air">≋ ≋</div>
+<div class="rain"><i></i><i></i><i></i></div>
+<div class="plants"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+</div>
+<ul class="devices" id="devices" aria-label="Gerätezustände"></ul>
+<div id="stage" aria-live="polite"><p>Die Setzlinge stehen bereit.</p></div>
+<div class="controls">
+<button id="advance" type="button" disabled>Simulation starten</button>
+<button id="reset" class="secondary" type="button" disabled>Zurücksetzen</button>
+</div>
+<section id="harvest" aria-labelledby="harvest-title" hidden>
+<h3 id="harvest-title">Tomaten-Score</h3>
+<div class="harvest"><div id="fruit" aria-hidden="true">🍅</div><dl id="kpis" aria-live="polite"></dl></div>
+<p id="harvest-cost"></p>
+</section>
+</section>
+<section class="panel" aria-labelledby="rules-title">
+<h2 id="rules-title">Schaltregeln</h2>
+<dl id="presented-rules" class="presented-rules"></dl>
+</section>
+</div>
+<section class="panel" aria-labelledby="entry-title">
+<h2 id="entry-title">Regeln eingeben</h2>
+<p>Geben Sie pro Abteilung einen logischen Ausdruck oder den Code der Expertengruppe ein. Grundregeln und Extraregeln können gemischt werden.</p>
+<div id="rule-fields" class="presentation-fields"></div>
+<p id="readiness" role="status"></p>
+</section>
+</main>
+<footer>Informatik · Einführungsphase NRW <span class="footer-legal">· <a href="../../../impressum.html">Impressum</a></span></footer>
+</body>
+</html>

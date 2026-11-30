@@ -1,0 +1,24 @@
+.presentation { max-width: 1240px; }
+.presentation h1 { max-width: none; margin-bottom: 1.4rem; }
+.presentation .lab { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.presented-rules { display: grid; gap: 1rem; margin: 0; }
+.presented-rules div {
+  padding: 1rem;
+  border-radius: 12px;
+  background: #eaf4f0;
+}
+.presented-rules dt { font-weight: 700; color: #145b55; }
+.presented-rules dd { margin: .35rem 0 0; }
+.presented-rules code {
+  font-size: clamp(1.3rem, 3.3vw, 2.35rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.presentation-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.presentation-fields label { display: block; }
+.presentation-fields input { width: 100%; font-family: monospace; }
+.presentation-fields .rule-error { display: block; color: #8c2929; margin-top: .25rem; }
+.presentation-fields [aria-invalid="true"] { border-color: #8c2929; }
+#harvest:not([hidden]) { margin-top: 1rem; padding: .75rem 1rem; border-radius: 12px; background: #eaf4f0; }
+#harvest h3 { margin: 0 0 .5rem; }
+@media (max-width: 760px) { .presentation .lab { grid-template-columns: 1fr; } }
