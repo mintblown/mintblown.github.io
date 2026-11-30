@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CO₂ in Bewegung · BC9</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="modell.js" defer></script>
+  <script src="infrarot.js" defer></script>
+</head>
+<body>
+  <main>
+    <a class="back" href="../index.html#vertretung">Alle Vertretungsstunden</a>
+    <header>
+      <p class="course">Biochemie · Klasse 9</p>
+      <h1>CO₂ in Bewegung</h1>
+      <p>Wie kann sich ein Molekül aus drei Atomen bewegen? Schalte die Bewegungen einzeln ein und beobachte, was sich ändert.</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="CO₂ erkunden">
+      <button type="button" id="tab-motion" role="tab" aria-controls="motion-panel" aria-selected="true">Freiheitsgrade</button>
+      <button type="button" id="tab-ir" role="tab" aria-controls="ir-panel" aria-selected="false" tabindex="-1">IR-Anregung</button>
+    </div>
+    <div id="motion-panel" role="tabpanel" aria-labelledby="tab-motion">
+    <section class="lab" aria-label="Interaktives CO₂-Modell">
+      <div class="display">
+        <div class="screen">
+          <p class="readout" id="active" role="status">0 von 9 Komponenten aktiv</p>
+          <canvas id="molecule" width="680" height="400" role="img"
+            aria-label="Räumliches Modell von Kohlenstoffdioxid mit Koordinatenachsen. Ein Kohlenstoffatom liegt zwischen zwei Sauerstoffatomen."></canvas>
+          <p class="legend"><span><i class="oxygen"></i> Sauerstoff</span><span><i class="carbon"></i> Kohlenstoff</span></p>
+        </div>
+        <div class="toolbar">
+          <button id="pause" type="button" aria-pressed="false">Pause</button>
+          <button id="reset" type="button">Zurücksetzen</button>
+        </div>
+        <div class="sliders">
+          <label>Tempo <input id="speed" type="range" min="0.25" max="2" step="0.25" value="1"></label>
+          <label>Blickwinkel <input id="view" type="range" min="-180" max="180" step="1" value="28"></label>
+        </div>
+        <p class="note">Die Ausschläge sind vergrößert. Die Anzeige zeigt idealisierte Bewegungen mit langsamem, ähnlichem Tempo.</p>
+      </div>
+
+      <div class="controls">
+        <fieldset>
+          <legend>Verschiebung <span>3</span></legend>
+          <p>Das ganze Molekül bewegt sich entlang einer Achse. Im Modell bewegt es sich dabei hin und her.</p>
+          <label><input type="checkbox" id="tx"> Entlang x</label>
+          <label><input type="checkbox" id="ty"> Entlang y</label>
+          <label><input type="checkbox" id="tz"> Entlang z</label>
+        </fieldset>
+        <fieldset>
+          <legend>Drehung <span>2</span></legend>
+          <p>Das Molekül dreht sich um eine Achse quer zu seiner Längsachse x.</p>
+          <label><input type="checkbox" id="ry"> Um die y-Achse</label>
+          <label><input type="checkbox" id="rz"> Um die z-Achse</label>
+        </fieldset>
+        <fieldset>
+          <legend>Schwingung <span>4</span></legend>
+          <p>Die Atome bewegen sich relativ zueinander. Bindungslängen oder Bindungswinkel ändern sich.</p>
+          <label><input type="checkbox" id="symmetric"> Symmetrische Streckschwingung</label>
+          <label><input type="checkbox" id="asymmetric"> Asymmetrische Streckschwingung</label>
+          <label><input type="checkbox" id="bendY"> Biegeschwingung in der x-y-Ebene</label>
+          <label><input type="checkbox" id="bendZ"> Biegeschwingung in der x-z-Ebene</label>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="tasks">
+      <h2>Arbeitsauftrag</h2>
+      <ol>
+        <li><strong>Verschieben und drehen.</strong> Probiere je eine Verschiebung und eine Drehung aus. Beschreibe, was sich jeweils an Lage, Ausrichtung und Form ändert.</li>
+        <li><strong>Strecken.</strong> Vergleiche die beiden Streckschwingungen einzeln. Wann werden beide C–O-Bindungen gleichzeitig länger? Was passiert bei der anderen Schwingung?</li>
+        <li><strong>Biegen.</strong> Vergleiche die beiden Biegeschwingungen einzeln. Verstelle den Blickwinkel und beschreibe, in welchen Ebenen sich die Atome bewegen.</li>
+        <li><strong>Zählen.</strong> Jedes der drei Atome hat drei Ortskoordinaten. Erkläre, wie sich die neun Freiheitsgrade auf die drei Bewegungsarten verteilen und warum eine Drehung um die Längsachse x nicht mitzählt.</li>
+      </ol>
+      <details>
+        <summary>Ergebnisse vergleichen</summary>
+        <p>Verschieben ändert die Position, Drehen die Ausrichtung. Die Form bleibt in beiden Fällen gleich. Bei der symmetrischen Streckschwingung werden beide Bindungen zugleich länger oder kürzer. Bei der asymmetrischen wird eine länger, während die andere kürzer wird. Bei beiden Biegeschwingungen ändert sich der Bindungswinkel. Die beiden Ebenen stehen senkrecht aufeinander.</p>
+        <p>Es gibt <strong>3 Verschiebungs-, 2 Dreh- und 4 Schwingungsfreiheitsgrade</strong>. In der linearen Ruhelage liegen alle drei Atomkerne auf der Längsachse x. Eine Drehung um diese Achse lässt ihre Positionen unverändert.</p>
+      </details>
+    </section>
+    </div>
+    <section class="ir-panel" id="ir-panel" role="tabpanel" aria-labelledby="tab-ir" hidden>
+      <h2>Welche Photonen regen CO₂ an?</h2>
+      <p>Stelle die Wellenlänge der einfallenden Infrarotphotonen ein. Kurze Wellenlängen entsprechen energiereicheren Photonen. Trifft ihre Energie einen erlaubten Übergang, kann das Molekül die Photonen absorbieren und zu schwingen beginnen.</p>
+      <div class="ir-grid">
+        <div class="screen">
+          <canvas id="ir-molecule" width="680" height="400" role="img" aria-label="CO₂-Molekülmodell für die ausgewählte Infrarotwellenlänge"></canvas>
+        </div>
+        <div class="ir-controls">
+          <label for="wavelength"><strong>Wellenlänge</strong> <output id="wavelength-value" for="wavelength" aria-live="off"></output></label>
+          <input type="range" id="wavelength" min="3" max="18" step="0.01" value="6" aria-label="Wellenlänge in Mikrometern">
+          <div class="toolbar presets" aria-label="Beispielwellenlängen">
+            <button type="button" data-wavelength="4.26">4,26 µm</button>
+            <button type="button" data-wavelength="7.50">7,50 µm</button>
+            <button type="button" data-wavelength="14.99">14,99 µm</button>
+          </div>
+          <label for="polarization">Polarisation für die Biegeschwingung</label>
+          <select id="polarization">
+            <option value="bendY">Entlang y (Biegung in x-y)</option>
+            <option value="bendZ">Entlang z (Biegung in x-z)</option>
+          </select>
+          <p id="ir-result" role="status"></p>
+          <button id="ir-pause" type="button" aria-pressed="false">Pause</button>
+        </div>
+      </div>
+      <figure>
+        <figcaption><strong>IR-Absorptionsspektrum von CO₂</strong> · schematische Darstellung</figcaption>
+        <p class="note">Die gestrichelte Linie markiert deine Wellenlänge. Die Modellkurve zeigt die beiden IR-aktiven Grundbanden. Breiten und Höhen sind schematisch. Das Modell animiert die Schwingung in der Nähe einer Bande.</p>
+        <p class="spectrum-y">Relative Absorption</p>
+        <canvas id="spectrum" width="900" height="280" role="img" aria-label="Schematisches CO₂-Spektrum mit Absorptionsbanden bei 4,26 und 14,99 Mikrometern"></canvas>
+        <p class="spectrum-x">Wellenlänge in µm</p>
+        <p class="note">Bandenlagen nach dem <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=B4000020&amp;Mask=800">NIST Chemistry WebBook</a>.</p>
+      </figure>
+      <details>
+        <summary>Warum fehlt bei etwa 7,50 µm eine Bande?</summary>
+        <p>Bei der symmetrischen Streckschwingung bleibt die Ladungsverteilung spiegelbildlich. Das elektrische Dipolmoment ändert sich dabei nicht. Deshalb ist dieser Grundübergang für Infrarotlicht inaktiv. Bei der asymmetrischen Streckung und beim Biegen ändert sich das Dipolmoment. Beide Biegerichtungen haben dieselbe Resonanzwellenlänge. Die Richtung des elektrischen Feldes bestimmt, welche Biegerichtung angeregt wird.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
