@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fünf Haltepunkte und ein durchgehender Abschluss zur Brechung nach dem huygensschen Prinzip.">
+  <title>Brechung nach Huygens · Physik Q1</title>
+  <link rel="stylesheet" href="karaoke.css">
+  <script src="karaoke.js" defer></script>
+</head>
+<body>
+  <main class="presentation" id="presentation">
+    <header class="toolbar">
+      <nav aria-label="Physik Q1">
+        <a href="../../index.html">Physik Q1</a>
+        <span aria-hidden="true">/</span>
+        <a href="../index.html">Huygens</a>
+      </nav>
+      <button id="fullscreen" type="button" hidden>Vollbild</button>
+    </header>
+
+    <header class="heading">
+      <div>
+        <p class="eyebrow">Das huygenssche Prinzip</p>
+        <h1 id="heading-title">Brechung an der Grenzfläche</h1>
+      </div>
+      <div class="progress">
+        <span id="step">Schritt 1 von 6</span>
+        <div class="progress-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </header>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 920 414" role="img" aria-labelledby="diagram-title diagram-description">
+        <title id="diagram-title">Ebene Wellenfronten und ihre Elementarwellen</title>
+        <desc id="diagram-description">Fünf farbige Fronten laufen bei 45 Grad zum Lot auf eine waagerechte Grenzfläche zu. An fünf markierten Stellen entstehen gleichfarbige halbkreisförmige Elementarwellen im langsameren Medium. Der Abschlussdurchlauf zeigt auch Elementarwellen zwischen diesen Stellen.</desc>
+        <defs>
+          <pattern id="grid" width="30" height="28" patternUnits="userSpaceOnUse">
+            <circle cx="15" cy="14" r="1.1" fill="#afc7dc" opacity=".23"/>
+          </pattern>
+          <clipPath id="upper-medium"><rect id="front-clip" x="194" y="0" width="726" height="191"/></clipPath>
+        </defs>
+        <rect id="upper-background" width="920" height="191" fill="#162745"/>
+        <rect id="lower-background" y="191" width="920" height="223" fill="#103440"/>
+        <rect width="920" height="414" fill="url(#grid)"/>
+
+        <g id="fronts" clip-path="url(#upper-medium)"></g>
+        <g id="intermediate-wavelets" visibility="hidden"></g>
+        <g id="wavelets"></g>
+        <path id="boundary" d="M 0 191 H 920" class="boundary"/>
+        <g id="sources"></g>
+
+        <g class="medium-label">
+          <text id="upper-medium-label" x="24" y="39">Medium 1</text>
+          <text id="upper-speed" class="speed" x="24" y="69">c₁ = 1</text>
+          <g id="lower-medium-label">
+            <text x="24" y="354">Medium 2</text>
+            <text class="speed" x="24" y="384">c₂ = 0,5</text>
+          </g>
+        </g>
+
+        <g id="incidence-angle" class="angle">
+          <path d="M 813 34 V 141" class="normal"/>
+          <path d="M 749 77 L 813 141 L 796 138 M 813 141 L 810 124" class="direction"/>
+          <path d="M 786.13 114.13 A 38 38 0 0 1 813 103" class="angle-arc"/>
+          <text x="783" y="90">45°</text>
+          <text x="720" y="168">Einfallsrichtung</text>
+        </g>
+        <g id="reflection-angles" class="angle" visibility="hidden">
+          <path d="M 803 37 V 140" class="normal"/>
+          <path d="M 743 80 L 803 140 L 785 137 M 803 140 L 800 122" class="direction"/>
+          <path d="M 803 140 L 863 80 L 845 83 M 863 80 L 860 98" class="direction"/>
+          <path d="M 776.13 113.13 A 38 38 0 0 1 829.87 113.13" class="angle-arc"/>
+          <text x="773" y="88" text-anchor="end">45°</text>
+          <text x="833" y="88">45°</text>
+          <text x="803" y="178" text-anchor="middle">Einfall · Reflexion</text>
+        </g>
+        <text id="boundary-label" class="boundary-label" x="891" y="222" text-anchor="end">Grenzfläche</text>
+      </svg>
+      <figcaption class="legend">
+        <span>Front und zugehörige Elementarwellen</span>
+        <ol aria-label="Farben der fünf Fronten">
+          <li>Front 1</li><li>Front 2</li><li>Front 3</li><li>Front 4</li><li>Front 5</li>
+        </ol>
+      </figcaption>
+    </figure>
+
+    <section class="stage">
+      <div class="stage-copy" aria-live="polite" aria-atomic="true">
+        <h2 id="stage-title">Der erste Kontakt</h2>
+        <p id="prompt">Wo entsteht die erste Elementarwelle?</p>
+      </div>
+      <div class="controls">
+        <button id="previous" type="button" disabled>Zurück</button>
+        <button id="next" class="primary" type="button">Weiter</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
