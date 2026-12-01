@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Klausuruhr | Lernprojekte</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      background: #101714;
+      color: #ebf4ee;
+      --mint: #a4ffba;
+      --muted: #aec4b7;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 62rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 2rem; }
+    a { color: var(--mint); }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .75rem; }
+    h1 { font-size: 1.35rem; margin: 0; }
+    .clock { text-align: center; padding: clamp(1.5rem, 5vh, 4rem) 0 1.25rem; }
+    #clock { display: block; font-size: clamp(2.6rem, 12vw, 9rem); line-height: 1.1; font-weight: bold; }
+    #remaining { color: var(--mint); font-size: clamp(1rem, 3vw, 1.6rem); margin: .65rem 0; }
+    #remaining.warning { color: #ffe166; }
+    #remaining.urgent { color: #ff8283; }
+    .bar {
+      position: relative;
+      width: max-content;
+      margin: .8rem auto 0;
+      color: #648374;
+      font-size: clamp(.65rem, 3vw, 1.25rem);
+      white-space: pre;
+    }
+    #fill {
+      position: absolute;
+      inset: 0;
+      color: var(--mint);
+      clip-path: inset(0 var(--empty, 100%) 0 0);
+    }
+    #status { color: var(--muted); min-height: 1.2em; margin: .75rem 0 0; }
+    .stage {
+      position: relative;
+      margin: 0 auto 1.5rem;
+      width: 48ch;
+      height: 14.5em;
+      overflow: hidden;
+      font-size: min(1.1rem, 3vw);
+    }
+    pre { margin: 0; font: inherit; line-height: 1; position: absolute; }
+    .rex { left: 3ch; bottom: 1.6em; color: var(--mint); }
+    .road { left: 0; bottom: .4em; color: #648374; }
+    .car, .wreck { left: 21ch; bottom: 1.6em; opacity: 0; color: #ffe166; }
+    .wreck { color: #ffad87; }
+    .stomp .rex { animation: stomp 4s both; }
+    .stomp .car { animation: drive 4s linear both; }
+    .stomp .wreck { animation: wreck 4s both; }
+    @keyframes drive {
+      0% { opacity: 1; transform: translateX(29ch); }
+      60%, 66% { opacity: 1; transform: translateX(0); }
+      67%, 100% { opacity: 0; transform: translateX(0); }
+    }
+    @keyframes stomp {
+      0%, 45%, 100% { transform: translate(0, 0); }
+      60% { transform: translate(5ch, -1.6em); }
+      67%, 79% { transform: translate(6ch, 0); }
+    }
+    @keyframes wreck {
+      0%, 66%, 100% { opacity: 0; }
+      67%, 90% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stomp .rex { animation: none; }
+      .stomp .car, .stomp .wreck { animation-timing-function: steps(1, end); }
+    }
+    details { border-top: 1px dashed #648374; padding-top: 1rem; }
+    summary { width: fit-content; cursor: pointer; color: var(--mint); }
+    form { display: flex; flex-wrap: wrap; gap: .8rem 1rem; align-items: end; padding-top: 1rem; }
+    label { display: grid; gap: .4rem; }
+    input, button {
+      max-width: 100%;
+      padding: .5rem .7rem;
+      border: 1px solid #648374;
+      background: #1b2a22;
+      color: inherit;
+      font: inherit;
+    }
+    input[type="number"] { width: 10ch; }
+    button { color: var(--mint); cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Klausuruhr</h1>
+      <a href="../index.html">[ Hauptseite ]</a>
+    </header>
+    <section class="clock" aria-label="Klausurzeit">
+      <time id="clock" aria-label="Aktuelle Uhrzeit">--:--:--</time>
+      <p id="remaining">Restzeit --:--:--</p>
+      <div class="bar" id="bar" role="progressbar" aria-label="Verbleibender Anteil der Klausurzeit" aria-valuenow="0"><span aria-hidden="true">[------------------------]</span><span id="fill" aria-hidden="true">[========================]</span></div>
+      <p id="status" role="status"></p>
+    </section>
+    <div class="stage" id="stage" aria-hidden="true">
+      <pre class="rex">
+                __
+               /o \____
+              /  _____/
+              |  \vvv
+   __         |   __/
+   \ \_______/   /
+    \           /--&lt;
+     \__     __/
+        | | | |
+        | | | |
+        |_| | |__
+        /_/ |____\</pre>
+      <pre class="car">
+    ____
+ __/|__|\__
+|_  ____  _|
+  O      O</pre>
+      <pre class="wreck">
+  *   *   *
+ _/\_/\/\__
+-(_o_==_o_)-</pre>
+      <pre class="road">------------------------------------------------</pre>
+    </div>
+    <details id="settings" open>
+      <summary>Klausur einstellen</summary>
+      <form id="setup">
+        <label>Beginn <input id="start" type="time" required></label>
+        <label>Dauer in Minuten <input id="duration" type="number" min="1" max="1440" step="1" value="90" required></label>
+        <button type="submit">[ Start ]</button>
+      </form>
+    </details>
+  </main>
+  <script>
+    const minute = 60_000;
+    const interval = 5 * minute;
+    const clock = document.querySelector('#clock');
+    const remaining = document.querySelector('#remaining');
+    const status = document.querySelector('#status');
+    const bar = document.querySelector('#bar');
+    const stage = document.querySelector('#stage');
+    const settings = document.querySelector('#settings');
+    const start = document.querySelector('#start');
+    const duration = document.querySelector('#duration');
+    let exam;
+    let stompTimer;
+
+    function formatTime(hours, minutes, seconds) {
+      return [hours, minutes, seconds].map(value => String(value).padStart(2, '0')).join(':');
+    }
+
+    function tick(now = new Date()) {
+      const currentTime = formatTime(now.getHours(), now.getMinutes(), now.getSeconds());
+      clock.textContent = currentTime;
+      clock.dateTime = currentTime;
+      if (!exam) return;
+
+      const elapsed = now - exam.start;
+      const left = Math.min(exam.duration, Math.max(0, exam.duration - elapsed));
+      const seconds = Math.ceil(left / 1000);
+      remaining.textContent = 'Restzeit ' + formatTime(Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60);
+      remaining.classList.toggle('warning', left < 15 * minute && left > 5 * minute);
+      remaining.classList.toggle('urgent', left <= 5 * minute);
+      const percent = 100 * left / exam.duration;
+      bar.style.setProperty('--empty', (100 - percent) + '%');
+      bar.setAttribute('aria-valuenow', String(Math.round(percent)));
+      const message = elapsed < 0 ? 'Beginn um ' + exam.startTime : left === 0 ? 'Klausur beendet' : '';
+      if (status.textContent !== message) status.textContent = message;
+
+      const milestone = Math.floor(Math.min(elapsed, exam.duration) / interval);
+      if (milestone > exam.lastMilestone) {
+        exam.lastMilestone = milestone;
+        if (elapsed - milestone * interval < 4000) {
+          stage.classList.add('stomp');
+          stompTimer = setTimeout(() => stage.classList.remove('stomp'), 4000);
+        }
+      }
+    }
+
+    document.querySelector('#setup').addEventListener('submit', event => {
+      event.preventDefault();
+      const now = new Date();
+      const [hours, minutes] = start.value.split(':').map(Number);
+      const beginning = new Date(now);
+      beginning.setHours(hours, minutes, 0, 0);
+      exam = {
+        start: beginning,
+        startTime: start.value,
+        duration: duration.valueAsNumber * minute,
+        lastMilestone: Math.max(0, Math.floor((now - beginning) / interval))
+      };
+      clearTimeout(stompTimer);
+      stage.classList.remove('stomp');
+      settings.open = false;
+      tick(now);
+    });
+
+    tick();
+    start.value = clock.textContent.slice(0, 5);
+    setInterval(tick, 200);
+  </script>
+</body>
+</html>
