@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Elektrische Felder, Plattenkondensator, Teilchenbahnen und Millikan für den Physik-Grundkurs in NRW.">
+  <title>Elektrisches Feld im Überblick · Physik Q1</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../wellen-uebersicht/overview.css">
+  <link rel="stylesheet" href="feld.css">
+  <script src="../checklist.js" defer></script>
+  <script src="feld.js" defer></script>
+  <script src="millikan.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">±</span> Physik Q1</a>
+    <a class="all-projects" href="../wellen-uebersicht/index.html">Wellen im Überblick</a>
+  </header>
+  <main class="home-main overview" data-checklist="phq1-elektrisches-feld-checkliste">
+    <header class="article-hero">
+      <p class="eyebrow">Physik · Grundkurs NRW</p>
+      <h1>Elektrisches Feld im Überblick</h1>
+      <p>Zeichne Feldlinien, verändere Spannung und Plattenabstand und verfolge, wie sich geladene Teilchen bewegen. Hake ab, was du erklären und berechnen kannst.</p>
+    </header>
+    <nav class="contents" aria-label="Themen">
+      <a href="#feldstaerke">Feldstärke</a><a href="#feldlinien">Feldlinien</a><a href="#platten">Plattenkondensator</a>
+      <a href="#beschleunigung">Beschleunigung</a><a href="#ablenkung">Ablenkung</a><a href="#millikan">Millikan</a>
+    </nav>
+    <p class="progress-label" hidden>Dein Lernstand <output id="progress-count"></output>
+      <progress id="progress" value="0" aria-label="Abgehakte Lernziele"></progress>
+    </p>
+
+    <section class="panel" id="feldstaerke">
+      <h2>Feldstärke und elektrische Kraft</h2>
+      <p>Eine Probeladung erfährt im elektrischen Feld eine Kraft. Die Feldrichtung ist die Kraftrichtung für eine positive Probeladung. Auf ein Elektron wirkt die Kraft entgegengesetzt zur Feldrichtung.</p>
+      <div class="formula"><var>E⃗</var> = <var>F⃗</var><sub>el</sub>/<var>q</var> &nbsp;·&nbsp; <var>F⃗</var><sub>el</sub> = <var>qE⃗</var>
+        <small><var>q</var> ist die vorzeichenbehaftete Ladung in C. Die Feldstärke hat die Einheit N/C = V/m.</small>
+      </div>
+      <p class="example"><strong>Beispiel:</strong> Zeigt ein Feld der Stärke 300 N/C nach rechts, wirkt auf −2 µC eine Kraft von 0,60 mN nach links.</p>
+      <fieldset><legend>Das kann ich</legend>
+        <label><input type="checkbox" id="feld-richtung"> Die Kraftrichtung für positive und negative Ladungen einzeichnen.</label>
+        <label><input type="checkbox" id="feld-rechnen"> Kraft, Ladung und Feldstärke aus zwei gegebenen Größen bestimmen.</label>
+      </fieldset>
+    </section>
+
+    <section class="panel" id="feldlinien">
+      <h2>Homogenes Feld, Radialfeld und Dipol</h2>
+      <p>Die Tangente an eine Feldlinie zeigt die lokale Feldrichtung. Eng beieinanderliegende Linien stehen im Modell für ein stärkeres Feld. Feldlinien verlaufen von Plus nach Minus oder bis ins Unendliche und schneiden sich nicht. Im homogenen Feld sind Richtung und Stärke überall gleich.</p>
+      <div class="formula"><var>E⃗</var><sub>ges</sub> = <var>E⃗</var><sub>1</sub> + <var>E⃗</var><sub>2</sub>
+        <small>Beim Dipol addierst du an jedem Punkt die beiden Feldvektoren. Zwischen den Ladungen zeigen beide Beiträge von Plus nach Minus.</small>
+      </div>
+      <div class="lab" id="field-lab">
+        <h3>Feldbilder vergleichen</h3>
+        <label>Feldtyp
+          <select id="field-type">
+            <option value="uniform">Homogenes Feld</option>
+            <option value="positive">Positive Punktladung</option>
+            <option value="negative">Negative Punktladung</option>
+            <option value="dipole">Dipol</option>
+          </select>
+        </label>
+        <canvas id="field-plot" width="640" height="280" role="img" aria-label="Parallele Feldlinien weisen von der positiven zur negativen Platte."></canvas>
+        <p id="field-caption">Parallele Feldlinien weisen von der positiven zur negativen Platte.</p>
+      </div>
+      <fieldset><legend>Das kann ich</legend>
+        <label><input type="checkbox" id="linien-formen"> Feldlinienbilder eines homogenen Felds, eines Radialfelds und eines Dipols zeichnen.</label>
+        <label><input type="checkbox" id="linien-addition"> Zwei Feldvektoren an einem Punkt zeichnerisch addieren und daraus die Feldrichtung bestimmen.</label>
+      </fieldset>
+    </section>
+
+    <section class="panel" id="platten">
+      <h2>Spannung und Plattenkondensator</h2>
+      <p>Die Spannung ist eine Energiedifferenz pro Ladung. Mit der Konvention <var>U</var><sub>AB</sub> = <var>φ</var><sub>A</sub> − <var>φ</var><sub>B</sub> verrichtet das Feld beim Weg von A nach B die Arbeit <var>W</var><sub>el</sub> = <var>qU</var><sub>AB</sub>. Zwischen parallelen Platten ist das Feld fern der Ränder näherungsweise homogen.</p>
+      <div class="formula"><var>U</var><sub>AB</sub> = <var>W</var><sub>el</sub>/<var>q</var> &nbsp;·&nbsp; <var>E</var> = |<var>U</var>|/<var>d</var>
+        <small><var>d</var> ist der Plattenabstand in m und <var>U</var> die Spannung in V.</small>
+      </div>
+      <div class="lab">
+        <h3>Was macht das Feld stärker?</h3>
+        <label>Spannungsbetrag <output id="plate-voltage-value">120 V</output><input id="plate-voltage" type="range" min="0" max="300" step="10" value="120"></label>
+        <label>Plattenabstand <output id="plate-gap-value">4 cm</output><input id="plate-gap" type="range" min="1" max="10" value="4"></label>
+        <p>Feldstärke <strong><output id="plate-result">3 000 V/m</output></strong></p>
+      </div>
+      <fieldset><legend>Das kann ich</legend>
+        <label><input type="checkbox" id="platten-verhaeltnis"> Vorhersagen, wie sich <var>E</var> bei halbem Abstand und gleicher Spannung ändert.</label>
+        <label><input type="checkbox" id="platten-einheiten"> Zentimeter in Meter umrechnen und <var>E</var>, <var>U</var> und <var>d</var> bestimmen.</label>
+      </fieldset>
+    </section>
+
+    <section class="panel" id="beschleunigung">
+      <h2>Geladene Teilchen beschleunigen</h2>
+      <p>Wenn die elektrische Kraft in Bewegungsrichtung zeigt, gewinnt das Teilchen kinetische Energie. Ein Teilchen, das parallel zum Feld oder entgegen dem Feld startet, bewegt sich auf einer Geraden. Je nach Vorzeichen der Ladung und Richtung der Bewegung wird es schneller oder langsamer.</p>
+      <div class="formula"><var>ΔE</var><sub>kin</sub> = <var>qU</var><sub>AB</sub> = ½<var>m</var>(<var>v</var><sub>B</sub>² − <var>v</var><sub>A</sub>²)
+        <small>Aus Ruhe bei beschleunigender Spannung gilt <var>v</var> = √(2|<var>qU</var>|/<var>m</var>). Das ist die nichtrelativistische Näherung.</small>
+      </div>
+      <div class="lab">
+        <h3>Elektron oder Proton aus der Ruhe beschleunigen</h3>
+        <label>Teilchen <select id="particle"><option value="electron">Elektron</option><option value="proton">Proton</option></select></label>
+        <label>Beschleunigungsspannung <output id="acceleration-value">200 V</output><input id="acceleration" type="range" min="0" max="500" step="10" value="200"></label>
+        <p>Energiegewinn <strong><output id="energy-result">200 eV</output></strong> · Geschwindigkeit <strong><output id="speed-result">8,39 × 10⁶ m/s</output></strong></p>
+      </div>
+      <p>Im Fadenstrahlrohr setzt eine geheizte Kathode Elektronen frei. Eine positive Anode zieht sie an und beschleunigt sie. Anschließend kann ein senkrechtes Magnetfeld den Strahl zur Kreisbahn ablenken. Bei bekanntem <var>B</var>, Radius <var>r</var> und Beschleunigungsspannung <var>U</var> ergibt sich <var>m</var><sub>e</sub> = <var>eB</var>²<var>r</var>²/(2|<var>U</var>|).</p>
+      <fieldset><legend>Das kann ich</legend>
+        <label><input type="checkbox" id="energie-rechnen"> Die Endgeschwindigkeit mit und ohne Anfangsgeschwindigkeit berechnen.</label>
+        <label><input type="checkbox" id="energie-rohr"> Heizkathode und Anode im Fadenstrahlrohr unterscheiden und ihre Aufgaben erklären.</label>
+      </fieldset>
+    </section>
+
+    <section class="panel" id="ablenkung">
+      <h2>Teilchen quer zum Feld ablenken</h2>
+      <p>Fliegt ein Teilchen quer zu einem homogenen Feld ein, bleibt seine Geschwindigkeit in der ursprünglichen Flugrichtung konstant. Senkrecht dazu beschleunigt es gleichmäßig. Zusammen ergeben beide Bewegungen eine Parabel. Hinter dem Feld fliegt das Teilchen bei vernachlässigbaren weiteren Kräften tangential geradeaus.</p>
+      <div class="formula"><var>x</var> = <var>v</var><sub>0</sub><var>t</var> &nbsp;·&nbsp; <var>y</var> = ½(<var>qE</var><sub>y</sub>/<var>m</var>)<var>t</var>²
+        <small>Der Eintritt liegt bei <var>x</var> = <var>y</var> = 0, mit Anfangsgeschwindigkeit nur in <var>x</var>-Richtung.</small>
+      </div>
+      <div class="lab">
+        <h3>Elektronenstrahl zwischen zwei Platten</h3>
+        <label>Spannung der oberen gegenüber der unteren Platte <output id="deflection-value">+30 V</output><input id="deflection" type="range" min="-60" max="60" step="5" value="30"></label>
+        <canvas id="deflection-plot" width="640" height="230" role="img" aria-label="Der Elektronenstrahl biegt zur positiven oberen Platte ab."></canvas>
+        <p id="deflection-caption">Der Elektronenstrahl biegt zur positiven oberen Platte ab.</p>
+      </div>
+      <fieldset><legend>Das kann ich</legend>
+        <label><input type="checkbox" id="bahn-umkehr"> Vorhersagen, was beim Umpolen der Platten mit der Bahn passiert.</label>
+        <label><input type="checkbox" id="bahn-parabel"> Die Parabel aus den beiden Teilbewegungen begründen und erklären, wie eine größere Eintrittsgeschwindigkeit die Ablenkung verändert.</label>
+      </fieldset>
+    </section>
+
+    <section class="panel" id="millikan">
+      <h2>Millikan und die Elementarladung</h2>
+      <p>Im vereinfachten Schwebeversuch wird die Spannung so eingestellt, dass ein geladenes Öltröpfchen schwebt. Elektrische Kraft und effektive Gewichtskraft gleichen sich aus. Bei bekannter effektiver Masse <var>m</var><sub>eff</sub> (mit berücksichtigtem Auftrieb) lässt sich der Ladungsbetrag berechnen.</p>
+      <div class="formula">|<var>q</var>|<var>E</var> = <var>m</var><sub>eff</sub><var>g</var> &nbsp;·&nbsp; |<var>q</var>| = <var>m</var><sub>eff</sub><var>gd</var>/|<var>U</var>|</div>
+      <div class="lab millikan-lab" id="millikan-lab">
+        <h3>Schwebemethode im virtuellen Labor</h3>
+        <p>Wähle ein Tröpfchen. Erhöhe das Feld, wenn es sinkt, und verringere es, wenn es steigt. Miss den Radius, sobald es im Rahmen der Beobachtungsgenauigkeit schwebt.</p>
+        <div class="millikan-chamber" aria-hidden="true">
+          <div class="millikan-plate">+ Obere Platte</div>
+          <div class="millikan-view" id="millikan-view"></div>
+          <div class="millikan-plate">− Untere Platte</div>
+        </div>
+        <div class="millikan-controls">
+          <label for="millikan-drop">Tröpfchen</label>
+          <select id="millikan-drop"></select>
+          <button type="button" id="millikan-spray">Neue Tröpfchen einsprühen</button>
+          <button type="button" id="millikan-center">Ansicht zentrieren</button>
+        </div>
+        <label for="millikan-field">Feldstärke <output id="millikan-field-value" for="millikan-field">0 V/m</output></label>
+        <input id="millikan-field" type="range" min="0" max="16000" step="20" value="0">
+        <div class="millikan-controls">
+          <button type="button" id="millikan-less" aria-label="Feldstärke um 20 Volt pro Meter senken">−20 V/m</button>
+          <button type="button" id="millikan-more" aria-label="Feldstärke um 20 Volt pro Meter erhöhen">+20 V/m</button>
+        </div>
+        <p id="millikan-motion" role="status"></p>
+        <div class="millikan-controls">
+          <button type="button" id="millikan-measure" disabled>Tröpfchen vermessen</button>
+          <button type="button" id="millikan-record" disabled>Messwert übernehmen</button>
+        </div>
+        <p id="millikan-reading" role="status">Die Radiusmessung erfolgt im Modell mit einer virtuellen Messskala.</p>
+      </div>
+      <h3>Deine Messwerte</h3>
+      <div class="millikan-table-wrap">
+        <table class="millikan-table">
+          <thead><tr><th scope="col">Tröpfchen</th><th scope="col">Radius in µm</th><th scope="col">Schwebefeld in V/m</th></tr></thead>
+          <tbody id="millikan-rows"><tr id="millikan-empty"><td colspan="3">Noch keine Messwerte übernommen.</td></tr></tbody>
+        </table>
+      </div>
+      <p class="millikan-controls"><button type="button" id="millikan-export" disabled>Messwerte als CSV speichern</button></p>
+      <h3>Messwerte von Hand auswerten</h3>
+      <ol class="millikan-analysis">
+        <li><strong>Radius umrechnen.</strong> Multipliziere den Radius in µm mit 10<sup>−6</sup>, um ihn in Metern einzusetzen.</li>
+        <li><strong>Ladungsbetrag berechnen.</strong> Mit der effektiven Dichte <var>ρ</var><sub>eff</sub> = 859 kg/m³ und <var>g</var> = 9,81 m/s² ergibt sich <var>m</var><sub>eff</sub> = 4π<var>r</var>³<var>ρ</var><sub>eff</sub>/3. Teile <var>m</var><sub>eff</sub><var>g</var> durch die gemessene Feldstärke <var>E</var>. Das Ergebnis ist |<var>q</var>| in Coulomb.</li>
+        <li><strong>Gemeinsamen Ladungsschritt finden.</strong> Sortiere alle Ladungsbeträge oder trage sie auf einer Zahlengeraden auf. Suche den wiederkehrenden Abstand zwischen Gruppen. Der kleinste gemessene Ladungsbetrag kann schon ein Vielfaches sein. Wenn Gruppen fehlen, vergleiche mehrere Abstände und prüfe mögliche ganzzahlige Vielfache.</li>
+        <li><strong>Elementarladung schätzen.</strong> Ordne jedem Wert das passende ganzzahlige Vielfache <var>n</var> zu. Berechne |<var>q</var>|/<var>n</var> und bilde daraus den Mittelwert. Vergleiche mit dem Referenzwert 1,60 · 10<sup>−19</sup> C.</li>
+      </ol>
+      <details class="exercise"><summary>Beispielrechnung für ein Tröpfchen</summary><p>Für <var>r</var> = 0,450 µm und <var>E</var> = 10 000 V/m erhältst du <var>m</var><sub>eff</sub> ≈ 3,28 · 10<sup>−16</sup> kg und damit |<var>q</var>| ≈ 3,22 · 10<sup>−19</sup> C. Das passt in einer Messreihe mit einem Grundschritt von etwa 1,60 · 10<sup>−19</sup> C zu <var>n</var> = 2.</p></details>
+      <p class="example"><strong>Gemeinsam in der Klasse:</strong> Messt pro Gruppe mehrere verschiedene Tröpfchen. Führt die CSV-Dateien in einer gemeinsamen Tabelle zusammen. Ergänzt eine Spalte für die Gruppe, da die Tröpfchennummern auf jedem Gerät neu beginnen. Berechnet dann die Ladungsbeträge für alle Zeilen. Mit mehr unabhängigen Tröpfchen werden die Gruppen und ihre Abstände deutlicher. Die Werte streuen, weil Radius und Schwebefeld nur mit begrenzter Genauigkeit gemessen werden.</p>
+      <fieldset><legend>Das kann ich</legend>
+        <label><input type="checkbox" id="millikan-schweben"> Die Kräfte am schwebenden Tröpfchen einzeichnen und den Ladungsbetrag berechnen.</label>
+        <label><input type="checkbox" id="millikan-quantisierung"> Aus einer Messreihe den gemeinsamen Grundschritt schätzen und die Streuung deuten.</label>
+      </fieldset>
+    </section>
+  </main>
+  <footer><a href="https://lehrplannavigator.nrw.de/system/files/media/document/file/gost_klp_ph_2022_06_07.pdf#page=35">Kernlehrplan Physik NRW, Grundkurs, S. 35–37</a></footer>
+</body>
+</html>

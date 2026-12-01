@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formeln, Simulationen und Checklisten zu Schwingungen und Wellen für den Physik-Grundkurs in NRW.">
+  <title>Wellen im Überblick · Physik Q1</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="overview.css">
+  <script src="../checklist.js" defer></script>
+  <script src="overview.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">∿</span> Physik Q1</a>
+    <a class="all-projects" href="../../index.html">Alle Projekte</a>
+  </header>
+  <main class="home-main overview" data-checklist="phq1-wellen-checkliste">
+    <header class="article-hero">
+      <p class="eyebrow">Physik · Grundkurs NRW</p>
+      <h1>Wellen im Überblick</h1>
+      <p>Vom Federpendel bis zum Beugungsgitter. Wiederhole die Formeln, probiere sie in den Simulationen aus und hake ab, was du erklären oder berechnen kannst.</p>
+    </header>
+    <nav class="contents" aria-label="Themen">
+      <a href="#schwingung">Schwingung</a><a href="#ausbreitung">Ausbreitung</a><a href="#huygens">Huygens</a>
+      <a href="#reflexion">Reflexion</a><a href="#brechung">Brechung</a><a href="#beugung">Beugung</a>
+      <a href="#interferenz">Interferenz</a><a href="#saite">Stehende Wellen</a><a href="#licht">Doppelspalt und Gitter</a><a href="#polarisation">Polarisation</a>
+    </nav>
+    <p class="progress-label" hidden>Dein Lernstand <output id="progress-count"></output>
+      <progress id="progress" value="0" aria-label="Abgehakte Lernziele"></progress>
+    </p>
+
+    <section class="panel" id="schwingung">
+      <h2>Harmonische Schwingung und Federpendel</h2>
+      <p>Die Elongation <var>y</var> ist die momentane Auslenkung aus der Ruhelage. Die Amplitude <var>A</var> ist deren größter Betrag. Nach einer Periodendauer <var>T</var> wiederholt sich die Bewegung.</p>
+      <div class="formula">
+        <div><var>f</var> = 1/<var>T</var> &nbsp;·&nbsp; <var>ω</var> = 2π<var>f</var> &nbsp;·&nbsp; <var>T</var> = 2π√(<var>m</var>/<var>D</var>)</div>
+        <div><var>y</var>(<var>t</var>) = <var>A</var> sin(<var>ωt</var> + <var>φ</var>)</div>
+        <div><var>v</var>(<var>t</var>) = <var>ωA</var> cos(<var>ωt</var> + <var>φ</var>) &nbsp;·&nbsp; <var>a</var>(<var>t</var>) = −<var>ω</var>²<var>y</var>(<var>t</var>)</div>
+        <small><var>m</var> in kg, Federkonstante <var>D</var> in N/m, <var>T</var> in s, <var>f</var> in Hz und Startphase <var>φ</var> im Bogenmaß. Die Federformel gilt für das ideale ungedämpfte Federpendel.</small>
+      </div>
+      <p>An den Umkehrpunkten steht die Masse kurz still. Dort ist die potenzielle Schwingungsenergie ½<var>Dy</var>² maximal. In der Ruhelage ist die kinetische Energie ½<var>mv</var>² maximal. Ohne Dämpfung bleibt ihre Summe konstant.</p>
+      <p class="example"><strong>Probe:</strong> Vervierfachst du bei gleicher Feder die Masse, verdoppelt sich die Periodendauer.</p>
+      <details class="simulation" data-src="../sinus-selbstlernen/html/index.html"><summary>Simulation: Amplitude und Kreisfrequenz verändern</summary><a href="../sinus-selbstlernen/html/index.html">Sinus-Lernpfad öffnen</a></details>
+      <details class="exercise">
+        <summary>Messdaten auswerten: Wie hängt die Periode von der Masse ab?</summary>
+        <p>Hänge nacheinander 100 g, 200 g und 400 g an dieselbe Feder. Lenke jeweils gleich weit aus. Miss die Zeit für zehn Schwingungen und teile sie durch zehn.</p>
+        <p>Beispieldaten für zehn Schwingungen sind 6,3 s, 8,9 s und 12,6 s. Zeichne in einer Tabellenkalkulation <var>T</var>² gegen <var>m</var> in kg, füge eine Ausgleichsgerade hinzu und bestimme <var>D</var> aus ihrer Steigung <var>s</var> mit <var>D</var> = 4π²/<var>s</var>. Die Beispieldaten ergeben ungefähr 10 N/m.</p>
+      </details>
+      <ul class="related">
+        <li><a href="../federpendel/html/index.html">Federpendel</a></li>
+        <li><a href="../federpendel-uebung/html/index.html">Diagramm auswerten</a></li>
+        <li><a href="../federpendel-selbstlernen/html/index.html">Zeitgesetz entdecken</a></li>
+        <li><a href="../federpendel-kurven/html/index.html">Messkurven anpassen</a></li>
+        <li><a href="../federpendel-energie/html/index.html">Energie und Dämpfung</a></li>
+      </ul>
+      <fieldset><legend>Das kann ich</legend>
+        <label><input type="checkbox" id="schwingung-werte"> Amplitude, Periode und Startphase aus einer Kurve ablesen.</label>
+        <label><input type="checkbox" id="schwingung-kurven"> Die Kurven für Auslenkung, Geschwindigkeit und Beschleunigung zuordnen.</label>
+        <label><input type="checkbox" id="schwingung-versuch"> Einen Versuch planen, bei dem ich den Einfluss von Masse oder Federkonstante auf die Periode prüfe.</label>
+        <label><input type="checkbox" id="schwingung-energie"> Die Energieumwandlung zwischen Ruhelage und Umkehrpunkt erklären.</label>
+      </fieldset>
+    </section>
+
+    <section class="panel" id="ausbreitung">
+      <h2>Ausbreitung und Wellenlänge</h2>
+      <p>Ein Wellenberg wandert, während die Teilchen des Mediums um ihre Ruhelage schwingen. In einem Ortsdiagramm ist die Wellenlänge <var>λ</var> der Abstand zweier benachbarter Berge. An einem festen Ort vergeht zwischen zwei Bergen die Periodendauer <var>T</var>.</p>
+      <div class="formula"><var>c</var> = <var>λf</var> = <var>λ</var>/<var>T</var><small><var>c</var> in m/s und <var>λ</var> in m.</small></div>
+      <div class="lab" data-lab="wavelength">
+        <h3>Wellenlänge bei gleichem Tempo</h3>
+        <label>Frequenz <output data-value>440 Hz</output><input type="range" min="220" max="880" step="10" value="440"></label>
+        <p>Bei Schall in Luft mit <var>c</var> = 343 m/s ergibt sich <strong>λ = <output data-result>0,78 m</output></strong>.</p>
+        <canvas width="640" height="120" role="img" aria-label="Ortsdiagramm der Welle über eine Strecke von zwei Metern">Ortsdiagramm der Welle von 0 bis 2 m.</canvas>
+        <div class="axis-label" aria-hidden="true"><span>0 m</span><span>2 m</span></div>
+      </div>
+      <fieldset><legend>Das kann ich</legend>
+        <label><input type="checkbox" id="ausbreitung-diagramme"> Wellenlänge und Periodendauer im passenden Diagramm markieren.</label>
+        <label><input type="checkbox" id="ausbreitung-rechnen"> Aus zwei Größen die dritte berechnen und die Einheiten angeben.</label>
+      </fieldset>
+    </section>
+
+    <section class="panel" id="huygens">
+      <h2>Huygens: Wie wandert eine Wellenfront?</h2>
+      <p>Eine Front verbindet Punkte gleicher Phase. In der Wellenwanne erzeugt eine punktförmige Quelle Kreisfronten. Bei einer ebenen Welle verlaufen die Fronten parallel und die Ausbreitungsrichtung steht senkrecht darauf.</p>
+      <p>In der Wellenwanne kannst du eine Spitze als Kreiswellenquelle und einen geraden Erreger für ebene Fronten verwenden. Verfolge in der Draufsicht, wie sich die Front nach einem gleichen Zeitintervall weiterbewegt.</p>
+      <p>Im huygensschen Modell ist jeder Punkt einer Front Ausgangspunkt einer Elementarwelle. Die gemeinsame Tangente an die vorwärts laufenden Elementarwellen liefert die nächste Front. Nach der Zeit <var>Δt</var> ist der Radius im jeweiligen Medium <var>r</var> = <var>c</var> · <var>Δt</var>.</p>
+      <details class="simulation" data-src="../huygens/index.html"><summary>Simulation: Ebene Wellen konstruieren</summary><a href="../huygens/index.html">Huygens-Labor öffnen</a></details>
+      <fieldset><legend>Das kann ich</legend>
+        <label><input type="checkbox" id="huygens-fronten"> Kreisfronten und ebene Fronten erkennen und ihre Ausbreitungsrichtungen einzeichnen.</label>
+        <label><input type="checkbox" id="huygens-tangente"> Aus Elementarwellen eine neue Front konstruieren.</label>
+      </fieldset>
+    </section>
+
+    <section class="panel" id="reflexion">
+      <h2>Reflexion</h2>
+      <p>Trifft eine ebene Welle schräg auf eine glatte Grenzfläche, erreicht die Front deren Punkte nacheinander. Die reflektierten Elementarwellen wachsen im Einfallsmedium. Ihre Einhüllende gibt die reflektierte Front.</p>
+      <div class="formula">Einfallswinkel = Reflexionswinkel<small>Beide Winkel werden zwischen Ausbreitungsrichtung und Lot gemessen.</small></div>
+      <details class="simulation" data-src="../huygens/karaoke/index.html?modus=reflexion"><summary>Karaoke: Reflektierte Front Schritt für Schritt</summary><a href="../huygens/karaoke/index.html?modus=reflexion">Reflexions-Karaoke öffnen</a></details>
+      <fieldset><legend>Das kann ich</legend>
+        <label><input type="checkbox" id="reflexion-lot"> Das Lot einzeichnen und den reflektierten Strahl konstruieren.</label>
+        <label><input type="checkbox" id="reflexion-boegen"> Erklären, warum früh gestartete Elementarwellen größere Radien haben.</label>
+      </fieldset>
+    </section>
+
+    <section class="panel" id="brechung">
+      <h2>Brechung</h2>
+      <p>Beim Übergang in ein anderes Medium bleibt die Frequenz gleich. Ändert sich die Ausbreitungsgeschwindigkeit, ändert sich die Wellenlänge. Bei schrägem Einfall ändert sich auch die Ausbreitungsrichtung.</p>
+      <div class="formula">sin <var>α</var> / sin <var>β</var> = <var>c</var><sub>1</sub> / <var>c</var><sub>2</sub> = <var>λ</var><sub>1</sub> / <var>λ</var><sub>2</sub><small><var>α</var> und <var>β</var> sind die Winkel zum Lot. Bei senkrechtem Einfall läuft die Welle geradeaus.</small></div>
+      <p class="example"><strong>Probe:</strong> Bei 45° Einfall und halbem Tempo im zweiten Medium ist auch die Wellenlänge halb so groß. Der gebrochene Strahl liegt mit etwa 21° näher am Lot.</p>
+      <details class="simulation" data-src="../huygens/karaoke/index.html"><summary>Karaoke: Gebrochene Front Schritt für Schritt</summary><a href="../huygens/karaoke/index.html">Brechungs-Karaoke öffnen</a></details>
+      <details class="simulation" data-src="../huygens/index.html#brechung"><summary>Simulation: Brechung selbst konstruieren</summary><a href="../huygens/index.html#brechung">Brechungslabor öffnen</a></details>
+      <fieldset><legend>Das kann ich</legend>
+        <label><input type="checkbox" id="brechung-groessen"> Vorhersagen, wie sich Geschwindigkeit, Wellenlänge und Frequenz beim Übergang verhalten.</label>
+        <label><input type="checkbox" id="brechung-richtung"> Die Richtung der Brechung begründen und den Winkel berechnen.</label>
+      </fieldset>
+    </section>
+
+    <section class="panel" id="beugung">
+      <h2>Beugung am Spalt</h2>
+      <p>Hinter einem Spalt erreicht die Welle auch Bereiche im geometrischen Schatten. Im huygensschen Modell gehen von der gesamten Öffnung Elementarwellen aus, die sich überlagern. Ist die Öffnung etwa so breit wie die Wellenlänge oder kleiner, breitet sich die Welle besonders stark seitlich aus.</p>
+      <div class="formula">Einzelspalt, erstes Minimum im Fernfeld &nbsp; <var>b</var> sin <var>θ</var> = <var>λ</var><small><var>b</var> ist die Spaltbreite. Ein erstes Minimum bei einem Winkel unter 90° gibt es nur für <var>b</var> &gt; <var>λ</var>.</small></div>
+      <details class="simulation" data-src="../huygens/index.html#spalt"><summary>Simulation: Spaltbreite und Beugungsmuster</summary><a href="../huygens/index.html#spalt">Beugungslabor öffnen</a></details>
+      <fieldset><legend>Das kann ich</legend>
+        <label><input type="checkbox" id="beugung-breite"> Vorhersagen, wie sich das Muster bei kleinerer Spaltbreite verändert.</label>
+        <label><input type="checkbox" id="beugung-schatten"> Mithilfe von Elementarwellen erklären, wie die Welle hinter die Blende gelangt.</label>
+      </fieldset>
+    </section>
+
+    <section class="panel" id="interferenz">
+      <h2>Superposition und Interferenz</h2>
+      <p>Am Messpunkt werden die momentanen Auslenkungen mit Vorzeichen addiert. Ein dauerhaftes Interferenzmuster braucht eine feste Phasenbeziehung. Bei zwei gleichphasigen Quellen gleicher Frequenz entscheidet der Gangunterschied <var>Δs</var> darüber, wie die Wellen am Messpunkt zusammentreffen.</p>
+      <div class="formula">
+        <div><var>y</var><sub>ges</sub> = <var>y</var><sub>1</sub> + <var>y</var><sub>2</sub></div>
+        <div>Verstärkung bei <var>Δs</var> = <var>kλ</var> &nbsp;·&nbsp; Abschwächung bei <var>Δs</var> = (<var>k</var> + ½)<var>λ</var></div>
+        <small><var>Δs</var> ist der Betrag der Wegdifferenz, <var>k</var> = 0, 1, 2, … . Vollständige Auslöschung setzt gleich große Amplituden am Messpunkt voraus. Bei gegenphasigen Quellen vertauschen sich die Bedingungen.</small>
+      </div>
+      <details class="simulation" data-src="../wellen/index.html"><summary>Simulation: Zwei Quellen und ein beweglicher Messpunkt</summary><a href="../wellen/index.html">Zwei-Quellen-Simulation öffnen</a></details>
+      <details class="exercise">
+        <summary>Alltag: Wann hilft Gegenschall gegen Störgeräusche?</summary>
+        <p>Vergleiche gleichmäßiges Brummen im Zug mit mehreren Stimmen im selben Wagen. Aktive Kopfhörer können tiefes, gleichmäßiges Brummen am Ohr gut abschwächen. Bei schnellen Änderungen und hohen Frequenzen sind Pegel und Gegenphase schwerer präzise zu treffen. Für Stimmen kann eine dichte Ohrmuschel die bessere Ergänzung sein.</p>
+        <p>Begründe anhand der Simulation: Warum kann Gegenschall an einem Messpunkt gut wirken und wenige Zentimeter daneben anders ausfallen?</p>
+      </details>
+      <p class="example"><strong>Probe:</strong> Stell gleiche Frequenzen ein und setze den Messpunkt mittig zwischen die Quellen. Was ändert sich dort, wenn du von 0° auf 180° Quellenphase wechselst?</p>
+      <fieldset><legend>Das kann ich</legend>
+        <label><input type="checkbox" id="interferenz-wege"> Aus zwei Wegen den Gangunterschied berechnen und das Ergebnis deuten.</label>
+        <label><input type="checkbox" id="interferenz-ausloeschung"> Erklären, wann die Summe am Messpunkt dauerhaft null ist.</label>
+        <label><input type="checkbox" id="interferenz-laerm"> Gegenschall und passive Dämmung für ein konkretes Störgeräusch vergleichen und eine Wahl begründen.</label>
+      </fieldset>
+    </section>
+
+    <section class="panel" id="saite">
+      <h2>Stehende Wellen auf Saiten und in Rohren</h2>
+      <p>Zwei gegenläufige Wellen gleicher Frequenz und Amplitude bilden durch Überlagerung eine stehende Welle. Knoten bleiben in Ruhe, Bäuche schwingen am stärksten. Bei einer beidseitig festen Saite liegen Knoten an beiden Enden.</p>
+      <div class="formula">
+        <div><var>λ</var><sub>n</sub> = 2<var>L</var>/<var>n</var> &nbsp;·&nbsp; <var>f</var><sub>n</sub> = <var>nc</var>/(2<var>L</var>)</div>
+        <small><var>n</var> = 1, 2, 3, … . Für die ideale Saite gilt <var>c</var> = √(<var>F</var>/<var>μ</var>) mit Zugkraft <var>F</var> in N und Massenbelegung <var>μ</var> in kg/m.</small>
+      </div>
+      <h3>Was ändert sich am offenen Rohrende?</h3>
+      <p>Am offenen Ende kann die Luft hin und her schwingen. Im idealisierten Modell liegt dort ein <strong>Auslenkungsbauch und ein Druckknoten</strong>. Am geschlossenen Ende liegt ein <strong>Auslenkungsknoten und ein Druckbauch</strong>.</p>
+      <div class="formula">
+        <div>Beidseitig offen: <var>λ</var><sub>n</sub> = 2<var>L</var>/<var>n</var> &nbsp;·&nbsp; <var>f</var><sub>n</sub> = <var>nc</var>/(2<var>L</var>)</div>
+        <div>Einseitig geschlossen: <var>λ</var><sub>n</sub> = 4<var>L</var>/(2<var>n</var> − 1) &nbsp;·&nbsp; <var>f</var><sub>n</sub> = (2<var>n</var> − 1)<var>c</var>/(4<var>L</var>)</div>
+        <small><var>n</var> = 1, 2, 3, … zählt die Moden. Im idealen einseitig geschlossenen Rohr treten die Frequenzen <var>f</var><sub>1</sub>, 3<var>f</var><sub>1</sub>, 5<var>f</var><sub>1</sub>, … auf.</small>
+      </div>
+      <p class="example"><strong>Probe:</strong> In ein beidseitig offenes Rohr passt bei der Grundschwingung eine halbe Wellenlänge. Verschließt du ein Ende, passt eine Viertelwellenlänge hinein. Bei gleicher Rohrlänge halbiert sich die Grundfrequenz im Modell.</p>
+      <div class="lab" data-lab="string">
+        <h3>Schwingungsformen vergleichen</h3>
+        <label>Saite oder Rohr
+          <select>
+            <option value="fixed">Saite mit zwei festen Enden</option>
+            <option value="open">Rohr mit zwei offenen Enden</option>
+            <option value="mixed">Rohr links geschlossen, rechts offen</option>
+          </select>
+        </label>
+        <label>Mode <output data-value>1</output><input type="range" min="1" max="6" step="1" value="1"></label>
+        <p><output data-result>1 Bauch · 2 Knoten · λ = 2 L</output></p>
+        <canvas width="640" height="120" role="img" aria-label="Zwei maximale Auslenkungen der stehenden Welle mit markierten Knoten">Schwingungsform der Saite.</canvas>
+        <div class="axis-label" aria-hidden="true"><span data-left>Festes Ende</span><span data-right>Festes Ende</span></div>
+        <p>Die Kurven zeigen zwei entgegengesetzte Momentaufnahmen der Auslenkung. Bei der Luftsäule geben sie die Längsauslenkung entlang des Rohrs an. Die Punkte markieren Auslenkungsknoten.</p>
+      </div>
+      <details class="simulation" data-src="../saitenschwingungen/html/index.html#masse"><summary>Simulation: Massenbelegung und Laufzeit</summary><a href="../saitenschwingungen/html/index.html">Saitenstationen öffnen</a></details>
+      <fieldset><legend>Das kann ich</legend>
+        <label><input type="checkbox" id="saite-knoten"> Knoten und Bäuche markieren und ihre Entstehung erklären.</label>
+        <label><input type="checkbox" id="saite-frequenz"> Eine Grundfrequenz berechnen und erklären, welchen Einfluss Länge und Spannung auf die Tonhöhe haben.</label>
+        <label><input type="checkbox" id="rohr-enden"> Druck und Auslenkung am offenen und geschlossenen Rohrende unterscheiden.</label>
+        <label><input type="checkbox" id="rohr-moden"> Die Grundschwingung für beide Rohrtypen skizzieren und die Grundfrequenzen vergleichen.</label>
+      </fieldset>
+    </section>
+
+    <section class="panel" id="licht">
+      <h2>Licht am Doppelspalt und Gitter</h2>
+      <p>Regelmäßig wechselnde helle und dunkle Streifen sind ein Nachweis für die Wellennatur des Lichts. Beim Doppelspalt lassen sich die dunklen Streifen zwischen den Maxima durch gegenphasiges Eintreffen erklären.</p>
+      <p>Bei senkrechtem Einfall beleuchtet dieselbe Welle alle Spalte. Helle Maxima liegen dort, wo der Gangunterschied benachbarter Spalte ein ganzzahliges Vielfaches der Wellenlänge ist. Ein Gitter mit vielen beleuchteten Spalten erzeugt schmalere Hauptmaxima als der Doppelspalt mit gleichem Spaltabstand.</p>
+      <div class="formula"><var>d</var> sin <var>θ</var><sub>k</sub> = <var>kλ</var> &nbsp;·&nbsp; tan <var>θ</var><sub>k</sub> = <var>x</var><sub>k</sub>/<var>l</var><small><var>d</var> ist der Spaltabstand, <var>x</var><sub>k</sub> der Abstand zum Zentralmaximum und <var>l</var> der Schirmabstand. Die Lageformel gilt im Fernfeld.</small></div>
+      <div class="lab" data-lab="grating">
+        <h3>Gitter: Wie weit liegt die erste Ordnung außen?</h3>
+        <label>Wellenlänge <output data-value>550 nm</output><input type="range" min="400" max="700" step="10" value="550"></label>
+        <p>Bei 500 Linien/mm (<var>d</var> = 2 µm) und 1 m Schirmabstand liegt sie bei <strong><output data-result>29 cm</output></strong> vom Zentrum.</p>
+        <div class="screen" role="img" aria-label="Schirm von minus 40 bis plus 40 Zentimeter mit dem Zentralmaximum und den beiden Maxima erster Ordnung"><i></i><i></i><i></i></div>
+        <div class="axis-label" aria-hidden="true"><span>−40 cm</span><span>0</span><span>+40 cm</span></div>
+      </div>
+      <p class="example"><strong>Messbeispiel:</strong> Bei <var>d</var> = 2 µm, <var>l</var> = 1 m und <var>x</var><sub>1</sub> = 0,30 m ergibt sich <var>λ</var> = <var>d</var> sin(arctan(0,30)) ≈ 575 nm. Bei weißem Licht überlagern sich die Farben in der nullten Ordnung. Seitlich werden sie nach Wellenlänge aufgefächert.</p>
+      <fieldset><legend>Das kann ich</legend>
+        <label><input type="checkbox" id="licht-messung"> Aus der Lage eines Maximums die Wellenlänge bestimmen.</label>
+        <label><input type="checkbox" id="licht-farben"> Erklären, warum Rot in derselben Ordnung weiter außen liegt als Blau.</label>
+      </fieldset>
+    </section>
+
+    <section class="panel" id="polarisation">
+      <h2>Transversal, longitudinal und polarisiert</h2>
+      <p>Bei einer Transversalwelle schwingt die Auslenkung quer zur Laufrichtung, etwa bei einer Welle auf einer Saite. Bei einer Longitudinalwelle schwingt sie längs der Laufrichtung, etwa bei einer Schallwelle in Luft. Darum lässt sich nur eine Transversalwelle linear polarisieren.</p>
+      <p>Bei linear polarisiertem Licht schwingt das elektrische Feld in einer festen Richtung quer zur Ausbreitung. Ein idealer Analysator lässt nur die Feldkomponente entlang seiner Durchlassrichtung passieren.</p>
+      <div class="formula"><var>I</var> = <var>I</var><sub>0</sub> cos² <var>α</var><small><var>α</var> ist der Winkel zwischen der Polarisation des einfallenden Lichts und der Durchlassrichtung.</small></div>
+      <div class="lab" data-lab="polarizer">
+        <h3>Analysator drehen</h3>
+        <label>Winkel <output data-value>45°</output><input type="range" min="0" max="90" value="45"></label>
+        <p>Durchgelassene Intensität <strong><output data-result>50 %</output></strong></p>
+        <div class="polarizers" role="img" aria-label="Links feste Polarisationsrichtung, rechts drehbare Durchlassrichtung. Die Helligkeit rechts zeigt die durchgelassene Intensität."><i></i><i></i></div>
+      </div>
+      <fieldset><legend>Das kann ich</legend>
+        <label><input type="checkbox" id="polarisation-vergleich"> Quer- und Längsschwingungen am Beispiel unterscheiden.</label>
+        <label><input type="checkbox" id="polarisation-filter"> Vorhersagen, wie viel linear polarisiertes Licht bei parallelen oder gekreuzten Filterrichtungen durchkommt.</label>
+      </fieldset>
+    </section>
+  </main>
+  <footer><a href="https://lehrplannavigator.nrw.de/system/files/media/document/file/gost_klp_ph_2022_06_07.pdf#page=35">Kernlehrplan Physik NRW, Grundkurs, S. 35–37</a></footer>
+</body>
+</html>

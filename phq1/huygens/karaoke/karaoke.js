@@ -9,6 +9,96 @@ const stages = [
   ["Durchlauf mit mehr Elementarwellen", "Welche gemeinsame Linie berührt die Bögen einer Farbe von außen?"],
 ];
 
+const refractionHints = [
+  [
+    "Punkt 1 hat Premiere. Dort erreicht die blaue Front zuerst die Grenzfläche.",
+    "Die Front kommt schräg an. Zeig, welcher Punkt deshalb zuerst dran ist.",
+    "Am ersten Kontaktpunkt beginnt im unteren Medium eine Elementarwelle.",
+    "Die blaue Linie ist die Wellenfront. Verfolge sie bis zu ihrem ersten Kontakt mit der Grenze.",
+    "Der erste Bogen hat gerade erst angefangen. Im Moment des Kontakts ist sein Radius null.",
+  ],
+  [
+    "Blau erreicht Punkt 2, Grün erreicht Punkt 1. Zeig beide Stellen.",
+    "Zwei Farben, zwei Startpunkte. Welcher blaue Bogen hat dabei schon Vorsprung?",
+    "Bei Punkt 1 beginnt jetzt auch eine grüne Elementarwelle. Die blaue von dort ist schon gewachsen.",
+    "Gleicher Startmoment, verschiedene Orte. Schau, wo die blaue und die grüne Front jetzt ankommen.",
+    "Die Grenzfläche verteilt keine Startnummern. Die Farbe zeigt, welche Front den jeweiligen Bogen ausgelöst hat.",
+  ],
+  [
+    "Sortiere die Bögen nach Farbe. Jede Farbe gehört hier zu einer einfallenden Front.",
+    "Gelb ist jetzt bei Punkt 1. Welche Farben waren dort schon vorher?",
+    "Die blauen Bögen haben dieselbe Front als Auslöser. Ihre Startpunkte liegen an verschiedenen Stellen der Grenze.",
+    "Blau hat schon mehrere Punkte erreicht. Such einen blauen Bogen und zeig seinen Mittelpunkt.",
+    "Die dritte Front kommt gerade an. Vergleiche ihren Startpunkt mit dem der ersten Front.",
+  ],
+  [
+    "Der ältere Bogen hat mehr Zeit zum Wachsen. Such bei einer Farbe den ältesten.",
+    "Alle Bögen unten wachsen mit derselben Geschwindigkeit. Was unterscheidet dann zwei verschieden große blaue Bögen?",
+    "Radius ist hier Geschwindigkeit mal Zeit seit dem Kontakt. Zeig am Bild, wo die Uhr früher loslief.",
+    "Größer heißt hier länger unterwegs. Vergleiche zwei Bögen derselben Farbe.",
+    "Die schräge Front erreicht die Punkte nacheinander. Erzähl, was dieser Zeitversatz mit den Radien macht.",
+  ],
+  [
+    "Der blaue Bogen von Punkt 1 war am längsten unterwegs. Wo siehst du das?",
+    "Wer hat den größten Radius? Such zuerst nach der Welle mit dem frühesten Start.",
+    "Die fünfte Front erreicht gerade die Grenze. Vergleiche ihren Start mit dem Vorsprung des ältesten Bogens.",
+    "Alle Elementarwellen unten wachsen mit halbem Tempo gegenüber der einfallenden Welle. Welche hatte dafür am meisten Zeit?",
+    "Preis für den größten Bogen geht an den frühesten Start. Zeig die Gewinnerfarbe und ihren Startpunkt.",
+  ],
+  [
+    "Denk dir ein Lineal, das gleichfarbige Bögen außen berührt. Seine Kante zeigt die gebrochene Front.",
+    "Die zusätzlichen Bögen starten zwischen den markierten Punkten. Welche gemeinsame Kante zeichnen sie nach?",
+    "Die gebrochene Front ist die Einhüllende gleichfarbiger Bögen. Zeig ungefähr, wo sie verläuft.",
+    "Unten ist die Welle langsamer. Die gebrochene Ausbreitungsrichtung liegt dadurch näher am Lot.",
+    "Zeichne die gemeinsame Tangente gedanklich ein. Die neue Ausbreitungsrichtung steht senkrecht darauf.",
+  ],
+];
+
+const reflectionHints = [
+  [
+    "Punkt 1 ist zuerst dran. Dort erreicht die blaue Front die reflektierende Fläche.",
+    "Schräger Anflug, erster Kontakt links bei Punkt 1. Zeig, wo der erste Halbkreis beginnt.",
+    "Hier startet die erste reflektierte Elementarwelle. Sie breitet sich im Einfallsmedium aus.",
+    "Der erste reflektierte Bogen hat beim Kontakt Radius null. Wo wächst er gleich los?",
+    "Der Pfeil zeigt die Einfallsrichtung. Welche Stelle der Fläche erreicht die blaue Front zuerst?",
+  ],
+  [
+    "Blau erreicht Punkt 2, Grün erreicht Punkt 1. Wo hat sich schon ein blauer Bogen ausgebreitet?",
+    "Punkt 1 bekommt grünen Besuch. Der blaue Bogen von dort ist schon eine Weile unterwegs.",
+    "Zwei neue Startpunkte zugleich. Such den grünen und den blauen auf der Fläche.",
+    "Die reflektierten Bögen wachsen oberhalb der Fläche. Zeig, von wo der schon sichtbare Bogen ausgeht.",
+    "Ein Punkt kann nacheinander mehrere Elementarwellen starten. Welche beiden Farben sind bei Punkt 1 schon angekommen?",
+  ],
+  [
+    "Farbe ist hier das Trikot der Front. Welche Bögen spielen im blauen Team?",
+    "Gelb erreicht jetzt Punkt 1. Wo haben die blauen Elementarwellen schon einen Vorsprung?",
+    "Gleichfarbige Bögen wurden von derselben Front ausgelöst. Zeig zwei ihrer Startorte.",
+    "Eine blaue Front, mehrere blaue Bögen. Was ist auf der Fläche zwischen ihren Starts passiert?",
+    "Such einen grünen Bogen und seinen Mittelpunkt. Welche Front hat ihn ausgelöst?",
+  ],
+  [
+    "Die reflektierten Bögen wachsen alle mit demselben Tempo. Der größere Bogen hatte mehr Zeit.",
+    "Schau auf zwei blaue Bögen. Welcher hatte beim Start die Nase vorn?",
+    "Die Front streicht schräg über die Fläche. Erklär damit, warum die Bögen derselben Farbe verschieden groß sind.",
+    "Im Einfallsmedium bleibt die Wellengeschwindigkeit gleich. Welche Größe im Produkt aus Tempo und Zeit unterscheidet sich?",
+    "Stell dir für jeden Bogen eine Stoppuhr ab Kontakt vor. Welche Uhr läuft schon am längsten?",
+  ],
+  [
+    "Der größte Bogen gehört zur ersten Front und startet bei Punkt 1. Zeig, wie du das am Bild erkennst.",
+    "Violett trifft gerade ein. Welche Elementarwelle hatte dagegen den längsten Anlauf?",
+    "Bei gleichem Tempo gewinnt der früheste Start. Such den größten Radius oberhalb der Fläche.",
+    "Verfolge den größten blauen Bogen zu seinem Mittelpunkt. Welches Ereignis hat ihn gestartet?",
+    "Blau bei Punkt 1 hatte den größten Zeitvorsprung. Vergleiche den Bogen mit einem jüngeren derselben Farbe.",
+  ],
+  [
+    "Leg gedanklich ein Lineal an die Außenseiten gleichfarbiger Bögen. Diese Kante ist die reflektierte Front.",
+    "Auch zwischen den markierten Punkten entstehen Elementarwellen. Ihre gemeinsame Einhüllende ergibt die reflektierte Front.",
+    "Die reflektierte Ausbreitungsrichtung steht senkrecht auf der gemeinsamen Tangente. Zeig, wohin sie weist.",
+    "Die Ausbreitungsrichtungen liegen auf verschiedenen Seiten des Lots. Beide bilden hier 45 Grad mit ihm.",
+    "Die Winkel passen spiegelbildlich ans Lot. Such im Bild die reflektierte Richtung und die zugehörige Front.",
+  ],
+];
+
 const presentation = document.querySelector("#presentation");
 const frontGroup = document.querySelector("#fronts");
 const intermediateGroup = document.querySelector("#intermediate-wavelets");
@@ -18,12 +108,15 @@ const progress = document.querySelector("#step");
 const progressMarks = document.querySelectorAll(".progress-track i");
 const stageTitle = document.querySelector("#stage-title");
 const prompt = document.querySelector("#prompt");
+const hint = document.querySelector("#hint");
+const showHint = document.querySelector("#show-hint");
 const previous = document.querySelector("#previous");
 const next = document.querySelector("#next");
 const fullscreen = document.querySelector("#fullscreen");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const reflection = new URLSearchParams(window.location.search).get("modus") === "reflexion";
+const hints = reflection ? reflectionHints : refractionHints;
 const boundaryY = reflection ? 255 : 191;
 const firstSourceX = 194;
 const sourceSpacing = reflection ? 66 : 100;
@@ -153,6 +246,7 @@ function updateStage() {
 function goTo(target) {
   if (moving || target === step || target < 0 || target >= stages.length) return;
 
+  hint.textContent = "";
   const replay = target === replayStep;
   const from = replay ? 0 : Math.min(step, lastContact);
   const to = replay ? lastContact : target;
@@ -161,6 +255,7 @@ function goTo(target) {
     moving = false;
     previous.removeAttribute("aria-disabled");
     next.removeAttribute("aria-disabled");
+    showHint.removeAttribute("aria-disabled");
     if (step === 0 && document.activeElement === previous) next.focus();
     draw(to, replay);
     updateStage();
@@ -179,6 +274,7 @@ function goTo(target) {
   moving = true;
   previous.setAttribute("aria-disabled", "true");
   next.setAttribute("aria-disabled", "true");
+  if (!replay) showHint.setAttribute("aria-disabled", "true");
   const duration = millisecondsPerStep * Math.abs(to - from);
   let started;
   function animate(now) {
@@ -196,6 +292,12 @@ function goTo(target) {
 
 previous.addEventListener("click", () => goTo(step - 1));
 next.addEventListener("click", () => goTo(step === stages.length - 1 ? 0 : step + 1));
+showHint.addEventListener("click", () => {
+  if (moving && step !== replayStep) return;
+
+  const choices = hints[step].filter(text => text !== hint.textContent);
+  hint.textContent = choices[Math.floor(Math.random() * choices.length)];
+});
 
 document.addEventListener("keydown", (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;

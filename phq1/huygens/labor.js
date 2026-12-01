@@ -432,3 +432,12 @@ for (const [index, tab] of tabs.entries()) {
     selectTab(tabs[next], true);
   });
 }
+
+function selectLinkedTab() {
+  const panelId = window.location.hash.slice(1);
+  const linked = [...tabs].find(tab => tab.getAttribute('aria-controls') === panelId);
+  if (linked) selectTab(linked);
+}
+
+selectLinkedTab();
+window.addEventListener('hashchange', selectLinkedTab);

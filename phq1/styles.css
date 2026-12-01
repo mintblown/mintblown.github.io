@@ -165,3 +165,5 @@ footer { padding-bottom: 30px; color: #7a8794; font-size: .87rem; }
 .comparison-answer table { min-width: 620px; }
 .comparison-answer th, .comparison-answer td { text-align: left; white-space: normal; vertical-align: top; line-height: 1.5; }
 .comparison-answer > p { margin: 0; padding: 17px 19px; line-height: 1.65; }
+
+.overview-entry { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin-top: 1.15rem; }

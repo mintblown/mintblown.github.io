@@ -86,11 +86,15 @@
     </figure>
 
     <section class="stage">
-      <div class="stage-copy" aria-live="polite" aria-atomic="true">
-        <h2 id="stage-title">Der erste Kontakt</h2>
-        <p id="prompt">Wo entsteht die erste Elementarwelle?</p>
+      <div class="stage-copy">
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="stage-title">Der erste Kontakt</h2>
+          <p id="prompt">Wo entsteht die erste Elementarwelle?</p>
+        </div>
+        <p id="hint" role="status" aria-atomic="true"></p>
       </div>
       <div class="controls">
+        <button id="show-hint" type="button" aria-controls="hint">Hilfstext</button>
         <button id="previous" type="button" disabled>Zurück</button>
         <button id="next" class="primary" type="button">Weiter</button>
       </div>

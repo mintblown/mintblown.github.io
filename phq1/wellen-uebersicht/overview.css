@@ -1,0 +1,96 @@
+.overview { max-width: 920px; padding-bottom: 3rem; }
+.overview .article-hero {
+  background: #19374e;
+  color: #fff;
+}
+.overview .article-hero .eyebrow { color: #a4d8ed; }
+.overview .article-hero p:last-child { color: #e2eff7; }
+.contents, .related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+.contents { margin-block: 1.25rem; }
+.contents a {
+  padding: .38rem .72rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: #254c69;
+  text-decoration: none;
+}
+.contents a:hover { background: var(--soft); }
+.progress-label { margin-bottom: 1.25rem; color: var(--muted); }
+.progress-label output { font-weight: 700; }
+progress { display: block; width: 100%; margin-top: .35rem; accent-color: #267373; }
+.panel {
+  margin-bottom: 1rem;
+  padding: clamp(1.05rem, 3.8vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  line-height: 1.58;
+  scroll-margin-top: 1rem;
+}
+.panel h2 { margin-bottom: .55rem; font-size: clamp(1.45rem, 3.5vw, 2rem); line-height: 1.2; }
+.panel a, .overview + footer a { color: #255677; text-underline-offset: .17em; }
+.panel var { font-family: Georgia, serif; }
+.panel .formula { padding: .75rem 1rem; overflow-wrap: anywhere; }
+.panel .formula small { font-size: .92rem; }
+.example { margin-top: 1rem; }
+.simulation {
+  margin: 1rem 0;
+  border: 1px solid #b8d3df;
+  border-radius: 12px;
+  background: #f0f7fa;
+}
+.simulation summary { padding: .75rem .85rem; cursor: pointer; color: #214e67; font-weight: 700; }
+.simulation a { display: inline-block; margin: 0 .85rem .75rem; }
+.simulation iframe { display: block; width: 100%; height: clamp(28rem, 76vh, 52rem); border: 0; border-top: 1px solid #b8d3df; background: #fff; }
+.related { padding: 0; list-style: none; gap: .35rem 1rem; }
+.panel fieldset {
+  min-width: 0;
+  margin: 1.15rem 0 0;
+  padding: .35rem .85rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f8fafc;
+}
+.panel legend { padding-inline: .35rem; color: #234e66; font-weight: 700; }
+.panel fieldset label { display: flex; align-items: baseline; gap: .65rem; padding-block: .2rem; }
+.panel input[type="checkbox"] { flex: 0 0 auto; margin: 0; accent-color: #267373; }
+.lab { margin-block: 1rem; padding: 1rem; border-radius: 12px; background: #edf5f4; }
+.lab h3 { margin-bottom: .5rem; }
+.lab p { margin-bottom: .55rem; }
+.lab label { display: block; font-weight: 700; }
+.lab select { display: block; max-width: 100%; margin: .35rem 0 .75rem; padding: .35rem; font: inherit; }
+.lab input[type="range"] { display: block; width: min(100%, 24rem); margin: .45rem 0 .75rem; accent-color: #267373; }
+.lab canvas { display: block; width: 100%; height: auto; background: #f9fdfd; border: 1px solid #bdd5d4; }
+.axis-label { display: flex; justify-content: space-between; color: var(--muted); font-size: .875rem; }
+.screen {
+  position: relative;
+  height: 4rem;
+  border-radius: 6px;
+  background: #142031;
+}
+.screen i { position: absolute; top: 20%; height: 60%; width: 5px; background: var(--light, #a5e865); transform: translateX(-50%); }
+.screen i:first-child { left: calc(50% - var(--shift, 36%)); }
+.screen i:nth-child(2) { left: 50%; }
+.screen i:last-child { left: calc(50% + var(--shift, 36%)); }
+.polarizers { display: flex; gap: .75rem; }
+.polarizers i {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  border: 1px solid #274257;
+  background: #fff4bb;
+}
+.polarizers i:last-child { background: color-mix(in srgb, #fff4bb var(--transmission, 50%), #243446); }
+.polarizers i::before { content: ""; width: 3px; height: 65%; background: #789098; }
+.polarizers i:last-child::before { transform: rotate(var(--angle, 45deg)); }
+.overview a:focus-visible, .overview summary:focus-visible { outline: 3px solid #bb774c; outline-offset: 3px; }
+.exercise { margin-block: 1rem; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: 12px; }
+.exercise summary { cursor: pointer; color: #214e67; font-weight: 700; }
+.exercise p { margin: .55rem 0 0; }

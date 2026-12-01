@@ -1,0 +1,56 @@
+#field-caption, #deflection-caption { margin: .65rem 0 0; }
+.millikan-chamber {
+  overflow: hidden;
+  border: 1px solid #b8d3df;
+  border-radius: 10px;
+  background: #19374e;
+}
+.millikan-plate { padding: .25rem .6rem; background: #30566a; color: #fff; font-size: .9rem; }
+.millikan-view {
+  position: relative;
+  height: 150px;
+  overflow: hidden;
+  background: repeating-linear-gradient(0deg, #19374e 0 24px, #2c4a60 24px 25px);
+}
+.millikan-drop {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--drop-size);
+  height: var(--drop-size);
+  min-width: 20px;
+  min-height: 20px;
+  margin: -10px;
+  border-radius: 50%;
+  color: #142031;
+  background: #a4d8ed;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.millikan-drop.selected { outline: 2px solid #fff; outline-offset: 3px; background: #ffdfa0; }
+.millikan-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .65rem;
+  margin-block: .65rem;
+}
+.millikan-controls select { margin: 0; }
+.millikan-controls button {
+  padding: .4rem .65rem;
+  border: 1px solid #8aadb9;
+  border-radius: 8px;
+  color: #19374e;
+  background: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.millikan-controls button:disabled { opacity: .55; cursor: default; }
+.millikan-controls button:not(:disabled):hover { background: #ddecf1; }
+.millikan-table-wrap { overflow-x: auto; }
+.millikan-table { width: 100%; border-collapse: collapse; text-align: left; }
+.millikan-table :is(th, td) { padding: .45rem .65rem; border-bottom: 1px solid var(--line); }
+.millikan-table th { background: var(--soft); }
+.millikan-analysis { padding-inline-start: 1.5rem; }
+.millikan-analysis li + li { margin-top: .55rem; }

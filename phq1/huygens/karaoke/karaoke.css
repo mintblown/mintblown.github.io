@@ -78,7 +78,13 @@ svg .boundary { stroke: #c0d0e0; stroke-width: 1.5; }
 .stage { margin-top: 1.15rem; }
 .stage h2 { margin-bottom: .28rem; color: var(--active-front); font-size: clamp(1.25rem, 2.6vw, 1.65rem); }
 .stage p { color: #dce8f6; font-size: clamp(1rem, 2vw, 1.15rem); }
-.controls { display: flex; gap: .55rem; }
+.stage #hint:not(:empty) {
+  margin-top: .65rem;
+  padding-inline-start: .7rem;
+  border-inline-start: 2px solid var(--active-front);
+  color: var(--muted);
+}
+.controls { display: flex; flex-wrap: wrap; gap: .55rem; }
 button {
   min-height: 2.75rem;
   padding: .55rem .95rem;
