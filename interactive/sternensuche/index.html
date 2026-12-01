@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Enttarne drei grüne Raumschiffe der Remoulader mit deinem Subspace-Scanner.">
+  <title>Subspace Scans</title>
+  <link rel="stylesheet" href="spiel.css">
+  <script src="spiel.js" defer></script>
+</head>
+<body>
+  <main>
+    <a class="home" href="../../index.html">Zur Hauptseite</a>
+    <header class="intro">
+      <div>
+        <h1>Subspace Scans</h1>
+        <p>Drei grüne Raumschiffe der Remoulader haben sich getarnt. Spür sie mit deinem Subspace-Scanner auf.</p>
+      </div>
+      <div class="space-art" aria-hidden="true">
+        <div class="planet"></div>
+        <div class="orbit"></div>
+        <div class="shuttle"><i></i></div>
+        <span class="star star-top">✦</span><span class="star star-bottom">✧</span>
+      </div>
+    </header>
+    <div class="mission">
+      <section class="map" aria-label="Scannerkarte">
+        <div class="map-grid">
+          <div class="board" id="board" role="group" aria-label="Hexagonales Weltraumraster"></div>
+          <canvas id="help-lines" class="help-lines" aria-hidden="true" hidden></canvas>
+        </div>
+      </section>
+      <aside class="console" aria-label="Bordfunk">
+        <h2>Bordfunk</h2>
+        <p class="speech" id="message" role="status">Wähle eine Wabe für deinen ersten Scan.</p>
+        <dl class="stats">
+          <div><dt>Enttarnt</dt><dd id="revealed">0 von 3</dd></div>
+          <div><dt>Scans</dt><dd id="scans">0</dd></div>
+        </dl>
+        <details open>
+          <summary>So liest du den Scanner</summary>
+          <p>Ein Scan folgt sechs geraden Linien bis zum Kartenrand. Alle sechs Linien werden gleich markiert. Die Zahl in der Wabe zählt die Echos aus allen Richtungen zusammen. Vergleiche mehrere Scans, um die Schiffe einzugrenzen.</p>
+          <p>Triffst du das richtige Feld, wird das grüne Schiff sichtbar. Die alten Scans zählen danach nur die noch getarnten Schiffe.</p>
+          <p>Mit den Pfeiltasten wechselst du die Wabe. Mit Umschalt und Pfeil hoch oder runter nimmst du die jeweils andere Diagonale. Enter löst den Scan aus.</p>
+        </details>
+        <div class="mission-actions">
+          <button id="help" class="help" type="button" aria-pressed="false" aria-controls="help-lines" disabled>Hilfslinien</button>
+          <button id="restart" class="restart" type="button">Neue Mission</button>
+        </div>
+        <p id="help-legend" class="help-legend" hidden>
+          <span class="possible">Gelb gestrichelt: möglich.</span>
+          <span class="certain">Rot durchgezogen: sicher mindestens ein Schiff.</span>
+        </p>
+      </aside>
+    </div>
+    <noscript>Für das Spiel brauchst du JavaScript.</noscript>
+  </main>
+</body>
+</html>
