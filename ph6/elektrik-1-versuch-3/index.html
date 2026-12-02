@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feste elektrische Leiter · Elektrik 1</title>
+  <link rel="stylesheet" href="../elektrik-1-versuch-2/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="experiment.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back-link" href="../index.html#electricity-title">← Zurück zu Elektrik</a>
+    <div class="hero">
+      <p class="eyebrow">Elektrik 1 · Versuch 3</p>
+      <h1>Feste elektrische Leiter</h1>
+      <p>Baue einen Stromkreis auf und finde heraus, bei welchem Stab die Glühlampe leuchtet.</p>
+    </div>
+
+    <section aria-labelledby="setup-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="setup-heading">Baue die Grundschaltung</h2>
+          <p>Ziehe die Bauteile auf die Grundplatte. Du kannst auch ein Bauteil und danach seinen Einbauplatz auswählen. Die zwei langen Verbundstecker passen oben in die Mitte und rechts zwischen a und b. Schließe zur Kontrolle den Hebelschalter.</p>
+        </div>
+      </div>
+      <div class="workbench">
+        <div class="panel">
+          <h3>Bauteile</h3>
+          <div class="parts-tray" id="parts" role="group" aria-label="Bauteile"></div>
+          <button type="button" class="action secondary" id="reset">Aufbau leeren</button>
+        </div>
+        <div class="panel">
+          <h3>Grundplatte</h3>
+          <div id="board" class="lab circuit-board">
+            <svg class="rails" viewBox="0 0 400 360" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M56 34H32V120 M94 34H136 M248 34H288 M320 34H368V120 M32 232V270H136 M248 270H368V232 M136 210V330 M248 210V330"/>
+              <g>
+                <circle cx="56" cy="34" r="6"/><circle cx="94" cy="34" r="6"/>
+                <circle cx="136" cy="34" r="6"/><circle cx="248" cy="34" r="6"/>
+                <circle cx="288" cy="34" r="6"/><circle cx="320" cy="34" r="6"/>
+                <circle cx="32" cy="120" r="6"/><circle cx="32" cy="232" r="6"/>
+                <circle cx="368" cy="120" r="6"/><circle cx="368" cy="232" r="6"/>
+                <circle cx="136" cy="210" r="6"/><circle cx="248" cy="210" r="6"/>
+                <circle cx="136" cy="270" r="6"/><circle cx="248" cy="270" r="6"/>
+                <circle cx="136" cy="330" r="6"/><circle cx="248" cy="330" r="6"/>
+              </g>
+            </svg>
+            <span class="socket-label socket-a" aria-hidden="true">a</span>
+            <span class="socket-label socket-b" aria-hidden="true">b</span>
+          </div>
+          <div class="board-actions">
+            <button type="button" class="action" id="switch" aria-pressed="false" disabled>Schalter schließen</button>
+          </div>
+          <p class="circuit-status" id="status" role="status"></p>
+          <p class="muted" id="hint" aria-live="polite"></p>
+          <div class="trial" role="group" aria-labelledby="trial-heading">
+            <div class="section-head">
+              <div>
+                <h3 id="trial-heading">Teste die beiden Stäbe</h3>
+                <p>Öffne den Schalter. Ziehe das Klemmenstück auf die Prüfstelle a–b und danach einen Stab in die Klemmen. Du kannst die Teile auch antippen. Schließe den Schalter und beobachte die Lampe. Wiederhole das mit dem anderen Stab.</p>
+              </div>
+            </div>
+            <p id="trial-lock">Prüfe zuerst die Grundschaltung. Sobald die Lampe damit leuchtet, kannst du die Stäbe testen.</p>
+            <div id="trial-controls" class="parts-tray" role="group" aria-label="Prüfstelle zwischen a und b" hidden>
+              <button type="button" class="chip" data-probe="clamps">Klemmen einsetzen</button>
+              <button type="button" class="chip rod-blue" data-probe="blue">Blauen Stab einsetzen</button>
+              <button type="button" class="chip rod-red" data-probe="red">Roten Stab einsetzen</button>
+            </div>
+            <p id="trial-status" role="status" hidden></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="materials-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="materials-heading">Ordne die echten Materialproben ein</h2>
+          <p>Wähle für jeden Stoff aus, ob er im echten Experiment Strom leitet.</p>
+        </div>
+      </div>
+      <table class="materials">
+        <thead><tr><th scope="col">Stoff</th><th scope="col">Leiter</th><th scope="col">Nichtleiter</th></tr></thead>
+        <tbody id="materials"></tbody>
+      </table>
+      <button type="button" class="action" id="show-results">Ergebnis anzeigen</button>
+    </section>
+
+    <dialog id="results" aria-labelledby="results-heading">
+      <div class="section-head">
+        <h2 id="results-heading">Versuchsergebnis</h2>
+        <form method="dialog"><button class="action secondary" autofocus>Schließen</button></form>
+      </div>
+      <div class="result-grid">
+        <div>
+          <h3>Deine Schaltung</h3>
+          <div id="result-board"></div>
+          <p id="result-circuit"></p>
+        </div>
+        <div>
+          <h3>Beobachtungen bei geschlossenem Schalter</h3>
+          <dl id="result-observations" class="result-list"></dl>
+          <h3>Deine Materialeinstufungen</h3>
+          <dl id="result-materials" class="result-list"></dl>
+        </div>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>
