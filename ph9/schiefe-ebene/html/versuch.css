@@ -1,17 +1,51 @@
+.ramp-page {
+  --accent: #13675e;
+  --muted: #45636a;
+  --line: #cfe0df;
+  background:
+    radial-gradient(ellipse at 92% 10%, #def3e8, transparent 34rem),
+    linear-gradient(160deg, #eef5fc, #f8fbf6 65%);
+  color: #17323b;
+}
+
+.ramp-page .brand-mark { background: #153f50; color: #bef2d6; }
+.ramp-page .back-link, .ramp-page .all-projects { color: #145e63; }
+.ramp-page .article-hero {
+  border: 1px solid #245b67;
+  background:
+    radial-gradient(ellipse at 100% 0%, #227e77, transparent 70%),
+    linear-gradient(115deg, #142f54, #155258);
+  color: #fff;
+  box-shadow: 0 14px 28px #142f5422;
+}
+.ramp-page .article-hero .eyebrow { color: #ccf6a8; }
+.ramp-page .article-hero p:last-child { color: #e6f4f4; }
+.ramp-page footer { color: var(--muted); }
+
 .experiment {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 20px;
   background: white;
+  box-shadow: 0 12px 30px #17323b12;
 }
 
 .settings {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
-  gap: 20px 30px;
+  gap: 12px;
   padding: clamp(14px, 3vw, 24px);
 }
 
+.settings > div {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #edf7ff;
+}
+.settings > div:nth-child(2) { background: #ecf8f6; }
+.settings > div:nth-child(3) { border-color: #efdbc5; background: #fff5e7; }
+.settings > div:last-child { border-color: #c5dca9; background: #eaf6d9; }
 .settings label { font-weight: 700; }
 .settings output { float: right; color: var(--accent); font-weight: 700; }
 .settings input {
@@ -22,7 +56,7 @@
   accent-color: var(--accent);
   font: inherit;
 }
-.settings input[type="number"] { border: 1px solid #aa8d78; border-radius: 8px; padding: 5px 8px; background: white; color: inherit; }
+.settings input[type="number"] { border: 1px solid #7fa8a3; border-radius: 8px; padding: 5px 8px; background: white; color: inherit; }
 #weights-label { font-weight: 700; }
 .weight-controls { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
 .weight-controls button {
@@ -37,17 +71,23 @@
   cursor: pointer;
 }
 .weight-controls button:disabled { opacity: .45; cursor: default; }
+.weight-controls button:not(:disabled):hover { background: #dceee9; }
 .settings #load, .settings #total-mass { display: block; float: none; margin-top: 8px; }
 .range-ends { display: flex; justify-content: space-between; color: var(--muted); font-size: .875rem; }
-.experiment figure { margin: 0; border-top: 1px solid var(--line); background: #faf4ed; }
+.experiment figure { margin: 0; background: #102d38; }
 .experiment canvas { display: block; width: 100%; aspect-ratio: 32 / 15; }
-.experiment figcaption { padding: 0 clamp(14px, 3vw, 24px) 18px; color: var(--muted); line-height: 1.5; }
+.experiment figcaption { padding: 12px clamp(14px, 3vw, 24px) 18px; border-top: 1px solid #315461; color: #d4e5e7; line-height: 1.5; }
 .instructions { margin: 17px 0 0; line-height: 1.65; }
 .hint-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr)); gap: 16px; }
 .hint { display: grid; grid-template-rows: 1fr auto; gap: 8px; min-width: 0; }
 .hint .flip-card-inner { height: 100%; }
-.hint .flip-face { line-height: 1.55; }
-.hint .flip-back { background: #f7e6d7; }
+.hint { --hint-stripe: #278f83; --hint-tint: #e1f4ef; }
+.hint:nth-child(2) { --hint-stripe: #bd692c; --hint-tint: #fff0dd; }
+.hint:nth-child(3) { --hint-stripe: #526dc1; --hint-tint: #e9efff; }
+.hint:nth-child(4) { --hint-stripe: #8e58ab; --hint-tint: #f4eafd; }
+.hint .flip-face { border-top: 4px solid var(--hint-stripe); line-height: 1.55; }
+.hint .flip-front { background: linear-gradient(145deg, var(--hint-tint), #fff 75%); }
+.hint .flip-back { background: var(--hint-tint); }
 .hint p:last-child { margin-bottom: 0; }
 .hint button {
   justify-self: start;
@@ -60,5 +100,5 @@
   font-weight: 700;
   cursor: pointer;
 }
-.hint button:hover { background: #f7e6d7; }
-.settings :focus-visible, .hint button:focus-visible { outline: 3px solid #b26a43; outline-offset: 3px; }
+.hint button:hover { background: var(--hint-tint); }
+.settings :focus-visible, .hint button:focus-visible { outline: 3px solid #138075; outline-offset: 3px; }
