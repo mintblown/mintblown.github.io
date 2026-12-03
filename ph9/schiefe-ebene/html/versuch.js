@@ -54,16 +54,16 @@ function drawSetup(centimeters, weightCount) {
   const topAt = (x) => startY + (x - startX) * grade;
   const end = centimeters * pixelsPerCentimeter;
 
-  context.fillStyle = "#102d38";
+  context.fillStyle = "#28243d";
   context.fillRect(0, 0, 640, 300);
   for (let x = 20; x < 640; x += 20) {
-    line(x, 0, x, 300, "#1a3945", 1);
+    line(x, 0, x, 300, "#35304a", 1);
   }
   for (let y = 20; y < 300; y += 20) {
-    line(0, y, 640, y, "#1a3945", 1);
+    line(0, y, 640, y, "#35304a", 1);
   }
 
-  context.fillStyle = "#244955";
+  context.fillStyle = "#403a56";
   context.beginPath();
   context.moveTo(rampLeft, baseY);
   context.lineTo(rampLeft, topAt(rampLeft));
@@ -72,18 +72,18 @@ function drawSetup(centimeters, weightCount) {
   context.closePath();
   context.fill();
   for (let x = rampLeft; x <= rampRight; x += 71) {
-    line(x, topAt(x), x, baseY, "#396471");
-    disc(x, baseY, 3, "#8bb0b8");
+    line(x, topAt(x), x, baseY, "#514b68");
+    disc(x, baseY, 3, "#9c96b1");
   }
-  line(rampLeft, topAt(rampLeft), rampRight, topAt(rampRight), "#8bb0b8", 5);
-  line(24, baseY, 616, baseY, "#658893");
-  label("20 % Gefälle", 36, 280, "#d4e5e7");
+  line(rampLeft, topAt(rampLeft), rampRight, topAt(rampRight), "#9c96b1", 5);
+  line(24, baseY, 616, baseY, "#817a99");
+  label("20 % Gefälle", 36, 280, "#e4dfef");
 
   context.save();
   context.translate(startX, startY);
   context.rotate(angle);
-  const markerColor = "#ffca94";
-  const distanceColor = "#c9ef9c";
+  const markerColor = "#edb9cd";
+  const distanceColor = "#d4e6a8";
   line(0, 0, end, 0, distanceColor, 5);
   for (const x of [0, end]) {
     line(x, -25, x, 12, markerColor, 4);
@@ -99,27 +99,27 @@ function drawSetup(centimeters, weightCount) {
   }
   label(`${centimeters} cm`, end / 2, -69, distanceColor, "center");
 
-  context.fillStyle = "#12a49c";
+  context.fillStyle = "#6099bf";
   context.fillRect(-94, -30, 94, 18);
-  line(-94, -29, -2, -29, "#76e5d7");
-  line(-88, -21, -62, -21, "#b0f3e7");
-  line(-55, -21, -29, -21, "#b0f3e7");
-  line(-22, -21, -6, -21, "#b0f3e7");
+  line(-94, -29, -2, -29, "#b5d7ec");
+  line(-88, -21, -62, -21, "#cfe5f3");
+  line(-55, -21, -29, -21, "#cfe5f3");
+  line(-22, -21, -6, -21, "#cfe5f3");
   for (const x of [-76, -18]) {
-    disc(x, -9, 9, "#071a22");
-    disc(x, -9, 5, "#a2c2c8");
-    disc(x, -9, 2, "#315461");
+    disc(x, -9, 9, "#181629");
+    disc(x, -9, 5, "#b6b4c8");
+    disc(x, -9, 2, "#52506a");
   }
   const loadCenter = -47;
   const deckY = -30;
   const weightHeight = 10;
   const weightWidth = 34;
-  line(loadCenter, deckY, loadCenter, deckY - maxWeights * weightHeight - 8, "#c4dbe0", 4);
+  line(loadCenter, deckY, loadCenter, deckY - maxWeights * weightHeight - 8, "#ddd9e8", 4);
   for (let index = 0; index < weightCount; index += 1) {
     const top = deckY - (index + 1) * weightHeight;
-    context.fillStyle = "#dc8b52";
+    context.fillStyle = "#ad775e";
     context.fillRect(loadCenter - weightWidth / 2, top, weightWidth, weightHeight - 1);
-    line(loadCenter - 15, top + 1, loadCenter + 15, top + 1, "#ffca94");
+    line(loadCenter - 15, top + 1, loadCenter + 15, top + 1, "#edb9cd");
   }
   context.restore();
 
