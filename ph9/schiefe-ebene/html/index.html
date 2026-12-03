@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fahrzeug auf der schiefen Ebene · Physik Klasse 9</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="versuch.css">
+  <script src="versuch.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">↔</span> Kräfte und Bewegung</a>
+    <a class="all-projects" href="../../../index.html">Alle Projekte</a>
+  </header>
+  <main class="article-main">
+    <a class="back-link" href="../../index.html">‹ Zur Übersicht</a>
+    <header class="article-hero">
+      <p class="eyebrow">Physik · Klasse 9 · Experiment</p>
+      <h1>Fahrzeug auf der schiefen Ebene</h1>
+      <p>Welchen Einfluss hat die Zuladung auf die Fahrzeit bei gleicher Messstrecke und 20 % Gefälle?</p>
+    </header>
+
+    <section class="article-section" aria-labelledby="aufbau">
+      <h2 id="aufbau">Versuchsaufbau</h2>
+      <div class="experiment">
+        <div class="settings">
+          <div>
+            <label for="distance">Messstrecke</label>
+            <output id="distance-value" for="distance">90 cm</output>
+            <input id="distance" type="range" min="50" max="90" value="90" aria-valuetext="90 cm">
+            <div class="range-ends" aria-hidden="true"><span>50 cm</span><span>90 cm</span></div>
+          </div>
+          <div>
+            <label for="vehicle-mass">Rohmasse des Fahrzeugs (g)</label>
+            <input id="vehicle-mass" type="number" min="0" step="any" inputmode="decimal" placeholder="Ohne Zuladung">
+          </div>
+          <div>
+            <span id="weights-label">Massestücke à 50 g</span>
+            <div class="weight-controls" role="group" aria-labelledby="weights-label">
+              <button id="remove-weight" type="button" aria-label="Massestück entfernen" disabled>−</button>
+              <output id="weight-count" for="remove-weight add-weight">0 Stück</output>
+              <button id="add-weight" type="button" aria-label="Massestück hinzufügen">+</button>
+            </div>
+            <output id="load" for="remove-weight add-weight">0 g Zuladung</output>
+          </div>
+          <div>
+            <strong>Gesamtmasse</strong>
+            <output id="total-mass" for="vehicle-mass remove-weight add-weight">Rohmasse eingeben</output>
+          </div>
+        </div>
+        <figure>
+          <canvas id="ramp" width="640" height="300" role="img" aria-label="Versuchsskizze mit Fahrzeug am Start und Zielmarke auf der schiefen Ebene.">Das Fahrzeug steht am Start einer schiefen Ebene mit 20 % Gefälle. Die Messstrecke verläuft entlang der Ebene bis zum Ziel.</canvas>
+          <figcaption>20 % Gefälle bedeutet 20 cm Höhenunterschied pro 100 cm waagerechter Strecke. Die Messstrecke liegt entlang der Rampe.</figcaption>
+        </figure>
+      </div>
+      <p class="instructions">Wähle eine Messstrecke und behalte sie für alle Zuladungen bei. Lass das Fahrzeug am Start ohne Anschub los. Miss die Zeit vom Loslassen bis zum Überqueren der Ziellinie mit der Fahrzeugvorderkante. Wiederhole die Messung für jede Zuladung.</p>
+    </section>
+
+    <section class="article-section" aria-labelledby="hinweise">
+      <h2 id="hinweise">Was zeigen eure Messungen?</h2>
+      <p>Wählt eine Karte, die zu euren Messwerten passt. Dreht sie um, um Satzanfänge für eure Auswertung zu sehen.</p>
+      <div class="hint-grid">
+        <article class="hint">
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <h3>Mit mehr Zuladung kürzer</h3>
+                <p>Bei gleicher Strecke werden die gemessenen Zeiten mit zunehmender Zuladung kürzer.</p>
+              </div>
+              <div class="flip-face flip-back" id="hint-shorter" aria-hidden="true">
+                <p>„Beim Vergleich von … g und … g Zuladung fällt auf, dass …“</p>
+                <p>„Eine mögliche Erklärung für die kürzere Fahrzeit ist …“</p>
+              </div>
+            </div>
+          </div>
+          <button type="button" aria-controls="hint-shorter" aria-expanded="false" aria-label="Karte drehen – kürzere Fahrzeiten">Karte drehen</button>
+        </article>
+        <article class="hint">
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <h3>Mit mehr Zuladung länger</h3>
+                <p>Bei gleicher Strecke werden die gemessenen Zeiten mit zunehmender Zuladung länger.</p>
+              </div>
+              <div class="flip-face flip-back" id="hint-longer" aria-hidden="true">
+                <p>„Für … g Zuladung messen wir … s. Bei … g Zuladung …“</p>
+                <p>„Die längere Fahrzeit könnte damit zusammenhängen, dass …“</p>
+              </div>
+            </div>
+          </div>
+          <button type="button" aria-controls="hint-longer" aria-expanded="false" aria-label="Karte drehen – längere Fahrzeiten">Karte drehen</button>
+        </article>
+        <article class="hint">
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <h3>Ungefähr gleich</h3>
+                <p>Die Zeitunterschiede zwischen den Zuladungen sind ähnlich klein wie die Schwankungen bei Wiederholungen mit derselben Zuladung.</p>
+              </div>
+              <div class="flip-face flip-back" id="hint-similar" aria-hidden="true">
+                <p>„Der Unterschied zwischen … und … beträgt … s. Bei Wiederholungen schwanken unsere Zeiten um …“</p>
+                <p>„Ob die Zuladung einen Einfluss hat, können wir aus diesen Messungen …, weil …“</p>
+              </div>
+            </div>
+          </div>
+          <button type="button" aria-controls="hint-similar" aria-expanded="false" aria-label="Karte drehen – ähnliche Fahrzeiten">Karte drehen</button>
+        </article>
+        <article class="hint">
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <h3>Kein klarer Trend</h3>
+                <p>Bei manchen Zuladungen ist die Zeit kürzer, bei anderen wieder länger.</p>
+              </div>
+              <div class="flip-face flip-back" id="hint-variable" aria-hidden="true">
+                <p>„Von … g auf … g wird die Zeit …, von … g auf … g dagegen …“</p>
+                <p>„Ein Grund für die Schwankungen könnte … sein. Das prüfen wir, indem wir …“</p>
+              </div>
+            </div>
+          </div>
+          <button type="button" aria-controls="hint-variable" aria-expanded="false" aria-label="Karte drehen – schwankende Fahrzeiten">Karte drehen</button>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>Physik Klasse 9 · Kräfte und Bewegung <span class="footer-legal">· <a href="../../../impressum.html">Impressum</a></span></footer>
+</body>
+</html>

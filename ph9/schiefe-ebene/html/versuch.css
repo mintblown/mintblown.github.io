@@ -1,0 +1,64 @@
+.experiment {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: white;
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 20px 30px;
+  padding: clamp(14px, 3vw, 24px);
+}
+
+.settings label { font-weight: 700; }
+.settings output { float: right; color: var(--accent); font-weight: 700; }
+.settings input {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  margin: 8px 0 0;
+  accent-color: var(--accent);
+  font: inherit;
+}
+.settings input[type="number"] { border: 1px solid #aa8d78; border-radius: 8px; padding: 5px 8px; background: white; color: inherit; }
+#weights-label { font-weight: 700; }
+.weight-controls { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.weight-controls button {
+  width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: white;
+  color: var(--accent);
+  font: inherit;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+.weight-controls button:disabled { opacity: .45; cursor: default; }
+.settings #load, .settings #total-mass { display: block; float: none; margin-top: 8px; }
+.range-ends { display: flex; justify-content: space-between; color: var(--muted); font-size: .875rem; }
+.experiment figure { margin: 0; border-top: 1px solid var(--line); background: #faf4ed; }
+.experiment canvas { display: block; width: 100%; aspect-ratio: 32 / 15; }
+.experiment figcaption { padding: 0 clamp(14px, 3vw, 24px) 18px; color: var(--muted); line-height: 1.5; }
+.instructions { margin: 17px 0 0; line-height: 1.65; }
+.hint-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr)); gap: 16px; }
+.hint { display: grid; grid-template-rows: 1fr auto; gap: 8px; min-width: 0; }
+.hint .flip-card-inner { height: 100%; }
+.hint .flip-face { line-height: 1.55; }
+.hint .flip-back { background: #f7e6d7; }
+.hint p:last-child { margin-bottom: 0; }
+.hint button {
+  justify-self: start;
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  padding: 9px 13px;
+  background: white;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hint button:hover { background: #f7e6d7; }
+.settings :focus-visible, .hint button:focus-visible { outline: 3px solid #b26a43; outline-offset: 3px; }
