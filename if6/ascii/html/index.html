@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASCII-Tabelle · Digital einfach erklärt</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="ascii.css">
+  <script src="ascii.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">✳</span> Digital einfach erklärt</a>
+    <a class="all-projects" href="../../../index.html">← Alle Projekte</a>
+  </header>
+  <main class="article-main ascii-lesson">
+    <a class="back-link" href="../../index.html">← Zur Themenübersicht</a>
+    <header class="article-hero">
+      <div>
+        <p class="article-kicker">Informatik · Klasse 6</p>
+        <h1>Entschlüssle den ASCII-Geheimtext</h1>
+        <p>Wandle ein Byte in eine Dezimalzahl um und schlage den passenden Buchstaben in der ASCII-Tabelle nach.</p>
+      </div>
+    </header>
+    <noscript><p>Aktiviere JavaScript, um den Geheimtext zu entschlüsseln.</p></noscript>
+    <div class="ascii-workspace">
+      <aside class="ascii-reference" aria-labelledby="reference-title">
+        <h2 id="reference-title">ASCII-Tabelle</h2>
+        <div class="ascii-scroll" tabindex="0" role="region" aria-label="ASCII-Werte für Groß- und Kleinbuchstaben">
+          <table>
+            <thead><tr><th scope="col">Zeichen</th><th scope="col">Dezimal</th></tr></thead>
+            <tbody id="ascii-rows"></tbody>
+          </table>
+        </div>
+      </aside>
+      <section class="ascii-exercise" aria-labelledby="text-title">
+        <h2 id="text-title">Binärer Text</h2>
+        <p>Wähle ein Byte aus. Jedes richtig gelöste Byte wird überall im Text durch seinen Buchstaben ersetzt.</p>
+        <p id="progress" role="status"></p>
+        <dialog id="decode" aria-labelledby="decode-title">
+          <h3 id="decode-title">Byte entschlüsseln</h3>
+          <table class="byte-place-values" aria-label="Stellenwerte und Bits des ausgewählten Bytes">
+            <thead>
+              <tr><th scope="col">128</th><th scope="col">64</th><th scope="col">32</th><th scope="col">16</th><th scope="col">8</th><th scope="col">4</th><th scope="col">2</th><th scope="col">1</th></tr>
+            </thead>
+            <tbody><tr id="selected-byte"></tr></tbody>
+          </table>
+          <form id="decode-form" novalidate>
+            <label id="answer-label" for="answer"></label>
+            <input id="answer" type="text" autocomplete="off" spellcheck="false">
+            <p id="feedback" role="status"></p>
+            <div class="decode-actions">
+              <button type="submit">Prüfen</button>
+              <button type="button" id="cancel-decode">Schließen</button>
+            </div>
+          </form>
+        </dialog>
+        <div id="binary-text" aria-label="Geheimtext"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">Digital einfach erklärt · <a href="../../../impressum.html">Impressum</a></footer>
+</body>
+</html>

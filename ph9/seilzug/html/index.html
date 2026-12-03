@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fahrzeug am Seilzug · Physik Klasse 9</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../schiefe-ebene/html/versuch.css">
+  <link rel="stylesheet" href="seilzug.css">
+  <script src="seilzug.js" defer></script>
+</head>
+<body class="ramp-page">
+  <header class="site-header">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">↔</span> Kräfte und Bewegung</a>
+    <a class="all-projects" href="../../../index.html">Alle Projekte</a>
+  </header>
+  <main class="article-main">
+    <a class="back-link" href="../../index.html">‹ Zur Übersicht</a>
+    <header class="article-hero">
+      <p class="eyebrow">Physik · Klasse 9 · Experiment</p>
+      <h1>Fahrzeug am Seilzug</h1>
+      <p>Eine 20-g-Kugel zieht das Fahrzeug über ein Seil und eine Umlenkrolle. Wie ändert sich die Fahrzeit, wenn du Massestücke auflädst?</p>
+    </header>
+
+    <section class="article-section" aria-labelledby="aufbau">
+      <h2 id="aufbau">Versuchsaufbau</h2>
+      <div class="experiment">
+        <div class="settings">
+          <div>
+            <label for="distance">Messstrecke</label>
+            <output id="distance-value" for="distance">90 cm</output>
+            <input id="distance" type="range" min="50" max="90" value="90" aria-valuetext="90 cm">
+            <div class="range-ends" aria-hidden="true"><span>50 cm</span><span>90 cm</span></div>
+          </div>
+          <div>
+            <label for="vehicle-mass">Rohmasse des Fahrzeugs (g)</label>
+            <input id="vehicle-mass" type="number" min="0" step="any" inputmode="decimal" value="150">
+          </div>
+          <div>
+            <span id="weights-label">Massestücke à 50 g</span>
+            <div class="weight-controls" role="group" aria-labelledby="weights-label">
+              <button id="remove-weight" type="button" aria-label="Massestück entfernen" disabled>−</button>
+              <output id="weight-count" for="remove-weight add-weight">0 Stück</output>
+              <button id="add-weight" type="button" aria-label="Massestück hinzufügen">+</button>
+            </div>
+            <output id="load" for="remove-weight add-weight">0 g Zuladung</output>
+          </div>
+          <div>
+            <strong>Gesamtmasse</strong>
+            <output id="total-mass" for="vehicle-mass remove-weight add-weight">150 g</output>
+          </div>
+        </div>
+        <figure>
+          <canvas id="ramp" width="640" height="500" role="img" aria-label="Fahrzeug auf waagerechter Bahn, über ein Seil und eine Umlenkrolle mit einer hängenden 20-g-Kugel verbunden.">Die Kugel sinkt und zieht das Fahrzeug zum Ziel.</canvas>
+          <figcaption>Das Seil bleibt gespannt. Kugel und Fahrzeug legen in jedem Moment gleich lange Wege zurück.</figcaption>
+        </figure>
+        <div class="simulation-controls">
+          <button type="button" id="start">Start</button>
+          <button type="button" id="reset">Zurücksetzen</button>
+          <button type="button" id="record" disabled>Messwert protokollieren</button>
+          <span class="time-label">Simulationszeit <span id="time">0,00 s</span></span>
+          <output id="result" aria-live="polite"></output>
+        </div>
+      </div>
+      <p class="instructions">Wähle die Rohmasse, die Zuladung und eine Messstrecke. Starte aus der Ruhe und vergleiche die Fahrzeiten bei gleicher Strecke. Die Simulation rechnet ohne Reibung und behandelt Seil und Rolle als masselos.</p>
+    </section>
+    <section class="article-section" aria-labelledby="measurements-title">
+      <h2 id="measurements-title">Messwerte vergleichen</h2>
+      <p>Die simulierte Messzeit streut durch eine zufällige Abweichung von bis zu 0,03 s. Im Diagramm erscheinen die protokollierten Zeiten für die eingestellte Messstrecke.</p>
+      <form id="real-form" class="settings real-settings experiment">
+        <div>
+          <label for="real-weights">Massestücke im realen Versuch</label>
+          <input id="real-weights" type="number" min="0" max="5" step="1" value="0" required>
+        </div>
+        <div>
+          <label for="real-time">Reale Fahrzeit (s)</label>
+          <input id="real-time" type="number" min="0" step="any" inputmode="decimal" required>
+          <div class="stopwatch">
+            <button type="button" id="stopwatch-toggle">Stoppuhr starten</button>
+            <span id="stopwatch-time" aria-hidden="true">0,00 s</span>
+          </div>
+        </div>
+        <button type="submit" id="record-real">Realen Messwert eintragen</button>
+        <p>Für die Zuordnung gelten die oben eingestellte Rohmasse und Messstrecke.</p>
+      </form>
+      <p id="measurement-status" role="status"></p>
+      <figure class="measurement-plot">
+        <figcaption id="plot-caption">Fahrzeit nach Fahrzeugmasse</figcaption>
+        <canvas id="measurements" width="640" height="360" role="img" aria-labelledby="plot-caption" aria-describedby="plot-legend"></canvas>
+        <p id="plot-legend"><span class="sim-key">● Simulation</span><span class="real-key">● Realer Versuch</span><span>◆ Mittelwert ab zwei Messungen</span></p>
+      </figure>
+      <button type="button" class="csv-export" id="export-csv" disabled>Alle Messwerte als CSV exportieren</button>
+      <details>
+        <summary>Protokoll für diese Messstrecke</summary>
+        <div class="measurement-wrap">
+          <table class="measurement">
+            <thead><tr><th scope="col">Quelle</th><th scope="col">Massestücke</th><th scope="col">Fahrzeugmasse (g)</th><th scope="col">Fahrzeit (s)</th></tr></thead>
+            <tbody id="measurement-rows"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+  </main>
+  <footer>Physik Klasse 9 · Kräfte und Bewegung <span class="footer-legal">· <a href="../../../impressum.html">Impressum</a></span></footer>
+</body>
+</html>

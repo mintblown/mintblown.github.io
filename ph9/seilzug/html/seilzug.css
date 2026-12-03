@@ -1,0 +1,62 @@
+.experiment canvas { aspect-ratio: 32 / 25; }
+.simulation-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(14px, 3vw, 24px);
+}
+.simulation-controls button, .csv-export {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: white;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.simulation-controls #start { background: var(--accent); color: white; }
+.simulation-controls button:disabled, .csv-export:disabled { opacity: .5; cursor: default; }
+.simulation-controls button:focus-visible, .csv-export:focus-visible { outline: 3px solid #726291; outline-offset: 3px; }
+.csv-export { margin-bottom: 12px; }
+.time-label { font-weight: 700; }
+#time { margin-inline-start: .4em; font-variant-numeric: tabular-nums; }
+#result { flex-basis: 100%; color: var(--accent); line-height: 1.5; }
+#result:empty { display: none; }
+.real-settings { align-items: start; }
+.real-settings button {
+  justify-self: start;
+  border: 0;
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  background: #86405f;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.real-settings p { margin: 0; align-self: center; }
+.stopwatch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 8px; }
+.stopwatch button { background: white; color: #86405f; border: 1px solid currentColor; }
+#stopwatch-time { color: #86405f; font-weight: 700; font-variant-numeric: tabular-nums; }
+#measurement-status { margin-block: 12px; }
+#measurement-status:empty { display: none; }
+.measurement-plot {
+  margin: 18px 0;
+  padding: clamp(8px, 2vw, 18px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+.measurement-plot figcaption { margin: 4px 8px 0; font-weight: 700; }
+.measurement-plot canvas { display: block; width: 100%; aspect-ratio: 16 / 9; }
+#plot-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 6px 8px 0; font-size: .9rem; }
+.sim-key { color: #355785; }
+.real-key { color: #86405f; }
+.measurement-wrap { margin-top: 12px; }
+.measurement-wrap .measurement { width: 100%; }
+.measurement th { background: #f0edf6; }
+details summary { width: fit-content; color: var(--accent); cursor: pointer; font-weight: 700; }
