@@ -8,6 +8,8 @@ const realWeights = byId("real-weights");
 const stopwatchToggle = byId("stopwatch-toggle");
 const preview = byId("measurement-preview");
 const measurementRows = byId("measurement-rows");
+const measurementChart = byId("measurement-chart");
+const chartPoints = [];
 const save = byId("save");
 const logout = byId("logout");
 const cardSymbol = byId("card-symbol");
@@ -21,6 +23,7 @@ const clock = byId("stopwatch-time");
 const format = new Intl.NumberFormat("de-DE", {
   minimumFractionDigits: 3, maximumFractionDigits: 3, useGrouping: false,
 });
+const axisFormat = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 3 });
 
 const fragment = new URLSearchParams(location.hash.slice(1));
 const accessId = fragment.get("id");
@@ -141,6 +144,82 @@ function render(milliseconds) {
   clock.textContent = format.format(milliseconds / 1000);
 }
 
+function axisStep(range) {
+  const magnitude = 10 ** Math.floor(Math.log10(range / 4));
+  const units = range / (4 * magnitude);
+  return (units <= 1 ? 1 : units <= 2 ? 2 : units <= 5 ? 5 : 10) * magnitude;
+}
+
+function drawMeasurementChart() {
+  if (!chartPoints.length || !measurementChart.clientWidth) return;
+
+  const width = measurementChart.clientWidth;
+  const height = measurementChart.clientHeight;
+  const ratio = window.devicePixelRatio || 1;
+  measurementChart.width = Math.round(width * ratio);
+  measurementChart.height = Math.round(height * ratio);
+  const ctx = measurementChart.getContext("2d");
+  if (!ctx) return;
+  ctx.scale(ratio, ratio);
+  ctx.font = "12px Arial, sans-serif";
+
+  let minMass = Infinity;
+  let maxMass = 0;
+  let maxTime = 0;
+  for (const { mass, seconds } of chartPoints) {
+    minMass = Math.min(minMass, mass);
+    maxMass = Math.max(maxMass, mass);
+    maxTime = Math.max(maxTime, seconds);
+  }
+  const massStep = axisStep(Math.max(100, maxMass - minMass));
+  const firstMassTick = Math.max(0, Math.floor(minMass / massStep) - 1);
+  const lastMassTick = Math.ceil(maxMass / massStep) + 1;
+  const timeStep = axisStep(Math.max(0.004, maxTime));
+  const lastTimeTick = Math.ceil(maxTime / timeStep);
+  const left = Math.ceil(ctx.measureText(axisFormat.format(lastTimeTick * timeStep)).width) + 12;
+  const right = width - Math.max(16, ctx.measureText(axisFormat.format(lastMassTick * massStep)).width / 2 + 4);
+  const top = 27;
+  const bottom = height - 46;
+  const x = mass => left + (right - left) * (mass / massStep - firstMassTick) / (lastMassTick - firstMassTick);
+  const y = seconds => bottom - (bottom - top) * seconds / (lastTimeTick * timeStep);
+
+  ctx.fillStyle = "#53566b";
+  ctx.fillText("Zeit (s)", left, 12);
+  ctx.strokeStyle = "#d8dae4";
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+  ctx.beginPath();
+  for (let tick = 0; tick <= lastTimeTick; tick++) {
+    const seconds = tick * timeStep;
+    ctx.moveTo(left, y(seconds));
+    ctx.lineTo(right, y(seconds));
+    ctx.fillText(axisFormat.format(seconds), left - 8, y(seconds));
+  }
+  ctx.stroke();
+  ctx.strokeStyle = "#53566b";
+  ctx.beginPath();
+  ctx.moveTo(left, top);
+  ctx.lineTo(left, bottom);
+  ctx.lineTo(right, bottom);
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "top";
+  const tickStride = width < 400 ? 2 : 1;
+  for (let tick = firstMassTick; tick <= lastMassTick; tick += tickStride) {
+    const mass = tick * massStep;
+    ctx.fillText(axisFormat.format(mass), x(mass), bottom + 7);
+  }
+  ctx.fillText("Gesamtmasse des Fahrzeugs (g)", (left + right) / 2, height - 15);
+
+  ctx.fillStyle = "#773751";
+  for (const { mass, seconds } of chartPoints) {
+    ctx.beginPath();
+    ctx.arc(x(mass), y(seconds), 4, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+}
+
 function tick() {
   render(performance.now() - startedAt);
   stopwatchFrame = requestAnimationFrame(tick);
@@ -247,7 +326,14 @@ measurement.addEventListener("submit", async (event) => {
     busy = false;
     update();
   }
+  if (saved) {
+    chartPoints.push({ mass: Number(pending.mass_g), seconds: pending.duration_ms / 1000 });
+    measurementChart.hidden = false;
+    byId("chart-empty").hidden = true;
+    drawMeasurementChart();
+  }
 });
 
 update();
+new ResizeObserver(drawMeasurementChart).observe(measurementChart);
 checkSession();

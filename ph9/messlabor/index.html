@@ -89,6 +89,11 @@
       </div>
       <button id="stopwatch-toggle" type="button">Zeitmessung starten</button>
     </div>
+    <figure class="measurement-chart">
+      <h2>Deine Messwerte</h2>
+      <p id="chart-empty" class="hint">Sobald du eine Messung erfolgreich bestätigst, erscheint sie hier.</p>
+      <canvas id="measurement-chart" role="img" aria-label="Punktdiagramm der gemessenen Zeit in Abhängigkeit von der Gesamtmasse des Fahrzeugs. Die genauen Werte stehen in der Tabelle Bestätigte Messwerte." hidden></canvas>
+    </figure>
     <form id="measurement">
       <h2>Messung bestätigen</h2>
       <p id="measurement-preview" role="status">Starte und stoppe zuerst die Zeitmessung.</p>
@@ -100,9 +105,10 @@
 
   <section class="panel" aria-labelledby="comment-title">
     <h2 id="comment-title">Kommentar senden</h2>
+    <p id="comment-question">Wie beeinflusst die zusätzliche Masse die gemessene Zeit? Was ist deine Interpretation?</p>
     <form id="comment">
       <label for="comment-text">Kommentar (1–500 Zeichen)</label>
-      <textarea id="comment-text" rows="3" disabled></textarea>
+      <textarea id="comment-text" aria-describedby="comment-question" rows="3" disabled></textarea>
       <button id="send-comment" type="submit" disabled>Kommentar senden</button>
       <p class="hint" id="comment-hint">Melde dich zum Senden an.</p>
       <p id="comment-status" class="feedback" role="status"></p>

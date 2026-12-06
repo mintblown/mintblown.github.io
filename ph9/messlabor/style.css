@@ -37,6 +37,9 @@ h2 { font-size: 1.35rem; }
 .experiment > * { padding: clamp(17px, 3vw, 26px); }
 .experiment > form { margin-top: 0 !important; border-top: 1px solid var(--line); }
 .timer { background: #f0edf6; }
+.experiment > .measurement-chart { margin: 0; border-top: 1px solid var(--line); }
+.measurement-chart > :not(:first-child) { margin-top: 8px; }
+.measurement-chart canvas { display: block; width: 100%; height: 240px; }
 .clock { margin-block: 8px 14px; color: #773751; font-size: clamp(2rem, 9vw, 4.5rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; }
 .unit { margin-inline-start: .35em; font-size: .4em; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
