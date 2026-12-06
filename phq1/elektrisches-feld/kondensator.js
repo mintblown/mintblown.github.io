@@ -6,14 +6,19 @@ const connected = document.querySelector("#connected");
 const gap = document.querySelector("#gap");
 const gapValue = document.querySelector("#gap-value");
 const voltage = document.querySelector("#voltage");
+const plateCharge = document.querySelector("#plate-charge");
 const switchState = document.querySelector("#switch-state");
 
 const supplyVoltage = 10000;
+const vacuumPermittivity = 8.8541878128e-12;
+const airRelativePermittivity = 1.0006;
+const plateArea = 0.1; // m²
 const fixedPlate = 118;
 const pixelsPerCentimeter = 34;
 const plateTop = 55;
 const plateBottom = 195;
 const number = new Intl.NumberFormat("de-DE");
+const microcoulombs = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const centimeters = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1 });
 let chargingGap = gap.valueAsNumber;
 let drag = null;
@@ -40,6 +45,9 @@ function render() {
   const measuredVoltage = connected.checked ? supplyVoltage : supplyVoltage * distance / chargingGap;
   gapValue.value = centimeters.format(distance) + " cm";
   voltage.value = number.format(Math.round(measuredVoltage)) + " V";
+  const chargeGap = connected.checked ? distance : chargingGap;
+  const charge = vacuumPermittivity * airRelativePermittivity * plateArea * supplyVoltage / (chargeGap / 100);
+  plateCharge.value = "+" + microcoulombs.format(charge * 1e6) + " µC";
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.lineWidth = 3;
