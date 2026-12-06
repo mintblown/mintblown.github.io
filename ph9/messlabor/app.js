@@ -9,6 +9,7 @@ const stopwatchToggle = byId("stopwatch-toggle");
 const preview = byId("measurement-preview");
 const measurementRows = byId("measurement-rows");
 const measurementChart = byId("measurement-chart");
+const chartPreviewPoint = byId("chart-preview-point");
 const chartPoints = [];
 const save = byId("save");
 const logout = byId("logout");
@@ -154,7 +155,10 @@ function axisStep(range) {
 }
 
 function drawMeasurementChart(canvas) {
-  if (!chartPoints.length || !canvas.clientWidth) return;
+  const provisional = canvas === measurementChart && !saved && draft?.duration
+    ? { mass: Number(draft.mass), seconds: draft.duration / 1000 }
+    : null;
+  if ((!chartPoints.length && !provisional) || !canvas.clientWidth) return;
 
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
@@ -166,9 +170,9 @@ function drawMeasurementChart(canvas) {
   ctx.scale(ratio, ratio);
   ctx.font = "12px Arial, sans-serif";
 
-  let minMass = Infinity;
-  let maxMass = 0;
-  let maxTime = 0;
+  let minMass = provisional?.mass ?? Infinity;
+  let maxMass = provisional?.mass ?? 0;
+  let maxTime = provisional?.seconds ?? 0;
   for (const { mass, seconds } of chartPoints) {
     minMass = Math.min(minMass, mass);
     maxMass = Math.max(maxMass, mass);
@@ -221,6 +225,20 @@ function drawMeasurementChart(canvas) {
     ctx.arc(x(mass), y(seconds), 4, 0, 2 * Math.PI);
     ctx.fill();
   }
+  if (provisional) {
+    chartPreviewPoint.style.left = `${x(provisional.mass)}px`;
+    chartPreviewPoint.style.top = `${y(provisional.seconds)}px`;
+  }
+}
+
+function updateMeasurementChart() {
+  const showPreview = Boolean(draft?.duration && !saved);
+  const hasData = chartPoints.length > 0 || showPreview;
+  byId("chart-empty").hidden = hasData;
+  byId("chart-plot").hidden = !hasData;
+  chartPreviewPoint.hidden = !showPreview;
+  byId("chart-preview-label").hidden = !showPreview;
+  if (hasData) drawMeasurementChart(measurementChart);
 }
 
 function tick() {
@@ -236,6 +254,7 @@ stopwatchToggle.addEventListener("click", () => {
     render(draft.duration);
     preview.textContent = `${draft.count} Massestücke · ${draft.mass.replace(".", ",")} g · ${clock.textContent} s`;
     update();
+    updateMeasurementChart();
     return;
   }
 
@@ -256,6 +275,7 @@ stopwatchToggle.addEventListener("click", () => {
   preview.textContent = "Die Zeitmessung läuft.";
   feedback(measurementStatus);
   update();
+  updateMeasurementChart();
   tick();
 });
 
@@ -332,9 +352,7 @@ measurement.addEventListener("submit", async (event) => {
   }
   if (saved) {
     chartPoints.push({ count: draft.count, mass: Number(pending.mass_g), seconds: pending.duration_ms / 1000 });
-    measurementChart.hidden = false;
-    byId("chart-empty").hidden = true;
-    drawMeasurementChart(measurementChart);
+    updateMeasurementChart();
   }
 });
 

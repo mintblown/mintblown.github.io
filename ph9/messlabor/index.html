@@ -98,19 +98,23 @@
         <span id="stopwatch-time">0,000</span><span class="unit">s</span>
       </div>
       <button id="stopwatch-toggle" type="button">Zeitmessung starten</button>
+      <form id="measurement">
+        <h2>Messung bestätigen</h2>
+        <p id="measurement-preview" role="status">Starte und stoppe zuerst die Zeitmessung.</p>
+        <button id="save" type="submit" disabled>Messwert bestätigen</button>
+        <p class="hint" id="save-hint">Melde dich zum Bestätigen an.</p>
+        <p id="measurement-status" class="feedback" role="status"></p>
+      </form>
     </div>
     <figure class="measurement-chart">
       <h2>Deine Messwerte</h2>
-      <p id="chart-empty" class="hint">Sobald du eine Messung erfolgreich bestätigst, erscheint sie hier.</p>
-      <canvas id="measurement-chart" role="img" aria-label="Punktdiagramm der gemessenen Zeit in Abhängigkeit von der Gesamtmasse des Fahrzeugs. Die genauen Werte stehen in der Tabelle Bestätigte Messwerte." hidden></canvas>
+      <p id="chart-empty" class="hint">Nach dem Stoppen erscheint dein Messwert hier.</p>
+      <div id="chart-plot" hidden>
+        <canvas id="measurement-chart" role="img" aria-label="Punktdiagramm der gemessenen Zeit in Abhängigkeit von der Gesamtmasse des Fahrzeugs. Die genauen Werte stehen im Bestätigungsbereich und in der Tabelle."></canvas>
+        <span id="chart-preview-point" aria-hidden="true" hidden></span>
+      </div>
+      <figcaption id="chart-preview-label" class="hint" hidden>Orange markiert den noch nicht bestätigten Messwert.</figcaption>
     </figure>
-    <form id="measurement">
-      <h2>Messung bestätigen</h2>
-      <p id="measurement-preview" role="status">Starte und stoppe zuerst die Zeitmessung.</p>
-      <button id="save" type="submit" disabled>Messwert bestätigen</button>
-      <p class="hint" id="save-hint">Melde dich zum Bestätigen an.</p>
-      <p id="measurement-status" class="feedback" role="status"></p>
-    </form>
   </section>
 
   <section class="panel" aria-labelledby="comment-title">

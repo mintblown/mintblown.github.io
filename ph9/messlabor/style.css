@@ -35,11 +35,27 @@ h2 { font-size: 1.35rem; }
 .panel > :not(:first-child), .experiment form > :not(:first-child) { margin-top: 12px; }
 .experiment { padding: 0; overflow: hidden; }
 .experiment > * { padding: clamp(17px, 3vw, 26px); }
-.experiment > form { margin-top: 0 !important; border-top: 1px solid var(--line); }
 .timer { background: #f0edf6; }
+.timer form { margin-top: 16px; }
 .experiment > .measurement-chart { margin: 0; border-top: 1px solid var(--line); }
 .measurement-chart > :not(:first-child) { margin-top: 8px; }
 .measurement-chart canvas { display: block; width: 100%; height: 240px; }
+#chart-plot { position: relative; }
+#chart-preview-point {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #bd4d00;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: chart-preview-blink 1.4s step-end infinite;
+}
+@keyframes chart-preview-blink { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) {
+  #chart-preview-point { animation: none; }
+}
 .clock { margin-block: 8px 14px; color: #773751; font-size: clamp(2rem, 9vw, 4.5rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; }
 .unit { margin-inline-start: .35em; font-size: .4em; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
