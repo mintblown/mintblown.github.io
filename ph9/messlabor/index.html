@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Messlabor · Physik Klasse 9</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="site"><strong><span class="mark" aria-hidden="true">↔</span> Kräfte und Bewegung</strong></header>
+<main>
+  <header class="hero">
+    <p class="eyebrow">Physik · Klasse 9 · Experiment</p>
+    <h1>Messlabor</h1>
+    <p>Stoppe die Zeit und speichere sie zusammen mit der gemessenen Masse für die gemeinsame Auswertung.</p>
+  </header>
+
+  <section class="panel" id="access" aria-labelledby="access-title">
+    <h2 id="access-title">Zugang zum Messlabor</h2>
+    <p id="scan">Öffne den Link auf deiner Zugangskarte oder scanne den QR-Code.</p>
+    <form id="login" hidden>
+      <label for="password">Passwort auf der Zugangskarte</label>
+      <div class="actions">
+        <input id="password" type="password" autocomplete="current-password" minlength="12" maxlength="72" required>
+        <button type="submit">Anmelden</button>
+      </div>
+    </form>
+    <div id="signed-in" class="actions" hidden>
+      <span>Angemeldet</span>
+      <button id="logout" type="button" class="secondary">Abmelden</button>
+    </div>
+    <p id="access-status" class="feedback" role="status"></p>
+  </section>
+
+  <section class="panel experiment" aria-labelledby="experiment-title">
+    <div class="timer">
+      <h2 id="experiment-title">Stoppuhr</h2>
+      <div class="clock" aria-label="Gemessene Zeit">
+        <span id="time">0,000</span><span class="unit">s</span>
+      </div>
+      <div class="actions">
+        <button id="start" type="button">Start</button>
+        <button id="stop" type="button" class="secondary" disabled>Stopp</button>
+        <button id="reset" type="button" class="secondary" disabled>Zurücksetzen</button>
+      </div>
+    </div>
+    <form id="measurement">
+      <h2>Messung speichern</h2>
+      <label for="mass">Gemessene Masse (g)</label>
+      <div class="actions">
+        <input id="mass" type="text" inputmode="decimal" maxlength="13" placeholder="z. B. 150,5" required>
+        <button id="save" type="submit" disabled>Speichern</button>
+      </div>
+      <p class="hint" id="save-hint">Melde dich zum Speichern an.</p>
+      <p id="measurement-status" class="feedback" role="status"></p>
+    </form>
+  </section>
+</main>
+</body>
+</html>
