@@ -10,8 +10,13 @@ const preview = byId("measurement-preview");
 const measurementRows = byId("measurement-rows");
 const save = byId("save");
 const logout = byId("logout");
+const cardSymbol = byId("card-symbol");
 const accessStatus = byId("access-status");
 const measurementStatus = byId("measurement-status");
+const comment = byId("comment");
+const commentText = byId("comment-text");
+const sendComment = byId("send-comment");
+const commentStatus = byId("comment-status");
 const clock = byId("stopwatch-time");
 const format = new Intl.NumberFormat("de-DE", {
   minimumFractionDigits: 3, maximumFractionDigits: 3, useGrouping: false,
@@ -25,6 +30,7 @@ if (location.hash) {
 // Ein neuer QR-Link startet einen neuen Zugang, auch in einem bereits genutzten Tab.
 if (accessId) sessionStorage.removeItem("messlabor-lesson-session");
 let session = sessionStorage.getItem("messlabor-lesson-session");
+let checkingSession = Boolean(session);
 let startedAt = null;
 let stopwatchFrame;
 let draft = null;
@@ -32,6 +38,8 @@ let pending = null;
 let transferCell = null;
 let saved = false;
 let busy = false;
+let pendingComment = null;
+let sendingComment = false;
 
 function feedback(node, message = "", isError = false) {
   node.textContent = message;
@@ -62,35 +70,49 @@ async function api(endpoint, method, data) {
 
 function update() {
   const running = startedAt !== null;
+  const signedIn = Boolean(session && !checkingSession);
+  const sending = busy || sendingComment;
   byId("scan").hidden = Boolean(accessId || session);
   login.hidden = Boolean(!accessId || session);
-  byId("signed-in").hidden = !session;
-  stopwatchToggle.disabled = (!session && !running) || busy;
+  byId("signed-in").hidden = !signedIn;
+  stopwatchToggle.disabled = (!signedIn && !running) || busy;
   stopwatchToggle.textContent = running ? "Zeitmessung stoppen" : "Zeitmessung starten";
-  save.disabled = !session || running || !draft?.duration || saved || busy;
+  save.disabled = !signedIn || running || !draft?.duration || saved || sending;
   save.textContent = pending && !saved ? "Übertragung wiederholen" : "Messwert bestätigen";
-  logout.disabled = busy || running;
+  logout.disabled = sending || running;
   realWeights.disabled = running;
   vehicleMass.readOnly = running;
-  byId("save-hint").textContent = session ? "" : "Melde dich zum Messen und Bestätigen an.";
+  byId("save-hint").textContent = signedIn ? "" : "Melde dich zum Messen und Bestätigen an.";
+  commentText.disabled = !signedIn;
+  commentText.readOnly = sendingComment;
+  sendComment.disabled = !signedIn || sending;
+  sendComment.textContent = pendingComment?.text === commentText.value.trim()
+    ? "Übertragung wiederholen" : "Kommentar senden";
+  byId("comment-hint").textContent = signedIn ? "" : "Melde dich zum Senden an.";
 }
 
-function setSession(token) {
+function setSession(token, symbol = "") {
   session = token;
   if (token) sessionStorage.setItem("messlabor-lesson-session", token);
   else sessionStorage.removeItem("messlabor-lesson-session");
+  cardSymbol.textContent = token && symbol ? "Dein Symbol " + symbol : "";
+  cardSymbol.hidden = !cardSymbol.textContent;
   update();
 }
 
 async function checkSession() {
   if (!session) return;
-  const checkedSession = session;
+  feedback(accessStatus, "Anmeldung wird geprüft …");
   try {
-    await api("session", "GET");
+    const result = await api("session", "GET");
+    setSession(session, result.symbol);
+    feedback(accessStatus);
   } catch (error) {
-    if (session !== checkedSession) return;
     if (error.status === 401) setSession(null);
     feedback(accessStatus, error.message, true);
+  } finally {
+    checkingSession = false;
+    update();
   }
 }
 
@@ -102,7 +124,7 @@ login.addEventListener("submit", async (event) => {
   try {
     const result = await api("auth", "POST", { id: accessId, password: password.value });
     password.value = "";
-    setSession(result.session_token);
+    setSession(result.session_token, result.symbol);
   } catch (error) {
     feedback(accessStatus, error.message, true);
   } finally {
@@ -155,6 +177,44 @@ stopwatchToggle.addEventListener("click", () => {
   tick();
 });
 
+function requestId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+commentText.addEventListener("input", update);
+
+comment.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (sendComment.disabled) return;
+
+  const text = commentText.value.trim();
+  if (!text || Array.from(text).length > 500) {
+    feedback(commentStatus, "Gib einen Kommentar mit 1 bis 500 Zeichen ein.", true);
+    commentText.focus();
+    return;
+  }
+  if (pendingComment?.text !== text) {
+    pendingComment = { is_comment: true, text, request_id: requestId() };
+  }
+
+  sendingComment = true;
+  feedback(commentStatus, "Kommentar wird gesendet …");
+  update();
+  try {
+    await api("log", "POST", pendingComment);
+    commentText.value = "";
+    pendingComment = null;
+    feedback(commentStatus, "Kommentar gesendet.");
+  } catch (error) {
+    if (error.status === 401) setSession(null);
+    feedback(commentStatus, error.message, true);
+  } finally {
+    sendingComment = false;
+    update();
+  }
+});
+
 measurement.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (save.disabled) return;
@@ -163,9 +223,7 @@ measurement.addEventListener("submit", async (event) => {
     return;
   }
   if (!pending) {
-    const bytes = crypto.getRandomValues(new Uint8Array(16));
-    const key = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
-    pending = { duration_ms: draft.duration, mass_g: draft.mass, request_id: key };
+    pending = { is_comment: false, duration_ms: draft.duration, mass_g: draft.mass, request_id: requestId() };
     const row = measurementRows.insertRow();
     for (const value of [draft.count, draft.mass.replace(".", ","), format.format(draft.duration / 1000)]) {
       row.insertCell().textContent = value;

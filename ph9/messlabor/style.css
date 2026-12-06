@@ -40,16 +40,20 @@ h2 { font-size: 1.35rem; }
 .clock { margin-block: 8px 14px; color: #773751; font-size: clamp(2rem, 9vw, 4.5rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; }
 .unit { margin-inline-start: .35em; font-size: .4em; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+#card-symbol { margin-inline-start: .65em; color: var(--accent); font-size: 1.15rem; }
 label { display: block; font-weight: 700; margin-bottom: 5px; }
-input, button { font: inherit; border-radius: 8px; min-height: 44px; }
-input { width: min(100%, 220px); padding: 7px 10px; border: 1px solid #77728a; color: inherit; }
+input, textarea, button { font: inherit; border-radius: 8px; min-height: 44px; }
+input, textarea { padding: 7px 10px; border: 1px solid #77728a; color: inherit; }
+input { width: min(100%, 220px); }
+#comment-text { display: block; width: min(100%, 36rem); margin-bottom: 12px; resize: vertical; }
+#comment :is(.hint, .feedback):not(:empty) { margin-top: 6px; }
 button { padding: 7px 14px; border: 1px solid var(--accent); background: var(--accent); color: white; font-weight: 700; cursor: pointer; }
 button.secondary { background: white; color: var(--accent); }
 button:disabled { opacity: .48; cursor: default; }
 :focus-visible { outline: 3px solid #726291; outline-offset: 3px; }
 .hint { color: var(--muted); font-size: .93rem; }
 .feedback { color: var(--accent); font-weight: 700; }
-.feedback:empty { display: none; }
+.panel > .feedback:empty, .experiment form > .feedback:empty { margin-top: 0; }
 .feedback[data-error] { color: #8d293a; }
 .seilzug .settings {
   display: grid;

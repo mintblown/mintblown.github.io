@@ -30,7 +30,7 @@
       </div>
     </form>
     <div id="signed-in" class="actions" hidden>
-      <span>Angemeldet</span>
+      <span role="status">Angemeldet <strong id="card-symbol" hidden></strong></span>
       <button id="logout" type="button" class="secondary">Abmelden</button>
     </div>
     <p id="access-status" class="feedback" role="status"></p>
@@ -95,6 +95,17 @@
       <button id="save" type="submit" disabled>Messwert bestätigen</button>
       <p class="hint" id="save-hint">Melde dich zum Bestätigen an.</p>
       <p id="measurement-status" class="feedback" role="status"></p>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="comment-title">
+    <h2 id="comment-title">Kommentar senden</h2>
+    <form id="comment">
+      <label for="comment-text">Kommentar (1–500 Zeichen)</label>
+      <textarea id="comment-text" rows="3" disabled></textarea>
+      <button id="send-comment" type="submit" disabled>Kommentar senden</button>
+      <p class="hint" id="comment-hint">Melde dich zum Senden an.</p>
+      <p id="comment-status" class="feedback" role="status"></p>
     </form>
   </section>
 
