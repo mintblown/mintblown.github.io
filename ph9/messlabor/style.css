@@ -48,6 +48,10 @@ label { display: block; font-weight: 700; margin-bottom: 5px; }
 input, textarea, button { font: inherit; border-radius: 8px; min-height: 44px; }
 input, textarea { padding: 7px 10px; border: 1px solid #77728a; color: inherit; }
 input { width: min(100%, 220px); }
+#hypothesis { border: 0; padding: 0; margin-inline: 0; min-width: 0; }
+#hypothesis legend { font-weight: 700; margin-bottom: 4px; padding: 0; }
+#hypothesis label { display: flex; align-items: center; gap: 8px; min-height: 36px; font-weight: 400; cursor: pointer; }
+#hypothesis input { width: auto; min-height: 0; margin: 0; accent-color: var(--accent); }
 #comment-text { display: block; width: min(100%, 36rem); margin-bottom: 12px; resize: vertical; }
 #comment :is(.hint, .feedback):not(:empty) { margin-top: 6px; }
 button { padding: 7px 14px; border: 1px solid var(--accent); background: var(--accent); color: white; font-weight: 700; cursor: pointer; }
@@ -81,3 +85,10 @@ button:disabled { opacity: .48; cursor: default; }
 .measurement-wrap table { width: 100%; border-collapse: collapse; }
 .measurement-wrap :is(th, td) { padding: 8px; text-align: left; border-bottom: 1px solid var(--line); }
 .measurement-wrap th { background: #f0edf6; }
+.summary { width: min(720px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: clamp(16px, 3vw, 24px); border: 1px solid var(--line); border-radius: 18px; color: inherit; }
+.summary::backdrop { background: #26243a99; }
+.summary header { justify-content: space-between; }
+.summary section { margin-top: 16px; }
+.summary h3 { margin: 0 0 4px; font-size: 1rem; }
+.summary canvas { height: 190px; }
+#summary-comment { white-space: pre-wrap; overflow-wrap: anywhere; }

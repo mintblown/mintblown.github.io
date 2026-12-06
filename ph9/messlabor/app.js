@@ -19,6 +19,8 @@ const comment = byId("comment");
 const commentText = byId("comment-text");
 const sendComment = byId("send-comment");
 const commentStatus = byId("comment-status");
+const summary = byId("summary");
+const summaryChart = byId("summary-chart");
 const clock = byId("stopwatch-time");
 const format = new Intl.NumberFormat("de-DE", {
   minimumFractionDigits: 3, maximumFractionDigits: 3, useGrouping: false,
@@ -43,6 +45,7 @@ let saved = false;
 let busy = false;
 let pendingComment = null;
 let sendingComment = false;
+let lastSentComment = "";
 
 function feedback(node, message = "", isError = false) {
   node.textContent = message;
@@ -150,15 +153,15 @@ function axisStep(range) {
   return (units <= 1 ? 1 : units <= 2 ? 2 : units <= 5 ? 5 : 10) * magnitude;
 }
 
-function drawMeasurementChart() {
-  if (!chartPoints.length || !measurementChart.clientWidth) return;
+function drawMeasurementChart(canvas) {
+  if (!chartPoints.length || !canvas.clientWidth) return;
 
-  const width = measurementChart.clientWidth;
-  const height = measurementChart.clientHeight;
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
   const ratio = window.devicePixelRatio || 1;
-  measurementChart.width = Math.round(width * ratio);
-  measurementChart.height = Math.round(height * ratio);
-  const ctx = measurementChart.getContext("2d");
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  const ctx = canvas.getContext("2d");
   if (!ctx) return;
   ctx.scale(ratio, ratio);
   ctx.font = "12px Arial, sans-serif";
@@ -282,6 +285,7 @@ comment.addEventListener("submit", async (event) => {
   update();
   try {
     await api("log", "POST", pendingComment);
+    lastSentComment = pendingComment.text;
     commentText.value = "";
     pendingComment = null;
     feedback(commentStatus, "Kommentar gesendet.");
@@ -327,13 +331,40 @@ measurement.addEventListener("submit", async (event) => {
     update();
   }
   if (saved) {
-    chartPoints.push({ mass: Number(pending.mass_g), seconds: pending.duration_ms / 1000 });
+    chartPoints.push({ count: draft.count, mass: Number(pending.mass_g), seconds: pending.duration_ms / 1000 });
     measurementChart.hidden = false;
     byId("chart-empty").hidden = true;
-    drawMeasurementChart();
+    drawMeasurementChart(measurementChart);
   }
 });
 
+byId("show-summary").addEventListener("click", () => {
+  const selection = byId("hypothesis").querySelector("input:checked");
+  byId("summary-hypothesis").textContent = selection
+    ? "Wenn ich die Masse des Fahrzeugs erhöhe, dann " + selection.value
+    : "Du hast noch keine Hypothese ausgewählt.";
+  byId("summary-comment").textContent = commentText.value.trim() || lastSentComment || "Du hast noch keinen Kommentar geschrieben.";
+
+  const hasMeasurements = chartPoints.length > 0;
+  const rows = byId("summary-rows");
+  rows.replaceChildren();
+  for (const { count, mass, seconds } of chartPoints) {
+    const row = rows.insertRow();
+    for (const value of [count, format.format(mass), format.format(seconds)]) {
+      row.insertCell().textContent = value;
+    }
+  }
+  byId("summary-empty").hidden = hasMeasurements;
+  byId("summary-measurements").hidden = !hasMeasurements;
+  summaryChart.hidden = !hasMeasurements;
+  summary.showModal();
+  drawMeasurementChart(summaryChart);
+});
+
 update();
-new ResizeObserver(drawMeasurementChart).observe(measurementChart);
+const chartObserver = new ResizeObserver(entries => {
+  for (const { target } of entries) drawMeasurementChart(target);
+});
+chartObserver.observe(measurementChart);
+chartObserver.observe(summaryChart);
 checkSession();

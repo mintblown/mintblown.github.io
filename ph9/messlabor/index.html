@@ -19,6 +19,16 @@
     <p>Stoppe die Zeit und speichere sie zusammen mit der gemessenen Masse für die gemeinsame Auswertung.</p>
   </header>
 
+  <section class="panel" aria-labelledby="hypothesis-title">
+    <h2 id="hypothesis-title">Deine Hypothese</h2>
+    <fieldset id="hypothesis">
+      <legend>Wenn ich die Masse des Fahrzeugs erhöhe, dann …</legend>
+      <label><input type="radio" name="hypothesis" value="erhöht sich die gemessene Zeit."> erhöht sich die gemessene Zeit.</label>
+      <label><input type="radio" name="hypothesis" value="bleibt die gemessene Zeit gleich."> bleibt die gemessene Zeit gleich.</label>
+      <label><input type="radio" name="hypothesis" value="verringert sich die gemessene Zeit."> verringert sich die gemessene Zeit.</label>
+    </fieldset>
+  </section>
+
   <section class="panel" id="access" aria-labelledby="access-title">
     <h2 id="access-title">Zugang zum Messlabor</h2>
     <p id="scan">Öffne den Link auf deiner Zugangskarte oder scanne den QR-Code.</p>
@@ -124,6 +134,35 @@
       </table>
     </div>
   </section>
+  <button id="show-summary" type="button" aria-haspopup="dialog">Zusammenfassung anzeigen</button>
 </main>
+<dialog id="summary" class="summary" aria-labelledby="summary-title">
+  <header class="actions">
+    <h2 id="summary-title">Zusammenfassung deines Versuchs</h2>
+    <form method="dialog"><button class="secondary" autofocus>Schließen</button></form>
+  </header>
+  <section>
+    <h3>Hypothese</h3>
+    <p id="summary-hypothesis"></p>
+  </section>
+  <section class="measurement-chart">
+    <h3>Diagramm</h3>
+    <p id="summary-empty" class="hint">Du hast noch keine Messung erfolgreich bestätigt.</p>
+    <canvas id="summary-chart" role="img" aria-label="Gemessene Zeit nach Gesamtmasse des Fahrzeugs. Die genauen Werte stehen in der folgenden Tabelle." hidden></canvas>
+  </section>
+  <section id="summary-measurements" hidden>
+    <h3>Messdaten</h3>
+    <div class="measurement-wrap">
+      <table>
+        <thead><tr><th scope="col">Massestücke</th><th scope="col">Fahrzeugmasse (g)</th><th scope="col">Zeit (s)</th></tr></thead>
+        <tbody id="summary-rows"></tbody>
+      </table>
+    </div>
+  </section>
+  <section>
+    <h3>Kommentar</h3>
+    <p id="summary-comment"></p>
+  </section>
+</dialog>
 </body>
 </html>
