@@ -1,0 +1,53 @@
+.electric-panel {
+  margin-block: 24px;
+  padding: clamp(14px, 3vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: white;
+}
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 20px;
+  margin-bottom: 16px;
+}
+.lab-controls label { font-weight: 650; }
+.lab-controls input { accent-color: #255770; }
+.lab-controls select, .lab-controls button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px 12px;
+  border: 1px solid #47687a;
+  border-radius: 8px;
+  background: white;
+  color: #173a50;
+  font: inherit;
+}
+.lab-controls select { display: block; margin-top: 4px; }
+.lab-controls button { cursor: pointer; font-weight: 700; }
+.lab-controls button:disabled { opacity: .55; cursor: default; }
+#run { background: #254f67; color: white; }
+.gap-control input { display: block; width: min(230px, 100%); min-height: 30px; }
+.electric-panel canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #162e41;
+}
+#capacitor { touch-action: pan-y; }
+#trajectory { cursor: crosshair; }
+.meter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #e8f1f5;
+  color: #173a50;
+}
+.meter output { font-size: clamp(1.3rem, 4vw, 2rem); font-weight: 750; font-variant-numeric: tabular-nums; }
