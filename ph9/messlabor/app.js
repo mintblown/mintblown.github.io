@@ -4,15 +4,15 @@ const byId = (id) => document.getElementById(id);
 const login = byId("login");
 const measurement = byId("measurement");
 const password = byId("password");
-const mass = byId("mass");
-const start = byId("start");
-const stop = byId("stop");
-const reset = byId("reset");
+const realWeights = byId("real-weights");
+const stopwatchToggle = byId("stopwatch-toggle");
+const preview = byId("measurement-preview");
+const measurementRows = byId("measurement-rows");
 const save = byId("save");
 const logout = byId("logout");
 const accessStatus = byId("access-status");
 const measurementStatus = byId("measurement-status");
-const clock = byId("time");
+const clock = byId("stopwatch-time");
 const format = new Intl.NumberFormat("de-DE", {
   minimumFractionDigits: 3, maximumFractionDigits: 3, useGrouping: false,
 });
@@ -26,9 +26,10 @@ if (location.hash) {
 if (accessId) sessionStorage.removeItem("messlabor-lesson-session");
 let session = sessionStorage.getItem("messlabor-lesson-session");
 let startedAt = null;
-let duration = null;
-let frame;
+let stopwatchFrame;
+let draft = null;
 let pending = null;
+let transferCell = null;
 let saved = false;
 let busy = false;
 
@@ -64,15 +65,14 @@ function update() {
   byId("scan").hidden = Boolean(accessId || session);
   login.hidden = Boolean(!accessId || session);
   byId("signed-in").hidden = !session;
-  start.disabled = running || busy;
-  stop.disabled = !running || busy;
-  reset.disabled = (!running && duration === null) || busy;
-  save.disabled = !session || running || !duration || saved || busy;
-  logout.disabled = busy;
-  mass.readOnly = busy;
-  byId("save-hint").textContent = !session ? "Melde dich zum Speichern an."
-    : saved ? "Starte eine neue Zeitmessung für den nächsten Datensatz."
-    : "Stoppe die Zeit und gib die Masse in Gramm ein.";
+  stopwatchToggle.disabled = (!session && !running) || busy;
+  stopwatchToggle.textContent = running ? "Zeitmessung stoppen" : "Zeitmessung starten";
+  save.disabled = !session || running || !draft?.duration || saved || busy;
+  save.textContent = pending && !saved ? "Übertragung wiederholen" : "Messwert bestätigen";
+  logout.disabled = busy || running;
+  realWeights.disabled = running;
+  vehicleMass.readOnly = running;
+  byId("save-hint").textContent = session ? "" : "Melde dich zum Messen und Bestätigen an.";
 }
 
 function setSession(token) {
@@ -121,59 +121,69 @@ function render(milliseconds) {
 
 function tick() {
   render(performance.now() - startedAt);
-  frame = requestAnimationFrame(tick);
+  stopwatchFrame = requestAnimationFrame(tick);
 }
 
-start.addEventListener("click", () => {
-  startedAt = performance.now();
-  duration = null;
+stopwatchToggle.addEventListener("click", () => {
+  if (startedAt !== null) {
+    draft.duration = Math.max(1, Math.round(performance.now() - startedAt));
+    startedAt = null;
+    cancelAnimationFrame(stopwatchFrame);
+    render(draft.duration);
+    preview.textContent = `${draft.count} Massestücke · ${draft.mass.replace(".", ",")} g · ${clock.textContent} s`;
+    update();
+    return;
+  }
+
+  const count = realWeights.valueAsNumber;
+  const rawMass = vehicleMass.valueAsNumber;
+  const mass = (rawMass + count * gramsPerWeight).toFixed(3);
+  if (!realWeights.reportValidity()) return;
+  if (!vehicleMass.validity.valid || !(rawMass > 0) || !/^[0-9]{1,9}\.[0-9]{3}$/.test(mass)) {
+    feedback(measurementStatus, "Gib oben eine gültige Rohmasse größer als 0 g mit bis zu drei Nachkommastellen ein.", true);
+    return;
+  }
+
+  draft = { count, mass, duration: null };
   pending = null;
+  transferCell = null;
   saved = false;
+  startedAt = performance.now();
+  preview.textContent = "Die Zeitmessung läuft.";
   feedback(measurementStatus);
   update();
   tick();
 });
 
-stop.addEventListener("click", () => {
-  duration = Math.max(1, Math.round(performance.now() - startedAt));
-  startedAt = null;
-  cancelAnimationFrame(frame);
-  render(duration);
-  feedback(measurementStatus, "Zeit gestoppt bei " + clock.textContent + " s.");
-  update();
-});
-
-reset.addEventListener("click", () => {
-  startedAt = duration = pending = null;
-  saved = false;
-  cancelAnimationFrame(frame);
-  render(0);
-  feedback(measurementStatus, "Stoppuhr zurückgesetzt.");
-  update();
-});
-
 measurement.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (save.disabled) return;
-  const value = mass.value.trim().replace(",", ".");
-  if (!/^[0-9]{1,9}(\.[0-9]{1,3})?$/.test(value) || duration > 86400000) {
-    feedback(measurementStatus, "Gib eine Masse mit bis zu drei Nachkommastellen ein. Die Dauer darf höchstens 24 Stunden betragen.", true);
+  if (draft.duration > 86400000) {
+    feedback(measurementStatus, "Die Dauer darf höchstens 24 Stunden betragen.", true);
     return;
   }
-  if (!pending || pending.mass_g !== value) {
+  if (!pending) {
     const bytes = crypto.getRandomValues(new Uint8Array(16));
     const key = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
-    pending = { duration_ms: duration, mass_g: value, request_id: key };
+    pending = { duration_ms: draft.duration, mass_g: draft.mass, request_id: key };
+    const row = measurementRows.insertRow();
+    for (const value of [draft.count, draft.mass.replace(".", ","), format.format(draft.duration / 1000)]) {
+      row.insertCell().textContent = value;
+    }
+    transferCell = row.insertCell();
   }
+  transferCell.textContent = "Wird gesendet …";
   busy = true;
   feedback(measurementStatus, "Messung wird gespeichert …");
   update();
   try {
     const result = await api("log", "POST", pending);
     saved = true;
+    transferCell.textContent = "Gesendet";
     feedback(measurementStatus, "Messung " + result.id + " gespeichert.");
   } catch (error) {
     if (error.status === 401) setSession(null);
+    transferCell.textContent = "Fehlgeschlagen";
     feedback(measurementStatus, error.message, true);
   } finally {
     busy = false;

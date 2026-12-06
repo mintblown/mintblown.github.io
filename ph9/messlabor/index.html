@@ -7,6 +7,7 @@
   <title>Messlabor · Physik Klasse 9</title>
   <link rel="stylesheet" href="style.css">
   <script src="config.js" defer></script>
+  <script src="../seilzug/html/simulation.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -35,28 +36,76 @@
     <p id="access-status" class="feedback" role="status"></p>
   </section>
 
+  <section class="panel" aria-labelledby="aufbau">
+    <h2 id="aufbau">Fahrzeug am Seilzug</h2>
+    <p>Eine 20-g-Kugel zieht das Fahrzeug über ein Seil und eine Umlenkrolle.</p>
+      <div class="seilzug">
+        <div class="settings">
+          <div>
+            <label for="distance">Messstrecke</label>
+            <output id="distance-value" for="distance">90 cm</output>
+            <input id="distance" type="range" min="50" max="90" value="90" aria-valuetext="90 cm">
+            <div class="range-ends" aria-hidden="true"><span>50 cm</span><span>90 cm</span></div>
+          </div>
+          <div>
+            <label for="vehicle-mass">Rohmasse des Fahrzeugs (g)</label>
+            <input id="vehicle-mass" type="number" min="0.001" step="0.001" inputmode="decimal" value="150">
+          </div>
+          <div>
+            <span id="weights-label">Massestücke à 50 g</span>
+            <div class="weight-controls" role="group" aria-labelledby="weights-label">
+              <button id="remove-weight" type="button" aria-label="Massestück entfernen" disabled>−</button>
+              <output id="weight-count" for="remove-weight add-weight">0 Stück</output>
+              <button id="add-weight" type="button" aria-label="Massestück hinzufügen">+</button>
+            </div>
+            <output id="load" for="remove-weight add-weight">0 g Zuladung</output>
+          </div>
+          <div>
+            <strong>Gesamtmasse</strong>
+            <output id="total-mass" for="vehicle-mass remove-weight add-weight">150 g</output>
+          </div>
+        </div>
+        <figure>
+          <canvas id="ramp" width="640" height="500" role="img" aria-label="Fahrzeug auf waagerechter Bahn, über ein Seil und eine Umlenkrolle mit einer hängenden 20-g-Kugel verbunden.">Die Kugel sinkt und zieht das Fahrzeug zum Ziel.</canvas>
+          <figcaption>Das Seil bleibt gespannt. Kugel und Fahrzeug legen in jedem Moment gleich lange Wege zurück.</figcaption>
+        </figure>
+        <div class="simulation-controls">
+          <button type="button" id="start">Start</button>
+          <button type="button" id="reset">Zurücksetzen</button>
+          <span class="time-label">Simulationszeit <span id="time">0,00 s</span></span>
+          <output id="result" aria-live="polite"></output>
+        </div>
+      </div>
+  </section>
+
   <section class="panel experiment" aria-labelledby="experiment-title">
     <div class="timer">
-      <h2 id="experiment-title">Stoppuhr</h2>
+      <h2 id="experiment-title">Stoppuhr für den realen Versuch</h2>
+      <label for="real-weights">Massestücke am realen Fahrzeug (je 50 g)</label>
+      <input id="real-weights" type="number" min="0" max="5" step="1" value="0" required>
+      <p class="hint">Für die Fahrzeugmasse zählt die oben eingestellte Rohmasse plus die hier gewählten Massestücke.</p>
       <div class="clock" aria-label="Gemessene Zeit">
-        <span id="time">0,000</span><span class="unit">s</span>
+        <span id="stopwatch-time">0,000</span><span class="unit">s</span>
       </div>
-      <div class="actions">
-        <button id="start" type="button">Start</button>
-        <button id="stop" type="button" class="secondary" disabled>Stopp</button>
-        <button id="reset" type="button" class="secondary" disabled>Zurücksetzen</button>
-      </div>
+      <button id="stopwatch-toggle" type="button">Zeitmessung starten</button>
     </div>
     <form id="measurement">
-      <h2>Messung speichern</h2>
-      <label for="mass">Gemessene Masse (g)</label>
-      <div class="actions">
-        <input id="mass" type="text" inputmode="decimal" maxlength="13" placeholder="z. B. 150,5" required>
-        <button id="save" type="submit" disabled>Speichern</button>
-      </div>
-      <p class="hint" id="save-hint">Melde dich zum Speichern an.</p>
+      <h2>Messung bestätigen</h2>
+      <p id="measurement-preview" role="status">Starte und stoppe zuerst die Zeitmessung.</p>
+      <button id="save" type="submit" disabled>Messwert bestätigen</button>
+      <p class="hint" id="save-hint">Melde dich zum Bestätigen an.</p>
       <p id="measurement-status" class="feedback" role="status"></p>
     </form>
+  </section>
+
+  <section class="panel" aria-labelledby="measurements-title">
+    <h2 id="measurements-title">Bestätigte Messwerte</h2>
+    <div class="measurement-wrap">
+      <table>
+        <thead><tr><th scope="col">Massestücke</th><th scope="col">Fahrzeugmasse (g)</th><th scope="col">Zeit (s)</th><th scope="col">Übertragung</th></tr></thead>
+        <tbody id="measurement-rows"></tbody>
+      </table>
+    </div>
   </section>
 </main>
 </body>
