@@ -7,8 +7,8 @@
   <title>Messlabor · Physik Klasse 9</title>
   <link rel="stylesheet" href="style.css">
   <script src="config.js" defer></script>
-  <script src="aufbau.js" defer></script>
-  <script src="app.js?v=2" defer></script>
+  <script src="aufbau.js?v=2" defer></script>
+  <script src="app.js?v=4" defer></script>
 </head>
 <body>
 <header class="site"><strong><span class="mark" aria-hidden="true">↔</span> Kräfte und Bewegung</strong></header>
@@ -33,7 +33,7 @@
       <span role="status">Angemeldet <strong id="card-symbol" hidden></strong></span>
       <button id="logout" type="button" class="secondary">Abmelden</button>
     </div>
-    <button id="guest-access" class="guest-access" type="button">Ohne Passwort fortfahren</button>
+    <button id="guest-access" class="danger" type="button">Ohne Passwort fortfahren</button>
     <p id="access-status" class="feedback" role="status"></p>
   </section>
 
@@ -54,10 +54,16 @@
       <p class="hint" id="setup-progress">Schritt 1 von 7</p>
       <div id="setup-step"><p><strong>Stecke die Stativstange der Rolle in das Loch 2 cm vor dem rechten Schienenende.</strong></p></div>
     </div>
-    <canvas id="setup-drawing" width="880" height="300" role="img"
-      aria-label="Die Stativstange der Rolle steckt in der Schiene. Die Schiene ragt über die Tischkante.">
-      Zeichnung zum aktuellen Aufbauschritt
-    </canvas>
+    <div class="setup-illustrations">
+      <canvas id="setup-drawing" width="880" height="300" role="img"
+        aria-label="Die Stativstange der Rolle steckt in der Schiene. Die Schiene ragt über die Tischkante.">
+        Zeichnung zum aktuellen Aufbauschritt
+      </canvas>
+      <figure class="setup-part">
+        <canvas id="setup-part-drawing" width="160" height="112" aria-hidden="true"></canvas>
+        <figcaption id="setup-part-name">Rolle mit Stativstange</figcaption>
+      </figure>
+    </div>
     <div class="actions">
       <button type="button" class="secondary" id="setup-prev" disabled>Zurück</button>
       <button type="button" id="setup-next">Weiter</button>
@@ -68,6 +74,11 @@
     <div class="timer">
       <h2 id="experiment-title">Durchführung</h2>
       <p class="weight-instruction">Verwende für die Zuladung <strong>nur die großen Massestücke (je 50 g)</strong>.</p>
+      <ol class="measurement-instructions">
+        <li>Macht zuerst einen Probelauf. Messt danach alle Durchgänge auf dieselbe Weise.</li>
+        <li>Starte die Stoppuhr auf dieser Seite, wenn du den Wagen am ersten Reiter loslässt. Stoppe sie, sobald der Wagen den zweiten Reiter berührt.</li>
+        <li>Miss für jede Anzahl von Massestücken mindestens einmal, gern auch mehrmals. Trage vor jeder Messung unten die richtige Anzahl ein.</li>
+      </ol>
       <div class="actions">
         <div>
           <label for="vehicle-mass">Fahrzeugmasse ohne Zuladung (g)</label>
@@ -86,7 +97,11 @@
       <form id="measurement">
         <h2>Messung bestätigen</h2>
         <p id="measurement-preview" role="status">Starte und stoppe zuerst die Zeitmessung.</p>
-        <button id="save" type="submit" disabled>Messwert bestätigen</button>
+        <div class="actions">
+          <button id="save" type="submit" disabled>Messwert bestätigen</button>
+          <button id="correct-mass" class="secondary" type="button" aria-haspopup="dialog" disabled>Masse korrigieren</button>
+          <button id="reset-measurement" class="danger" type="button" disabled>Diesen Messwert verwerfen</button>
+        </div>
         <p class="hint" id="save-hint">Melde dich zum Bestätigen an.</p>
         <p id="measurement-status" class="feedback" role="status"></p>
       </form>
@@ -104,7 +119,7 @@
 
   <section class="panel" aria-labelledby="comment-title">
     <h2 id="comment-title">Kommentar senden</h2>
-    <p id="comment-question">Wie beeinflusst die zusätzliche Masse die gemessene Zeit? Was ist deine Interpretation?</p>
+    <p id="comment-question">Wie beeinflusst die zusätzliche Masse die gemessene Zeit? Was schließt du daraus für dein Mausefallenauto?</p>
     <form id="comment">
       <label for="comment-text">Kommentar (1–500 Zeichen)</label>
       <textarea id="comment-text" aria-describedby="comment-question" rows="3" disabled></textarea>
@@ -126,6 +141,17 @@
   <button id="show-summary" type="button" aria-haspopup="dialog">Zusammenfassung anzeigen</button>
   </div>
 </main>
+<dialog id="mass-correction" class="summary" aria-labelledby="mass-correction-title">
+  <h2 id="mass-correction-title">Masse korrigieren</h2>
+  <form method="dialog" id="mass-correction-form">
+    <label for="corrected-weights">Anzahl der großen Massestücke</label>
+    <input id="corrected-weights" type="number" step="1" required autofocus>
+    <div class="actions">
+      <button type="submit" value="apply">Übernehmen</button>
+      <button class="secondary" type="submit" value="cancel" formnovalidate>Abbrechen</button>
+    </div>
+  </form>
+</dialog>
 <dialog id="summary" class="summary" aria-labelledby="summary-title">
   <header class="actions">
     <h2 id="summary-title">Zusammenfassung deines Versuchs</h2>

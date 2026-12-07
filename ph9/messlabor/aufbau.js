@@ -4,36 +4,46 @@
   const steps = [
     {
       instruction: "Stecke die Stativstange der Rolle in das Loch 2 cm vor dem rechten Schienenende.",
+      part: "Rolle mit Stativstange",
       image: "Die blaue Rolle, ihre mittige Stativstange und die Steckverbindung sind eingekreist. Die Schiene ragt über die Tischkante.",
     },
     {
       instruction: "Schiebe zwei Reiter auf die Schiene, einen an den Anfang und einen ans Ende bei der Rolle.",
+      part: "Reiter",
       image: "Die beiden Reiter sind eingekreist. Zwischen dem rechten Reiter und der Rolle bleibt ein Abstand.",
     },
     {
       instruction: "Drehe die Schraube am Reiter gegenüber der Rolle fest.",
+      part: "Feststellschraube",
       image: "Ein gebogener Pfeil markiert die Schraube am linken Reiter. Der rechte Reiter bleibt verschiebbar.",
     },
     {
       instruction: "Stelle den roten Wagen so vor den festgeschraubten Reiter, dass er ihn berührt.",
+      part: "Messwagen",
       image: "Der rote Wagen berührt mit seiner Hinterkante den festen Reiter. Der Wagen ist eingekreist.",
     },
     {
       instruction: "Verschiebe den zweiten Reiter so, dass seine Kante 70 cm von der Vorderkante des Wagens entfernt ist.",
+      part: "Maßband",
       image: "Ein Maßpfeil zeigt die 70 cm von der rechten Kante des Wagens bis zur linken Kante des zweiten Reiters.",
     },
     {
       instruction: "Stecke den Lagerstift auf den Wagen.",
+      part: "Lagerstift",
       image: "Der Lagerstift steht auf dem Wagen und ist eingekreist.",
     },
     {
       instruction: "Befestige die Schnur mit der roten Kugel am Lagerstift und führe sie über die Rolle. Die Kugel hängt über die Tischkante nach unten.",
+      part: "Schnur mit roter Kugel",
       image: "Ein Pfeil zeigt auf die Schnurbefestigung am Lagerstift. Die Schnur läuft über die Rolle zur eingekreisten roten Kugel rechts unterhalb der Tischkante.",
     },
   ];
 
   const drawing = document.getElementById("setup-drawing");
   const ctx = drawing.getContext("2d");
+  const partDrawing = document.getElementById("setup-part-drawing");
+  const partContext = partDrawing.getContext("2d");
+  const partName = document.getElementById("setup-part-name");
   const previous = document.getElementById("setup-prev");
   const next = document.getElementById("setup-next");
   const progress = document.getElementById("setup-progress");
@@ -66,36 +76,42 @@
   const pin = cartBack + 55;
   let current = 0;
 
-  function line(points, color = ink, width = 2) {
-    ctx.beginPath();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = width;
-    points.forEach(([x, y], index) => {
-      if (index === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    });
-    ctx.stroke();
-  }
-
-  function box(x, y, width, height, fill) {
-    ctx.fillStyle = fill;
-    ctx.fillRect(x, y, width, height);
-    ctx.strokeStyle = ink;
-    ctx.lineWidth = 2;
-    ctx.strokeRect(x, y, width, height);
-  }
-
-  function ellipse(x, y, rx, ry, stroke, fill, width = 2) {
-    ctx.beginPath();
-    ctx.ellipse(x, y, rx, ry, 0, 0, 2 * Math.PI);
-    if (fill) {
-      ctx.fillStyle = fill;
-      ctx.fill();
+  function drawingTools(ctx) {
+    function line(points, color = ink, width = 2) {
+      ctx.beginPath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      points.forEach(([x, y], index) => {
+        if (index === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
     }
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = width;
-    ctx.stroke();
+
+    function box(x, y, width, height, fill) {
+      ctx.fillStyle = fill;
+      ctx.fillRect(x, y, width, height);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x, y, width, height);
+    }
+
+    function ellipse(x, y, rx, ry, stroke, fill, width = 2) {
+      ctx.beginPath();
+      ctx.ellipse(x, y, rx, ry, 0, 0, 2 * Math.PI);
+      if (fill) {
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    }
+
+    return { line, box, ellipse };
   }
+
+  const { line, box, ellipse } = drawingTools(ctx);
 
   function ring(x, y, rx, ry) {
     ellipse(x, y, rx, ry, mark, null, 3);
@@ -202,6 +218,57 @@
     }
   }
 
+  function drawPart(step) {
+    if (!partContext) return;
+    const { line, box, ellipse } = drawingTools(partContext);
+    partContext.clearRect(0, 0, partDrawing.width, partDrawing.height);
+    partContext.lineJoin = "round";
+
+    switch (step) {
+      case 0:
+        box(75, 38, 10, 64, "#b8bec4");
+        ellipse(80, 36, 24, 24, ink, blue);
+        ellipse(80, 36, 5, 5, ink, "#777e85");
+        break;
+      case 1:
+        line([[49, 79], [49, 64], [59, 64], [59, 44], [101, 44], [101, 64], [111, 64], [111, 79]], ink, 5);
+        box(38, 61, 11, 16, blue);
+        break;
+      case 2:
+        box(54, 51, 53, 10, "#b8bec4");
+        for (let x = 68; x < 107; x += 6) {
+          line([[x, 59], [x + 3, 53]], ink, 1);
+        }
+        box(43, 41, 18, 30, blue);
+        break;
+      case 3:
+        ellipse(54, 68, 15, 15, ink, ink);
+        ellipse(106, 68, 15, 15, ink, ink);
+        box(35, 51, 90, 18, "#c52c30");
+        ellipse(54, 68, 3, 3, ink, "#fff");
+        ellipse(106, 68, 3, 3, ink, "#fff");
+        break;
+      case 4:
+        box(67, 55, 74, 16, "#f7e5a5");
+        for (let x = 83; x < 141; x += 7) {
+          line([[x, 56], [x, 62]], ink, 1);
+        }
+        box(21, 33, 54, 46, "#c52c30");
+        ellipse(47, 53, 10, 10, ink, "#dce0e4");
+        break;
+      case 5:
+        box(69, 82, 22, 14, "#dce0e4");
+        box(75, 15, 10, 67, "#f5f6f7");
+        break;
+      case 6:
+        ellipse(67, 39, 30, 20, ink, null);
+        ellipse(67, 39, 22, 13, ink, null);
+        line([[97, 39], [110, 53], [110, 72]]);
+        ellipse(110, 85, 13, 13, ink, "#c52c30");
+        break;
+    }
+  }
+
   function showStep() {
     const step = steps[current];
     progress.textContent = `Schritt ${current + 1} von ${steps.length}`;
@@ -210,6 +277,8 @@
     previous.disabled = current === 0;
     next.disabled = current === steps.length - 1;
     draw(current);
+    partName.textContent = step.part;
+    drawPart(current);
   }
 
   previous.addEventListener("click", () => {

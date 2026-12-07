@@ -14,6 +14,11 @@ const measurementChart = byId("measurement-chart");
 const chartPreviewPoint = byId("chart-preview-point");
 const chartPoints = [];
 const save = byId("save");
+const correctMass = byId("correct-mass");
+const resetMeasurement = byId("reset-measurement");
+const massCorrection = byId("mass-correction");
+const correctedWeights = byId("corrected-weights");
+const initialPreview = "Starte und stoppe zuerst die Zeitmessung.";
 const logout = byId("logout");
 const guestAccess = byId("guest-access");
 const cardSymbol = byId("card-symbol");
@@ -101,9 +106,11 @@ function update() {
   login.hidden = Boolean(!accessId || signedIn || checkingSession);
   guestAccess.hidden = signedIn;
   byId("signed-in").hidden = !signedIn;
-  stopwatchToggle.disabled = (!canMeasure && !running) || busy;
+  stopwatchToggle.disabled = (!canMeasure && !running) || busy || Boolean(draft?.duration && !saved);
   stopwatchToggle.textContent = running ? "Zeitmessung stoppen" : "Zeitmessung starten";
   save.disabled = !canMeasure || running || !draft?.duration || saved || sending;
+  correctMass.disabled = save.disabled || Boolean(pending);
+  resetMeasurement.disabled = !canMeasure || !draft || saved || busy;
   save.textContent = pending && !saved ? "Übertragung wiederholen" : "Messwert bestätigen";
   logout.disabled = sending || running;
   realWeights.disabled = running;
@@ -269,6 +276,16 @@ function updateMeasurementChart() {
   if (hasData) drawMeasurementChart(measurementChart);
 }
 
+function totalMass(count) {
+  return (vehicleMass.valueAsNumber + count * gramsPerWeight).toFixed(3);
+}
+
+function showDraft() {
+  preview.textContent = `${draft.count} Massestücke · ${draft.mass.replace(".", ",")} g · ${clock.textContent} s`;
+  update();
+  updateMeasurementChart();
+}
+
 function tick() {
   render(performance.now() - startedAt);
   stopwatchFrame = requestAnimationFrame(tick);
@@ -280,17 +297,13 @@ stopwatchToggle.addEventListener("click", () => {
     startedAt = null;
     cancelAnimationFrame(stopwatchFrame);
     render(draft.duration);
-    preview.textContent = `${draft.count} Massestücke · ${draft.mass.replace(".", ",")} g · ${clock.textContent} s`;
-    update();
-    updateMeasurementChart();
+    showDraft();
     return;
   }
 
   if (!realWeights.reportValidity()) return;
   const count = realWeights.valueAsNumber;
-  const mass = (vehicleMass.valueAsNumber + count * gramsPerWeight).toFixed(3);
-
-  draft = { count, mass, duration: null };
+  draft = { count, mass: totalMass(count), duration: null };
   pending = null;
   transferCell = null;
   saved = false;
@@ -300,6 +313,39 @@ stopwatchToggle.addEventListener("click", () => {
   update();
   updateMeasurementChart();
   tick();
+});
+
+correctMass.addEventListener("click", () => {
+  correctedWeights.min = realWeights.min;
+  correctedWeights.max = realWeights.max;
+  correctedWeights.value = String(draft.count);
+  massCorrection.showModal();
+});
+
+byId("mass-correction-form").addEventListener("submit", (event) => {
+  if (event.submitter?.value === "cancel") return;
+  event.preventDefault();
+  if (correctMass.disabled || !correctedWeights.reportValidity()) return;
+  const count = correctedWeights.valueAsNumber;
+  realWeights.value = String(count);
+  draft.count = count;
+  draft.mass = totalMass(count);
+  showDraft();
+  massCorrection.close();
+});
+
+resetMeasurement.addEventListener("click", () => {
+  cancelAnimationFrame(stopwatchFrame);
+  startedAt = null;
+  draft = null;
+  pending = null;
+  transferCell = null;
+  render(0);
+  preview.textContent = initialPreview;
+  feedback(measurementStatus);
+  update();
+  updateMeasurementChart();
+  stopwatchToggle.focus();
 });
 
 function requestId() {
@@ -356,11 +402,8 @@ measurement.addEventListener("submit", async (event) => {
     transferCell = row.insertCell();
   }
   if (guest) {
-    saved = true;
     transferCell.textContent = "Nur auf dieser Seite";
-    chartPoints.push({ count: draft.count, mass: Number(draft.mass), seconds: draft.duration / 1000 });
-    update();
-    updateMeasurementChart();
+    finishMeasurement();
     return;
   }
   pending ??= { is_comment: false, duration_ms: draft.duration, mass_g: draft.mass, request_id: requestId() };
@@ -370,22 +413,28 @@ measurement.addEventListener("submit", async (event) => {
   update();
   try {
     const result = await api("log", "POST", pending);
-    saved = true;
     transferCell.textContent = "Gesendet";
     feedback(measurementStatus, "Messung " + result.id + " gespeichert.");
   } catch (error) {
     if (error.status === 401) setSession(null);
     transferCell.textContent = "Fehlgeschlagen";
     feedback(measurementStatus, error.message, true);
+    return;
   } finally {
     busy = false;
     update();
   }
-  if (saved) {
-    chartPoints.push({ count: draft.count, mass: Number(pending.mass_g), seconds: pending.duration_ms / 1000 });
-    updateMeasurementChart();
-  }
+  finishMeasurement();
 });
+
+function finishMeasurement() {
+  saved = true;
+  chartPoints.push({ count: draft.count, mass: Number(draft.mass), seconds: draft.duration / 1000 });
+  render(0);
+  preview.textContent = initialPreview;
+  update();
+  updateMeasurementChart();
+}
 
 byId("show-summary").addEventListener("click", () => {
   const selection = byId("hypothesis").querySelector("input:checked");

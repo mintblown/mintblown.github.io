@@ -72,7 +72,7 @@ input { width: min(100%, 220px); }
 #comment :is(.hint, .feedback):not(:empty) { margin-top: 6px; }
 button { padding: 7px 14px; border: 1px solid var(--accent); background: var(--accent); color: white; font-weight: 700; cursor: pointer; }
 button.secondary { background: white; color: var(--accent); }
-button.guest-access { background: #a82636; border-color: #a82636; }
+button.danger { background: #a82636; border-color: #a82636; }
 button:disabled { opacity: .48; cursor: default; }
 :focus-visible { outline: 3px solid #726291; outline-offset: 3px; }
 .hint { color: var(--muted); font-size: .93rem; }
@@ -82,8 +82,38 @@ button:disabled { opacity: .48; cursor: default; }
 #setup-step { display: grid; }
 #setup-step > p { grid-area: 1 / 1; }
 .setup-step-sizing { visibility: hidden; }
+.setup-illustrations {
+  --setup-aspect-ratio: 880 / 300;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  align-items: stretch;
+  gap: 12px;
+}
+.setup-part {
+  display: flex;
+  flex-direction: column;
+  contain: size;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-align: center;
+}
+.setup-part canvas {
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.setup-part figcaption { min-height: 2lh; font-size: .88rem; font-weight: 700; }
+@media (max-width: 550px) {
+  .setup-illustrations { grid-template-columns: minmax(0, 1fr); }
+  .setup-part { aspect-ratio: var(--setup-aspect-ratio); }
+}
 #setup-drawing {
   display: block;
+  aspect-ratio: var(--setup-aspect-ratio);
   width: 100%;
   height: auto;
   border: 1px solid var(--line);
@@ -91,6 +121,8 @@ button:disabled { opacity: .48; cursor: default; }
   background: #fff;
 }
 .weight-instruction { margin-block: 10px; }
+.measurement-instructions { margin: 0 0 14px; padding-inline-start: 1.5em; }
+.measurement-instructions li + li { margin-top: 6px; }
 .timer .hint { margin-top: 6px; }
 .measurement-wrap { overflow-x: auto; }
 .measurement-wrap table { width: 100%; border-collapse: collapse; }
@@ -98,6 +130,7 @@ button:disabled { opacity: .48; cursor: default; }
 .measurement-wrap th { background: #f0edf6; }
 .summary { width: min(720px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: clamp(16px, 3vw, 24px); border: 1px solid var(--line); border-radius: 18px; color: inherit; }
 .summary::backdrop { background: #26243a99; }
+#mass-correction form, #mass-correction .actions { margin-top: 12px; }
 .summary header { justify-content: space-between; }
 .summary section { margin-top: 16px; }
 .summary h3 { margin: 0 0 4px; font-size: 1rem; }
