@@ -204,6 +204,27 @@ function axisStep(range) {
   return (units <= 1 ? 1 : units <= 2 ? 2 : units <= 5 ? 5 : 10) * magnitude;
 }
 
+function drawAxisTitle(ctx, title, symbol, unit, x, y) {
+  const prefix = title + " ";
+  const suffix = " / " + unit;
+  const regularFont = ctx.font;
+  const italicFont = "italic " + regularFont;
+  const prefixWidth = ctx.measureText(prefix).width;
+  const suffixWidth = ctx.measureText(suffix).width;
+  ctx.save();
+  ctx.font = italicFont;
+  const symbolWidth = ctx.measureText(symbol).width;
+  const start = ctx.textAlign === "center" ? x - (prefixWidth + symbolWidth + suffixWidth) / 2 : x;
+  ctx.textAlign = "left";
+  ctx.font = regularFont;
+  ctx.fillText(prefix, start, y);
+  ctx.font = italicFont;
+  ctx.fillText(symbol, start + prefixWidth, y);
+  ctx.font = regularFont;
+  ctx.fillText(suffix, start + prefixWidth + symbolWidth, y);
+  ctx.restore();
+}
+
 function drawMeasurementChart(canvas) {
   const provisional = canvas === measurementChart && !saved && draft?.duration
     ? { mass: Number(draft.mass), seconds: draft.duration / 1000 }
@@ -241,7 +262,7 @@ function drawMeasurementChart(canvas) {
   const y = seconds => bottom - (bottom - top) * seconds / (lastTimeTick * timeStep);
 
   ctx.fillStyle = "#53566b";
-  ctx.fillText("Zeit (s)", left, 12);
+  drawAxisTitle(ctx, "Zeit", "t", "s", left, 12);
   ctx.strokeStyle = "#d8dae4";
   ctx.textAlign = "right";
   ctx.textBaseline = "middle";
@@ -267,7 +288,7 @@ function drawMeasurementChart(canvas) {
     const mass = tick * massStep;
     ctx.fillText(axisFormat.format(mass), x(mass), bottom + 7);
   }
-  ctx.fillText("Gesamtmasse des Fahrzeugs (g)", (left + right) / 2, height - 15);
+  drawAxisTitle(ctx, "Gesamtmasse des Fahrzeugs", "m", "g", (left + right) / 2, height - 15);
 
   ctx.fillStyle = "#773751";
   for (const { mass, seconds } of chartPoints) {
