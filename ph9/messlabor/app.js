@@ -32,12 +32,23 @@ const format = new Intl.NumberFormat("de-DE", {
 const axisFormat = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 3 });
 
 const fragment = new URLSearchParams(location.hash.slice(1));
-const accessId = fragment.get("id");
-if (location.hash) {
-  history.replaceState(null, "", location.pathname + location.search);
+const query = new URLSearchParams(location.search);
+const qrAccessId = fragment.get("id") || query.get("id");
+const accessId = qrAccessId || sessionStorage.getItem("messlabor-card-id");
+
+// Eine neu geöffnete Zugangskarte fragt erneut nach dem Passwort.
+if (qrAccessId) {
+  sessionStorage.setItem("messlabor-card-id", qrAccessId);
+  sessionStorage.removeItem("messlabor-lesson-session");
+  query.delete("id");
+  const remainingQuery = query.toString();
+  history.replaceState(null, "", location.pathname + (remainingQuery ? "?" + remainingQuery : ""));
 }
-// Ein neuer QR-Link startet einen neuen Zugang, auch in einem bereits genutzten Tab.
-if (accessId) sessionStorage.removeItem("messlabor-lesson-session");
+
+window.addEventListener("hashchange", () => {
+  if (new URLSearchParams(location.hash.slice(1)).get("id")) location.reload();
+});
+
 let session = sessionStorage.getItem("messlabor-lesson-session");
 let checkingSession = Boolean(session);
 let guest = false;
