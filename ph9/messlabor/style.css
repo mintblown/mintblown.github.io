@@ -72,30 +72,25 @@ input { width: min(100%, 220px); }
 #comment :is(.hint, .feedback):not(:empty) { margin-top: 6px; }
 button { padding: 7px 14px; border: 1px solid var(--accent); background: var(--accent); color: white; font-weight: 700; cursor: pointer; }
 button.secondary { background: white; color: var(--accent); }
+button.guest-access { background: #a82636; border-color: #a82636; }
 button:disabled { opacity: .48; cursor: default; }
 :focus-visible { outline: 3px solid #726291; outline-offset: 3px; }
 .hint { color: var(--muted); font-size: .93rem; }
 .feedback { color: var(--accent); font-weight: 700; }
 .panel > .feedback:empty, .experiment form > .feedback:empty { margin-top: 0; }
 .feedback[data-error] { color: #8d293a; }
-.seilzug .settings {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
-  gap: 16px;
-  padding: 16px;
-  background: #f0edf6;
+#setup-step { display: grid; }
+#setup-step > p { grid-area: 1 / 1; }
+.setup-step-sizing { visibility: hidden; }
+#setup-drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
   border-radius: 12px;
+  background: #fff;
 }
-.seilzug output { display: block; }
-.seilzug input[type="range"] { width: 100%; padding: 0; accent-color: var(--accent); }
-.seilzug .range-ends { display: flex; justify-content: space-between; font-size: .85rem; }
-.weight-controls, .simulation-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.weight-controls { margin-block: 5px; }
-.seilzug figure { margin: 16px 0; }
-.seilzug canvas { display: block; width: 100%; aspect-ratio: 32 / 25; border-radius: 12px; }
-.seilzug figcaption { margin-top: 6px; color: var(--muted); font-size: .9rem; }
-#result { flex-basis: 100%; }
-#result:empty { display: none; }
+.weight-instruction { margin-block: 10px; }
 .timer .hint { margin-top: 6px; }
 .measurement-wrap { overflow-x: auto; }
 .measurement-wrap table { width: 100%; border-collapse: collapse; }

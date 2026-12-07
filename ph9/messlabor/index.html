@@ -7,7 +7,7 @@
   <title>Messlabor · Physik Klasse 9</title>
   <link rel="stylesheet" href="style.css">
   <script src="config.js" defer></script>
-  <script src="../seilzug/html/simulation.js" defer></script>
+  <script src="aufbau.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -16,21 +16,11 @@
   <header class="hero">
     <p class="eyebrow">Physik · Klasse 9 · Experiment</p>
     <h1>Messlabor</h1>
-    <p>Stoppe die Zeit und speichere sie zusammen mit der gemessenen Masse für die gemeinsame Auswertung.</p>
+    <p>Stoppe die Zeit und speichere sie zusammen mit der Gesamtmasse des Fahrzeugs für die gemeinsame Auswertung.</p>
   </header>
 
-  <section class="panel" aria-labelledby="hypothesis-title">
-    <h2 id="hypothesis-title">Deine Hypothese</h2>
-    <fieldset id="hypothesis">
-      <legend>Wenn ich die Masse des Fahrzeugs erhöhe, dann …</legend>
-      <label><input type="radio" name="hypothesis" value="erhöht sich die gemessene Zeit."> erhöht sich die gemessene Zeit.</label>
-      <label><input type="radio" name="hypothesis" value="bleibt die gemessene Zeit gleich."> bleibt die gemessene Zeit gleich.</label>
-      <label><input type="radio" name="hypothesis" value="verringert sich die gemessene Zeit."> verringert sich die gemessene Zeit.</label>
-    </fieldset>
-  </section>
-
   <section class="panel" id="access" aria-labelledby="access-title">
-    <h2 id="access-title">Zugang zum Messlabor</h2>
+    <h2 id="access-title" tabindex="-1">Zugang zum Messlabor</h2>
     <p id="scan">Öffne den Link auf deiner Zugangskarte oder scanne den QR-Code.</p>
     <form id="login" hidden>
       <label for="password">Passwort auf der Zugangskarte</label>
@@ -43,57 +33,44 @@
       <span role="status">Angemeldet <strong id="card-symbol" hidden></strong></span>
       <button id="logout" type="button" class="secondary">Abmelden</button>
     </div>
+    <button id="guest-access" class="guest-access" type="button">Ohne Passwort fortfahren</button>
     <p id="access-status" class="feedback" role="status"></p>
   </section>
 
+  <div id="lab-content" hidden>
+  <section class="panel" aria-labelledby="hypothesis-title">
+    <h2 id="hypothesis-title" tabindex="-1">Deine Hypothese</h2>
+    <fieldset id="hypothesis">
+      <legend>Wenn ich die Masse des Fahrzeugs erhöhe, dann …</legend>
+      <label><input type="radio" name="hypothesis" value="erhöht sich die gemessene Zeit."> erhöht sich die gemessene Zeit.</label>
+      <label><input type="radio" name="hypothesis" value="bleibt die gemessene Zeit gleich."> bleibt die gemessene Zeit gleich.</label>
+      <label><input type="radio" name="hypothesis" value="verringert sich die gemessene Zeit."> verringert sich die gemessene Zeit.</label>
+    </fieldset>
+  </section>
+
   <section class="panel" aria-labelledby="aufbau">
-    <h2 id="aufbau">Fahrzeug am Seilzug</h2>
-    <p>Eine 20-g-Kugel zieht das Fahrzeug über ein Seil und eine Umlenkrolle.</p>
-      <div class="seilzug">
-        <div class="settings">
-          <div>
-            <label for="distance">Messstrecke</label>
-            <output id="distance-value" for="distance">90 cm</output>
-            <input id="distance" type="range" min="50" max="90" value="90" aria-valuetext="90 cm">
-            <div class="range-ends" aria-hidden="true"><span>50 cm</span><span>90 cm</span></div>
-          </div>
-          <div>
-            <label for="vehicle-mass">Rohmasse des Fahrzeugs (g)</label>
-            <input id="vehicle-mass" type="number" min="0.001" step="0.001" inputmode="decimal" value="150">
-          </div>
-          <div>
-            <span id="weights-label">Massestücke à 50 g</span>
-            <div class="weight-controls" role="group" aria-labelledby="weights-label">
-              <button id="remove-weight" type="button" aria-label="Massestück entfernen" disabled>−</button>
-              <output id="weight-count" for="remove-weight add-weight">0 Stück</output>
-              <button id="add-weight" type="button" aria-label="Massestück hinzufügen">+</button>
-            </div>
-            <output id="load" for="remove-weight add-weight">0 g Zuladung</output>
-          </div>
-          <div>
-            <strong>Gesamtmasse</strong>
-            <output id="total-mass" for="vehicle-mass remove-weight add-weight">150 g</output>
-          </div>
-        </div>
-        <figure>
-          <canvas id="ramp" width="640" height="500" role="img" aria-label="Fahrzeug auf waagerechter Bahn, über ein Seil und eine Umlenkrolle mit einer hängenden 20-g-Kugel verbunden.">Die Kugel sinkt und zieht das Fahrzeug zum Ziel.</canvas>
-          <figcaption>Das Seil bleibt gespannt. Kugel und Fahrzeug legen in jedem Moment gleich lange Wege zurück.</figcaption>
-        </figure>
-        <div class="simulation-controls">
-          <button type="button" id="start">Start</button>
-          <button type="button" id="reset">Zurücksetzen</button>
-          <span class="time-label">Simulationszeit <span id="time">0,00 s</span></span>
-          <output id="result" aria-live="polite"></output>
-        </div>
-      </div>
+    <h2 id="aufbau">Fahrzeug am Seilzug aufbauen</h2>
+    <div id="setup-instruction" aria-live="polite" aria-atomic="true">
+      <p class="hint" id="setup-progress">Schritt 1 von 7</p>
+      <div id="setup-step"><p><strong>Stecke die Stativstange der Rolle in das Loch 2 cm vor dem rechten Schienenende.</strong></p></div>
+    </div>
+    <canvas id="setup-drawing" width="880" height="300" role="img"
+      aria-label="Die Stativstange der Rolle steckt in der Schiene. Die Schiene ragt über die Tischkante.">
+      Zeichnung zum aktuellen Aufbauschritt
+    </canvas>
+    <div class="actions">
+      <button type="button" class="secondary" id="setup-prev" disabled>Zurück</button>
+      <button type="button" id="setup-next">Weiter</button>
+    </div>
   </section>
 
   <section class="panel experiment" aria-labelledby="experiment-title">
     <div class="timer">
-      <h2 id="experiment-title">Stoppuhr für den realen Versuch</h2>
-      <label for="real-weights">Massestücke am realen Fahrzeug (je 50 g)</label>
+      <h2 id="experiment-title">Durchführung</h2>
+      <p class="weight-instruction">Verwende für die Zuladung <strong>nur die großen Massestücke (je 50 g)</strong>.</p>
+      <label for="real-weights">Anzahl der großen Massestücke auf dem Fahrzeug</label>
       <input id="real-weights" type="number" min="0" max="5" step="1" value="0" required>
-      <p class="hint">Für die Fahrzeugmasse zählt die oben eingestellte Rohmasse plus die hier gewählten Massestücke.</p>
+      <p class="hint">Das Fahrzeug wiegt ohne Zuladung 135 g. Für die Gesamtmasse kommen je Massestück 50 g dazu.</p>
       <div class="clock" aria-label="Gemessene Zeit">
         <span id="stopwatch-time">0,000</span><span class="unit">s</span>
       </div>
@@ -139,6 +116,7 @@
     </div>
   </section>
   <button id="show-summary" type="button" aria-haspopup="dialog">Zusammenfassung anzeigen</button>
+  </div>
 </main>
 <dialog id="summary" class="summary" aria-labelledby="summary-title">
   <header class="actions">

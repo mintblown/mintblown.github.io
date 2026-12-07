@@ -5,6 +5,8 @@ const login = byId("login");
 const measurement = byId("measurement");
 const password = byId("password");
 const realWeights = byId("real-weights");
+const emptyVehicleGrams = 135;
+const gramsPerWeight = 50;
 const stopwatchToggle = byId("stopwatch-toggle");
 const preview = byId("measurement-preview");
 const measurementRows = byId("measurement-rows");
@@ -13,6 +15,7 @@ const chartPreviewPoint = byId("chart-preview-point");
 const chartPoints = [];
 const save = byId("save");
 const logout = byId("logout");
+const guestAccess = byId("guest-access");
 const cardSymbol = byId("card-symbol");
 const accessStatus = byId("access-status");
 const measurementStatus = byId("measurement-status");
@@ -37,6 +40,7 @@ if (location.hash) {
 if (accessId) sessionStorage.removeItem("messlabor-lesson-session");
 let session = sessionStorage.getItem("messlabor-lesson-session");
 let checkingSession = Boolean(session);
+let guest = false;
 let startedAt = null;
 let stopwatchFrame;
 let draft = null;
@@ -77,19 +81,22 @@ async function api(endpoint, method, data) {
 
 function update() {
   const running = startedAt !== null;
-  const signedIn = Boolean(session && !checkingSession);
+  const signedIn = Boolean(session && !checkingSession && !guest);
+  const canMeasure = signedIn || guest;
   const sending = busy || sendingComment;
-  byId("scan").hidden = Boolean(accessId || session);
-  login.hidden = Boolean(!accessId || session);
+  byId("access").hidden = guest;
+  byId("lab-content").hidden = !canMeasure;
+  byId("scan").hidden = Boolean(accessId || signedIn || checkingSession);
+  login.hidden = Boolean(!accessId || signedIn || checkingSession);
+  guestAccess.hidden = signedIn;
   byId("signed-in").hidden = !signedIn;
-  stopwatchToggle.disabled = (!signedIn && !running) || busy;
+  stopwatchToggle.disabled = (!canMeasure && !running) || busy;
   stopwatchToggle.textContent = running ? "Zeitmessung stoppen" : "Zeitmessung starten";
-  save.disabled = !signedIn || running || !draft?.duration || saved || sending;
+  save.disabled = !canMeasure || running || !draft?.duration || saved || sending;
   save.textContent = pending && !saved ? "Übertragung wiederholen" : "Messwert bestätigen";
   logout.disabled = sending || running;
   realWeights.disabled = running;
-  vehicleMass.readOnly = running;
-  byId("save-hint").textContent = signedIn ? "" : "Melde dich zum Messen und Bestätigen an.";
+  byId("save-hint").textContent = guest ? "Deine Messwerte bleiben auf dieser Seite." : "";
   commentText.disabled = !signedIn;
   commentText.readOnly = sendingComment;
   sendComment.disabled = !signedIn || sending;
@@ -127,21 +134,31 @@ login.addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = login.querySelector("button");
   button.disabled = true;
+  guestAccess.disabled = true;
   feedback(accessStatus);
   try {
     const result = await api("auth", "POST", { id: accessId, password: password.value });
     password.value = "";
     setSession(result.session_token, result.symbol);
+    byId("hypothesis-title").focus();
   } catch (error) {
     feedback(accessStatus, error.message, true);
   } finally {
     button.disabled = false;
+    guestAccess.disabled = false;
   }
+});
+
+guestAccess.addEventListener("click", () => {
+  guest = true;
+  update();
+  byId("hypothesis-title").focus();
 });
 
 logout.addEventListener("click", () => {
   setSession(null);
   feedback(accessStatus, "Du bist auf diesem Gerät abgemeldet.");
+  byId("access-title").focus();
 });
 
 function render(milliseconds) {
@@ -258,14 +275,9 @@ stopwatchToggle.addEventListener("click", () => {
     return;
   }
 
-  const count = realWeights.valueAsNumber;
-  const rawMass = vehicleMass.valueAsNumber;
-  const mass = (rawMass + count * gramsPerWeight).toFixed(3);
   if (!realWeights.reportValidity()) return;
-  if (!vehicleMass.validity.valid || !(rawMass > 0) || !/^[0-9]{1,9}\.[0-9]{3}$/.test(mass)) {
-    feedback(measurementStatus, "Gib oben eine gültige Rohmasse größer als 0 g mit bis zu drei Nachkommastellen ein.", true);
-    return;
-  }
+  const count = realWeights.valueAsNumber;
+  const mass = (emptyVehicleGrams + count * gramsPerWeight).toFixed(3);
 
   draft = { count, mass, duration: null };
   pending = null;
@@ -325,14 +337,22 @@ measurement.addEventListener("submit", async (event) => {
     feedback(measurementStatus, "Die Dauer darf höchstens 24 Stunden betragen.", true);
     return;
   }
-  if (!pending) {
-    pending = { is_comment: false, duration_ms: draft.duration, mass_g: draft.mass, request_id: requestId() };
+  if (!transferCell) {
     const row = measurementRows.insertRow();
     for (const value of [draft.count, draft.mass.replace(".", ","), format.format(draft.duration / 1000)]) {
       row.insertCell().textContent = value;
     }
     transferCell = row.insertCell();
   }
+  if (guest) {
+    saved = true;
+    transferCell.textContent = "Nur auf dieser Seite";
+    chartPoints.push({ count: draft.count, mass: Number(draft.mass), seconds: draft.duration / 1000 });
+    update();
+    updateMeasurementChart();
+    return;
+  }
+  pending ??= { is_comment: false, duration_ms: draft.duration, mass_g: draft.mass, request_id: requestId() };
   transferCell.textContent = "Wird gesendet …";
   busy = true;
   feedback(measurementStatus, "Messung wird gespeichert …");
