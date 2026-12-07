@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="config.js" defer></script>
   <script src="aufbau.js?v=2" defer></script>
-  <script src="app.js?v=4" defer></script>
+  <script src="app.js?v=5" defer></script>
 </head>
 <body>
 <header class="site"><strong><span class="mark" aria-hidden="true">↔</span> Kräfte und Bewegung</strong></header>
@@ -118,13 +118,11 @@
   </section>
 
   <section class="panel" aria-labelledby="comment-title">
-    <h2 id="comment-title">Kommentar senden</h2>
-    <p id="comment-question">Wie beeinflusst die zusätzliche Masse die gemessene Zeit? Was schließt du daraus für dein Mausefallenauto?</p>
+    <h2 id="comment-title">Wie beeinflusst die zusätzliche Masse die gemessene Zeit?<br>Was schließt du daraus für dein Mausefallenauto?</h2>
     <form id="comment">
       <label for="comment-text">Kommentar (1–500 Zeichen)</label>
-      <textarea id="comment-text" aria-describedby="comment-question" rows="3" disabled></textarea>
+      <textarea id="comment-text" aria-describedby="comment-title" rows="3" disabled></textarea>
       <button id="send-comment" type="submit" disabled>Kommentar senden</button>
-      <p class="hint" id="comment-hint">Melde dich zum Senden an.</p>
       <p id="comment-status" class="feedback" role="status"></p>
     </form>
   </section>

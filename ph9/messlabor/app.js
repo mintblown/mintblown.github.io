@@ -67,6 +67,16 @@ let busy = false;
 let pendingComment = null;
 let sendingComment = false;
 let lastSentComment = "";
+const commentStorageKey = "messlabor-comment:" + (accessId || "ohne-karte");
+
+function restoreComment() {
+  const stored = sessionStorage.getItem(commentStorageKey + (guest ? ":guest" : ":pending"));
+  if (!stored) return;
+  if (guest) lastSentComment = stored;
+  else pendingComment = JSON.parse(stored);
+  commentText.value = guest ? lastSentComment : pendingComment.text;
+  feedback(commentStatus, "Kommentar in diesem Tab gespeichert.");
+}
 
 function feedback(node, message = "", isError = false) {
   node.textContent = message;
@@ -115,18 +125,22 @@ function update() {
   logout.disabled = sending || running;
   realWeights.disabled = running;
   byId("save-hint").textContent = guest ? "Deine Messwerte bleiben auf dieser Seite." : "";
-  commentText.disabled = !signedIn;
+  commentText.disabled = !canMeasure;
   commentText.readOnly = sendingComment;
-  sendComment.disabled = !signedIn || sending;
-  sendComment.textContent = pendingComment?.text === commentText.value.trim()
-    ? "Übertragung wiederholen" : "Kommentar senden";
-  byId("comment-hint").textContent = signedIn ? "" : "Melde dich zum Senden an.";
+  sendComment.disabled = !canMeasure || sending;
+  const saveCommentHere = guest || !navigator.onLine;
+  sendComment.textContent = saveCommentHere ? "Kommentar speichern"
+    : pendingComment?.text === commentText.value.trim() ? "Übertragung wiederholen" : "Kommentar senden";
 }
 
 function setSession(token, symbol = "") {
   session = token;
-  if (token) sessionStorage.setItem("messlabor-lesson-session", token);
-  else sessionStorage.removeItem("messlabor-lesson-session");
+  if (token) {
+    sessionStorage.setItem("messlabor-lesson-session", token);
+    if (!guest) restoreComment();
+  } else {
+    sessionStorage.removeItem("messlabor-lesson-session");
+  }
   cardSymbol.textContent = token && symbol ? "Dein Symbol " + symbol : "";
   cardSymbol.hidden = !cardSymbol.textContent;
   update();
@@ -169,6 +183,7 @@ login.addEventListener("submit", async (event) => {
 
 guestAccess.addEventListener("click", () => {
   guest = true;
+  restoreComment();
   update();
   byId("hypothesis-title").focus();
 });
@@ -354,6 +369,8 @@ function requestId() {
 }
 
 commentText.addEventListener("input", update);
+window.addEventListener("online", update);
+window.addEventListener("offline", update);
 
 comment.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -365,8 +382,22 @@ comment.addEventListener("submit", async (event) => {
     commentText.focus();
     return;
   }
+  if (guest) {
+    sessionStorage.setItem(commentStorageKey + ":guest", text);
+    lastSentComment = text;
+    feedback(commentStatus, "Kommentar in diesem Tab gespeichert.");
+    return;
+  }
   if (pendingComment?.text !== text) {
     pendingComment = { is_comment: true, text, request_id: requestId() };
+  }
+
+  const pendingKey = commentStorageKey + ":pending";
+  sessionStorage.setItem(pendingKey, JSON.stringify(pendingComment));
+  if (!navigator.onLine) {
+    feedback(commentStatus, "Kommentar in diesem Tab gespeichert. Sobald du wieder online bist, kannst du ihn senden.");
+    update();
+    return;
   }
 
   sendingComment = true;
@@ -377,10 +408,11 @@ comment.addEventListener("submit", async (event) => {
     lastSentComment = pendingComment.text;
     commentText.value = "";
     pendingComment = null;
+    sessionStorage.removeItem(pendingKey);
     feedback(commentStatus, "Kommentar gesendet.");
   } catch (error) {
     if (error.status === 401) setSession(null);
-    feedback(commentStatus, error.message, true);
+    feedback(commentStatus, error.message + " Der Kommentar ist in diesem Tab gespeichert.", true);
   } finally {
     sendingComment = false;
     update();
