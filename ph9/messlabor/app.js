@@ -5,7 +5,7 @@ const login = byId("login");
 const measurement = byId("measurement");
 const password = byId("password");
 const realWeights = byId("real-weights");
-const emptyVehicleGrams = 135;
+const vehicleMass = byId("vehicle-mass");
 const gramsPerWeight = 50;
 const stopwatchToggle = byId("stopwatch-toggle");
 const preview = byId("measurement-preview");
@@ -288,7 +288,7 @@ stopwatchToggle.addEventListener("click", () => {
 
   if (!realWeights.reportValidity()) return;
   const count = realWeights.valueAsNumber;
-  const mass = (emptyVehicleGrams + count * gramsPerWeight).toFixed(3);
+  const mass = (vehicleMass.valueAsNumber + count * gramsPerWeight).toFixed(3);
 
   draft = { count, mass, duration: null };
   pending = null;

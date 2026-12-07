@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="config.js" defer></script>
   <script src="aufbau.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
 <header class="site"><strong><span class="mark" aria-hidden="true">↔</span> Kräfte und Bewegung</strong></header>
@@ -68,9 +68,17 @@
     <div class="timer">
       <h2 id="experiment-title">Durchführung</h2>
       <p class="weight-instruction">Verwende für die Zuladung <strong>nur die großen Massestücke (je 50 g)</strong>.</p>
-      <label for="real-weights">Anzahl der großen Massestücke auf dem Fahrzeug</label>
-      <input id="real-weights" type="number" min="0" max="5" step="1" value="0" required>
-      <p class="hint">Das Fahrzeug wiegt ohne Zuladung 135 g. Für die Gesamtmasse kommen je Massestück 50 g dazu.</p>
+      <div class="actions">
+        <div>
+          <label for="vehicle-mass">Fahrzeugmasse ohne Zuladung (g)</label>
+          <input id="vehicle-mass" type="number" value="135" readonly>
+        </div>
+        <div>
+          <label for="real-weights">Anzahl der großen Massestücke</label>
+          <input id="real-weights" type="number" min="0" max="5" step="1" value="0" required>
+        </div>
+      </div>
+      <p class="hint">Für die Gesamtmasse kommen je Massestück 50 g dazu.</p>
       <div class="clock" aria-label="Gemessene Zeit">
         <span id="stopwatch-time">0,000</span><span class="unit">s</span>
       </div>
