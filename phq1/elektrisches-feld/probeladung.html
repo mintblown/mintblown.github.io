@@ -26,6 +26,10 @@
             <option value="plates">Zwei Kondensatorplatten</option>
             <option value="positive">Positive Punktladung</option>
             <option value="dipole">Positive und negative Punktladung</option>
+            <option value="like">Zwei gleichnamige Punktladungen</option>
+            <option value="rod">Blitzableiter (Platte und Stab)</option>
+            <option value="cage-inside">Käfig 1 (positive Ladung innen)</option>
+            <option value="cage-outside">Käfig 2 (positive Ladung außen)</option>
           </select>
         </label>
         <label>Probeladung
@@ -39,7 +43,8 @@
       </div>
       <canvas id="trajectory" width="640" height="360" tabindex="0" aria-label="Versuchsfläche. Startpunkt per Klick setzen oder mit den Pfeiltasten verschieben." aria-describedby="trajectory-status"></canvas>
       <p id="trajectory-status" role="status">Setze eine Probeladung zwischen die Platten.</p>
-      <p>Der grüne Pfeil zeigt die Verschiebung in den ersten 0,2 s und bleibt beim Löschen der Bahn sichtbar. Bei einem früheren Auftreffen endet er am Hindernis. Im Plattenmodell ist das Feld zwischen den Platten homogen. Die Bewegung läuft in Modellzeit.</p>
+      <p>Der grüne Pfeil zeigt die Verschiebung in den ersten 0,2 s und bleibt beim Löschen der Bahn sichtbar. Bei einem früheren Auftreffen endet er am Hindernis. Bei zwei Kondensatorplatten ist das Feld zwischen den Platten homogen. Die Bewegung läuft in Modellzeit.</p>
+      <p id="geometry-note" hidden></p>
     </section>
   </main>
   <footer>Physik Q1 · Das elektrische Feld <span class="footer-legal">· <a href="../../impressum.html">Impressum</a></span></footer>
