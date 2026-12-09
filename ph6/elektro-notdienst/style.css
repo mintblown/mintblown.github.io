@@ -1,0 +1,51 @@
+:root {
+  color-scheme: light;
+  font: 1rem/1.5 system-ui, sans-serif;
+  color: #172a3d;
+  background: #ecf2f7;
+  --accent: #185e64;
+  --line: #c1cfdb;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(72rem, 100% - 2rem); margin: 1.5rem auto 3rem; }
+header nav, .toolbar, #tabs, #switches { display: flex; flex-wrap: wrap; gap: .5rem; }
+header nav { justify-content: space-between; }
+a { color: var(--accent); }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.08; margin: 1.2rem 0 .4rem; }
+header p { margin: 0 0 1.5rem; }
+h2, h3 { margin: 0 0 .5rem; line-height: 1.2; }
+#task { padding: clamp(.85rem, 2.4vw, 1.6rem); background: white; border: 1px solid var(--line); border-radius: 0 1rem 1rem; }
+#tabs { margin-bottom: .45rem; }
+button {
+  background: white;
+  color: inherit;
+  border: 1px solid #879bab;
+  border-radius: .5rem;
+  font: inherit;
+  padding: .45rem .7rem;
+  cursor: pointer;
+}
+button:disabled { opacity: .48; cursor: default; }
+.primary, [aria-selected="true"] { color: white; background: var(--accent); border-color: var(--accent); }
+:focus-visible { outline: 3px solid #b05b13; outline-offset: 3px; }
+.workspace { display: grid; grid-template-columns: minmax(0, 3fr) minmax(16rem, 2fr); gap: 1rem; align-items: start; }
+.drawing { min-width: 0; }
+#hint, #wiring-status { font-size: .9rem; }
+#wiring-status { min-height: 1.5em; margin: .35rem 0 0; }
+#board { display: block; width: 100%; background: #f0f6fb; border: 1px solid var(--line); border-radius: .75rem; touch-action: manipulation; }
+.symbol { stroke: #172a3d; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.symbol text { stroke: none; fill: #172a3d; font-size: 15px; text-anchor: middle; }
+.bulb { fill: #f7fafc; }
+.wire { fill: none; stroke: #216874; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.draft { stroke-dasharray: 4 5; }
+.pin { cursor: pointer; }
+.pin .hit { fill: transparent; }
+.pin .terminal { fill: white; stroke: #216874; stroke-width: 2; }
+.pin:hover .terminal, .pin:focus-visible .terminal, .pin.selected .terminal { fill: #ffe189; stroke: #774408; stroke-width: 3; }
+aside { padding: 1rem; background: #f0f6fb; border: 1px solid var(--line); border-radius: .75rem; }
+#live { font-weight: 650; }
+#live.short, .mismatch { color: #8c2824; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: .35rem .25rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+@media (max-width: 760px) { .workspace { grid-template-columns: minmax(0, 1fr); } }

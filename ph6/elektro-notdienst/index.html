@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Der Elektro-Notdienst · Physik Klasse 6</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="simulation.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <nav aria-label="Weitere Seiten"><a href="../index.html">← Physik Klasse 6</a></nav>
+      <h1>Der Elektro-Notdienst</h1>
+      <p>Baue deinen Schaltplan nach und teste, ob er den Auftrag erfüllt.</p>
+    </header>
+    <div id="tabs" role="tablist" aria-label="Aufgaben"></div>
+    <section id="task" role="tabpanel">
+      <h2 id="title"></h2>
+      <p id="description"></p>
+      <div class="workspace">
+        <div class="drawing">
+          <div class="toolbar">
+            <button type="button" id="cancel" disabled>Leitung abbrechen</button>
+            <button type="button" id="undo" disabled>Letzte Leitung entfernen</button>
+            <button type="button" id="reset">Plan leeren</button>
+            <button type="button" id="example" hidden>Fehlerplan laden</button>
+          </div>
+          <p id="hint">Tippe zwei Anschlüsse nacheinander an. Tippe dazwischen ins Raster, wenn die Leitung abknicken soll. Verbinde mehrere Leitungen am selben Anschluss. Kreuzungen im Raster sind keine Verbindungen.</p>
+          <svg id="board" viewBox="0 0 480 320" aria-label="Schaltplan" aria-describedby="hint">
+            <defs>
+              <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+                <circle r="1.25" fill="#758ca6"></circle>
+              </pattern>
+            </defs>
+            <rect width="480" height="320" fill="url(#grid)" aria-hidden="true"></rect>
+            <g id="wires"></g>
+            <g id="symbols"></g>
+            <g id="pins"></g>
+          </svg>
+          <p id="wiring-status" role="status"></p>
+        </div>
+        <aside aria-labelledby="test-title">
+          <h3 id="test-title">Schaltung ausprobieren</h3>
+          <div id="switches"></div>
+          <p id="live" role="status"></p>
+          <button type="button" class="primary" id="check">Alle Schalterstellungen prüfen</button>
+          <div id="report" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
