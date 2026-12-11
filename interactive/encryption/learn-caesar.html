@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caesar-Scheibe · Geheime Mission nach Rom</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="ciphers.js" defer></script>
+  <script src="learn.js" defer></script>
+</head>
+<body data-lesson="caesar">
+  <header class="topbar"><a href="index.html#map-title">← Zur Lernlandkarte</a><a href="../../impressum.html">Impressum</a></header>
+  <main class="lesson-page">
+    <header class="intro">
+      <p class="eyebrow">Lager Aquila · Caesar-Scheibe</p>
+      <h1>Buchstaben weiterrücken</h1>
+      <a class="nav-button nav-button-primary" href="#exercise">Zur kurzen Übung ↓</a>
+    </header>
+    <noscript><p>Aktiviere JavaScript für die Beispiele.</p></noscript>
+    <div class="panel lesson">
+      <p>Der Klartext ist die lesbare Nachricht. Beim Verschlüsseln machst du daraus einen Geheimtext.</p>
+      <p>C3 heißt: Rücke jeden Buchstaben drei Plätze weiter. Nach Z geht es bei A weiter.</p>
+      <div class="lesson-layout">
+        <div class="wheel-demo" id="wheel-demo">
+          <p>Bei C3 wird aus A ein D. Z rückt über A und B bis C.</p>
+        </div>
+        <div>
+          <ol class="plain-steps">
+            <li>Stell die Scheibe auf <strong>C3</strong>. Nutze + oder den Regler.</li>
+            <li>Wähle außen <strong>A</strong>. Innen steht <strong>D</strong>.</li>
+            <li>Wähle jetzt <strong>Z</strong>. Welcher Buchstabe steht innen?</li>
+            <li>Probier das Beispiel aus. Dreh die Scheibe und beobachte den Geheimtext.</li>
+          </ol>
+          <div id="caesar-example" class="worked-example">
+            <h2>Gemeinsam verschlüsseln</h2>
+            <p>Bei C3 wird aus TAG der Geheimtext WDJ.</p>
+          </div>
+        </div>
+      </div>
+      <section class="worked-example caesar-mapping" aria-labelledby="caesar-mapping-title">
+        <h2 id="caesar-mapping-title">Zuordnungstabelle</h2>
+        <p>Such den Klartextbuchstaben oben. Lies den Geheimtextbuchstaben direkt darunter.</p>
+        <div id="caesar-example-mapping"></div>
+      </section>
+    </div>
+    <section id="exercise" class="panel lesson" aria-labelledby="exercise-title">
+      <h2 id="exercise-title">Kurze Übung</h2>
+      <div id="exercise-content"></div>
+    </section>
+    <nav class="lesson-navigation" aria-label="Lernlandkarte und Übungen">
+      <a class="nav-button" href="index.html#map-title">← Zur Lernlandkarte</a>
+      <a class="nav-button" href="learn-password.html">Zum Passwortalphabet →</a>
+    </nav>
+  </main>
+</body>
+</html>

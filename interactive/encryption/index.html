@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interaktives Stationenlernen zu Caesar, Passwortalphabet und Gartenzaun-Verschlüsselung.">
+  <title>Geheime Mission nach Rom · Lernlandkarte</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="ciphers.js" defer></script>
+  <script src="learn.js" defer></script>
+  <script src="mission.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a href="../../index.html">← Alle Projekte</a><a href="../../impressum.html">Impressum</a></header>
+  <main>
+    <header class="intro">
+      <p class="eyebrow">Stationenlernen · Verschlüsselung</p>
+      <h1>Geheime Mission <span>nach Rom</span></h1>
+      <p>Starte in Lutecia. Folge den grünen Wegen zu den Römerlagern Aquila, Clavis und Salix. Verschlüssle deine Nachricht am Hauptort und schick sie nach Rom.</p>
+    </header>
+    <section class="atlas" aria-labelledby="map-title">
+      <div class="map-header">
+        <h2 id="map-title">Von Lutecia nach Rom</h2>
+      </div>
+      <div class="map" id="map">
+        <svg class="route" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+          <path class="learning-route" id="path-caesar" d="M250 237 C231 221 221 176 185 156" />
+          <path class="learning-route" id="path-password" d="M185 156 C142 153 164 129 111 113" />
+          <path class="learning-route" id="path-fence" d="M250 237 C229 256 154 251 118 280" />
+          <polyline id="route" points="250,237 300,235 350,221 393,207 445,195 486,166 528,175 568,177 611,200 654,208 690,225 716,263 758,307" />
+        </svg>
+        <a class="place lutecia" href="#mission">Lutecia</a>
+        <span class="place rome">Rom</span>
+        <a class="pin learning-pin learning-pin-caesar" href="learn-caesar.html" aria-label="Römerlager Aquila: Caesar-Scheibe">Aquila</a>
+        <a class="pin learning-pin learning-pin-password" href="learn-password.html" aria-label="Römerlager Clavis: Passwortalphabet">Clavis</a>
+        <a class="pin learning-pin learning-pin-fence" href="learn-fence.html" aria-label="Römerlager Salix: Gartenzaun">Salix</a>
+        <div class="figure figure-messenger" id="messenger" aria-hidden="true"></div>
+        <div class="spy-post" data-distance="0.256885" aria-hidden="true" hidden><span>Spion 1</span></div>
+        <div class="spy-post" data-distance="0.512644" aria-hidden="true" hidden><span>Spion 2</span></div>
+        <div class="spy-post" data-distance="0.743991" aria-hidden="true" hidden><span>Spion 3</span></div>
+        <div class="figure figure-caesar" id="caesar" hidden>
+          <div class="caesar-bubble">
+            <span id="caesar-success" hidden>Wir schicken eine Garnison</span>
+            <span id="caesar-failure" class="caesar-frustrated" role="img" aria-label="Caesar flucht verwirrt" hidden>#@!% <strong>?</strong></span>
+          </div>
+        </div>
+      </div>
+      <nav class="map-legend learning-legend" aria-label="Römerlager im Hinterland">
+        <a href="learn-caesar.html"><b>Aquila</b> · Caesar-Scheibe</a>
+        <a href="learn-password.html"><b>Clavis</b> · Passwortalphabet</a>
+        <a href="learn-fence.html"><b>Salix</b> · Zickzack-Gartenzaun</a>
+      </nav>
+      <nav class="map-legend" aria-label="Hauptort">
+        <a href="#mission">✉ Nachricht am Hauptort verschlüsseln</a>
+      </nav>
+      <div class="journey-status">
+        <p id="journey-summary">Der Bote wartet in Lutecia.</p>
+        <a href="#mission" id="return-to-mission" hidden>Zurück zur Botenmission ↓</a>
+      </div>
+    </section>
+    <noscript><p>Aktiviere JavaScript, um die Botenmission zu verwenden.</p></noscript>
+    <section id="mission" class="panel mission" aria-labelledby="mission-title">
+      <p class="eyebrow">Hauptort · Lutecia</p>
+      <h2 id="mission-title">Verschlüssle deine Nachricht</h2>
+      <blockquote>Brauchen Hilfe</blockquote>
+      <p>Wähle eine Verschlüsselung für deine Nachricht. Prüfe deinen Geheimtext und schick den Boten los.</p>
+      <details id="mission-wheel">
+        <summary>Caesar-Scheibe für C3 öffnen</summary>
+        <div class="wheel-demo mission-wheel" id="wheel-demo"></div>
+      </details>
+      <details id="password-workshop">
+        <summary>Tabelle für C3 STERN bauen</summary>
+        <p>Baue deine Tabelle auf Papier oder direkt hier. Schreib zuerst STERN. Hänge ab D alle Buchstaben an, die noch fehlen.</p>
+        <form id="password-form" autocomplete="off">
+          <label for="password-row">Untere Zeile deiner Tabelle</label>
+          <input id="password-row" spellcheck="false" autocapitalize="characters" aria-describedby="password-status">
+          <div id="password-preview"></div>
+          <button type="submit">Tabelle prüfen</button>
+        </form>
+        <p id="password-status" class="lesson-readout" role="status"></p>
+      </details>
+      <div class="key-list" id="method-buttons" aria-label="Verschlüsselung wählen">
+        <button type="button" data-add="caesar">Caesar · C3</button>
+        <button type="button" data-add="password">Caesar mit Passwort · C3 STERN</button>
+        <button type="button" data-add="fence">Gartenzaun · 4 Zeilen</button>
+      </div>
+      <p class="step-source">Klartext <strong class="cipher-text" id="mission-source"></strong></p>
+      <ol class="steps" id="steps"></ol>
+      <div class="actions">
+        <button type="button" class="primary" id="send" disabled>Boten losschicken</button>
+        <a href="#map-title" id="show-map">Zur Karte ↑</a>
+      </div>
+      <div class="mission-result" id="result" role="status"></div>
+    </section>
+  </main>
+</body>
+</html>
