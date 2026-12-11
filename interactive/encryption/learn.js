@@ -1,5 +1,18 @@
 "use strict";
 
+function visitedCamps() {
+  const url = new URL(window.location.href);
+  const fromUrl = (url.searchParams.get("lager") ?? "").split(",");
+  const fromHistory = window.history.state?.visitedCamps ?? [];
+  return new Set([...fromUrl, ...fromHistory].filter(id => Object.hasOwn(methods, id)));
+}
+
+function campLink(link, camps) {
+  const url = new URL(link.href);
+  if (camps.size) url.searchParams.set("lager", [...camps].join(","));
+  return url.href;
+}
+
 function startWheel(initialShift = 0) {
   document.querySelector("#wheel-demo").innerHTML = `
     <div class="cipher-wheel" id="cipher-wheel" aria-hidden="true">
@@ -286,4 +299,11 @@ if (lesson === "caesar") {
   addExample("fence-example", ["WIR TREFFEN UNS HIER", "DER BOTE IST AM TOR", "WIR REISEN NACH ROM"], methods.fence);
 }
 
-if (lesson) showExercise(methods[lesson]);
+if (lesson) {
+  const camps = visitedCamps();
+  camps.add(lesson);
+  for (const link of document.querySelectorAll('a[href^="index.html#"], a[href^="learn-"]')) {
+    link.href = campLink(link, camps);
+  }
+  showExercise(methods[lesson]);
+}
