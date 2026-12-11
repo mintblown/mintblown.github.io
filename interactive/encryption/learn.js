@@ -288,6 +288,13 @@ function showExercise(method) {
 }
 
 const lesson = document.body.dataset.lesson;
+if (lesson) {
+  const camps = visitedCamps();
+  camps.add(lesson);
+  for (const link of document.querySelectorAll('a[href^="index.html#"], a[href^="learn-"]')) {
+    link.href = campLink(link, camps);
+  }
+}
 if (lesson === "caesar") {
   const wheelShift = startWheel();
   addExample("caesar-example", ["TAG", "ZUG", "OMA"], methods.caesar, { wheelShift });
@@ -299,11 +306,4 @@ if (lesson === "caesar") {
   addExample("fence-example", ["WIR TREFFEN UNS HIER", "DER BOTE IST AM TOR", "WIR REISEN NACH ROM"], methods.fence);
 }
 
-if (lesson) {
-  const camps = visitedCamps();
-  camps.add(lesson);
-  for (const link of document.querySelectorAll('a[href^="index.html#"], a[href^="learn-"]')) {
-    link.href = campLink(link, camps);
-  }
-  showExercise(methods[lesson]);
-}
+if (lesson) showExercise(methods[lesson]);

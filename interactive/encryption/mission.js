@@ -336,8 +336,13 @@ for (const [id, paths] of Object.entries(learningPaths)) {
       for (const path of paths) await travel(0, path.getTotalLength(), path);
       if (!reducedMotion.matches) await new Promise(resolve => setTimeout(resolve, 180));
       const visited = new Set([...camps, id]);
-      window.history.replaceState({ ...window.history.state, visitedCamps: [...visited] }, "");
-      window.location.assign(campLink(link, camps));
+      const nextPage = campLink(link, visited);
+      try {
+        window.history.replaceState({ ...window.history.state, visitedCamps: [...visited] }, "");
+      } catch {
+        // The destination URL still carries the visit when the preview blocks History API writes.
+      }
+      window.location.assign(nextPage);
     });
   }
 }
@@ -443,6 +448,7 @@ sendButton.addEventListener("click", async () => {
 
 syncMissionAccess();
 syncPlan();
-if (!document.querySelector("#mission").hidden && window.location.hash === "#mission") {
-  document.querySelector("#mission").scrollIntoView();
+if (window.location.hash === "#mission") {
+  const target = camps.size ? "#mission" : "#mission-locked";
+  document.querySelector(target).scrollIntoView();
 }
