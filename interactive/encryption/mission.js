@@ -60,7 +60,6 @@ const sendButton = document.querySelector("#send");
 const result = document.querySelector("#result");
 const summary = document.querySelector("#journey-summary");
 const plan = [];
-let camps = visitedCamps();
 let travelling = false;
 let hasTravelled = false;
 
@@ -110,16 +109,6 @@ function buildFenceInput(step, length) {
   step.rasterFields = [...cells, transfer];
 }
 
-function syncMissionAccess() {
-  const unlocked = camps.size > 0;
-  document.querySelector("#mission").hidden = !unlocked;
-  document.querySelector("#mission-link").hidden = !unlocked;
-  document.querySelector("#mission-locked").hidden = unlocked;
-  document.querySelector(".lutecia").href = unlocked ? "#mission" : "#mission-locked";
-  document.querySelector("#mission-wheel").hidden = !camps.has("caesar");
-  passwordWorkshop.hidden = !camps.has("password");
-}
-
 function syncPlan() {
   let source = clearMission;
   for (const [index, step] of plan.entries()) {
@@ -145,7 +134,7 @@ function syncPlan() {
     step.move.disabled = travelling || index === 0;
   }
   for (const button of addButtons) {
-    button.disabled = travelling || !camps.has(button.dataset.add) || plan.some(step => step.id === button.dataset.add);
+    button.disabled = travelling || plan.some(step => step.id === button.dataset.add);
   }
   passwordRow.disabled = travelling;
   passwordForm.querySelector("button").disabled = travelling;
@@ -156,7 +145,6 @@ function syncPlan() {
 for (const button of addButtons) {
   button.addEventListener("click", () => {
     const id = button.dataset.add;
-    if (!camps.has(id)) return;
     const method = missionMethods[id];
     const item = document.createElement("li");
     item.innerHTML = `
@@ -323,7 +311,6 @@ const learningPaths = {
 
 for (const [id, paths] of Object.entries(learningPaths)) {
   for (const link of document.querySelectorAll(`a[href="learn-${id}.html"]`)) {
-    link.href = campLink(link, camps);
     link.addEventListener("click", async event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -335,23 +322,14 @@ for (const [id, paths] of Object.entries(learningPaths)) {
       summary.textContent = "Der Bote läuft zum Lernort …";
       for (const path of paths) await travel(0, path.getTotalLength(), path);
       if (!reducedMotion.matches) await new Promise(resolve => setTimeout(resolve, 180));
-      const visited = new Set([...camps, id]);
-      const nextPage = campLink(link, visited);
-      try {
-        window.history.replaceState({ ...window.history.state, visitedCamps: [...visited] }, "");
-      } catch {
-        // The destination URL still carries the visit when the preview blocks History API writes.
-      }
-      window.location.assign(nextPage);
+      window.location.assign(link.href);
     });
   }
 }
 
 window.addEventListener("pageshow", event => {
-  if (!event.persisted) return;
+  if (!event.persisted || !travelling) return;
   travelling = false;
-  camps = visitedCamps();
-  syncMissionAccess();
   syncPlan();
   resetMap();
   summary.textContent = "Der Bote wartet in Lutecia.";
@@ -446,9 +424,4 @@ sendButton.addEventListener("click", async () => {
   syncPlan();
 });
 
-syncMissionAccess();
 syncPlan();
-if (window.location.hash === "#mission") {
-  const target = camps.size ? "#mission" : "#mission-locked";
-  document.querySelector(target).scrollIntoView();
-}

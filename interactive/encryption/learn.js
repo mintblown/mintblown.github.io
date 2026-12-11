@@ -1,18 +1,5 @@
 "use strict";
 
-function visitedCamps() {
-  const url = new URL(window.location.href);
-  const fromUrl = (url.searchParams.get("lager") ?? "").split(",");
-  const fromHistory = window.history.state?.visitedCamps ?? [];
-  return new Set([...fromUrl, ...fromHistory].filter(id => Object.hasOwn(methods, id)));
-}
-
-function campLink(link, camps) {
-  const url = new URL(link.href);
-  if (camps.size) url.searchParams.set("lager", [...camps].join(","));
-  return url.href;
-}
-
 function startWheel(initialShift = 0) {
   document.querySelector("#wheel-demo").innerHTML = `
     <div class="cipher-wheel" id="cipher-wheel" aria-hidden="true">
@@ -288,13 +275,6 @@ function showExercise(method) {
 }
 
 const lesson = document.body.dataset.lesson;
-if (lesson) {
-  const camps = visitedCamps();
-  camps.add(lesson);
-  for (const link of document.querySelectorAll('a[href^="index.html#"], a[href^="learn-"]')) {
-    link.href = campLink(link, camps);
-  }
-}
 if (lesson === "caesar") {
   const wheelShift = startWheel();
   addExample("caesar-example", ["TAG", "ZUG", "OMA"], methods.caesar, { wheelShift });

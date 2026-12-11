@@ -7,8 +7,8 @@
   <title>Geheime Mission nach Rom · Lernlandkarte</title>
   <link rel="stylesheet" href="style.css">
   <script src="ciphers.js" defer></script>
-  <script src="learn.js" defer></script>
-  <script src="mission.js" defer></script>
+  <script src="learn.js?v=mission-open" defer></script>
+  <script src="mission.js?v=mission-open" defer></script>
 </head>
 <body>
   <header class="topbar"><a href="../../index.html">← Alle Projekte</a><a href="../../impressum.html">Impressum</a></header>
@@ -29,7 +29,7 @@
           <path class="learning-route" id="path-fence" d="M250 237 C229 256 154 251 118 280" />
           <polyline id="route" points="250,237 300,235 350,221 393,207 445,195 486,166 528,175 568,177 611,200 654,208 690,225 716,263 758,307" />
         </svg>
-        <a class="place lutecia" href="#mission-locked">Lutecia</a>
+        <a class="place lutecia" href="#mission">Lutecia</a>
         <span class="place rome">Rom</span>
         <a class="pin learning-pin learning-pin-caesar" href="learn-caesar.html" aria-label="Römerlager Aquila: Caesar-Scheibe">Aquila</a>
         <a class="pin learning-pin learning-pin-password" href="learn-password.html" aria-label="Römerlager Clavis: Passwortalphabet">Clavis</a>
@@ -50,8 +50,7 @@
         <a href="learn-password.html"><b>Clavis</b> · Passwortalphabet</a>
         <a href="learn-fence.html"><b>Salix</b> · Zickzack-Gartenzaun</a>
       </nav>
-      <p class="map-legend" id="mission-locked">Besuche zuerst ein Römerlager. Danach erscheint hier die Aufgabe.</p>
-      <nav class="map-legend" id="mission-link" aria-label="Hauptort" hidden>
+      <nav class="map-legend" aria-label="Hauptort">
         <a href="#mission">✉ Nachricht am Hauptort verschlüsseln</a>
       </nav>
       <div class="journey-status">
@@ -60,16 +59,16 @@
       </div>
     </section>
     <noscript><p>Aktiviere JavaScript, um die Botenmission zu verwenden.</p></noscript>
-    <section id="mission" class="panel mission" aria-labelledby="mission-title" hidden>
+    <section id="mission" class="panel mission" aria-labelledby="mission-title">
       <p class="eyebrow">Hauptort · Lutecia</p>
       <h2 id="mission-title">Verschlüssle deine Nachricht</h2>
       <blockquote>Brauchen Hilfe</blockquote>
       <p>Wähle eine Verschlüsselung für deine Nachricht. Prüfe deinen Geheimtext und schick den Boten los.</p>
-      <details id="mission-wheel" hidden>
+      <details id="mission-wheel">
         <summary>Caesar-Scheibe für C3 öffnen</summary>
         <div class="wheel-demo mission-wheel" id="wheel-demo"></div>
       </details>
-      <details id="password-workshop" hidden>
+      <details id="password-workshop">
         <summary>Tabelle für C3 STERN bauen</summary>
         <p>Baue deine Tabelle auf Papier oder direkt hier. Schreib zuerst STERN. Hänge ab D alle Buchstaben an, die noch fehlen.</p>
         <form id="password-form" autocomplete="off">
@@ -81,9 +80,9 @@
         <p id="password-status" class="lesson-readout" role="status"></p>
       </details>
       <div class="key-list" id="method-buttons" aria-label="Verschlüsselung wählen">
-        <button type="button" data-add="caesar" disabled>Caesar · C3</button>
-        <button type="button" data-add="password" disabled>Caesar mit Passwort · C3 STERN</button>
-        <button type="button" data-add="fence" disabled>Gartenzaun · 4 Zeilen</button>
+        <button type="button" data-add="caesar">Caesar · C3</button>
+        <button type="button" data-add="password">Caesar mit Passwort · C3 STERN</button>
+        <button type="button" data-add="fence">Gartenzaun · 4 Zeilen</button>
       </div>
       <p class="step-source">Klartext <strong class="cipher-text" id="mission-source"></strong></p>
       <ol class="steps" id="steps"></ol>
