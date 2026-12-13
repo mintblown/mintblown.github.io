@@ -8,8 +8,20 @@
   <style>
     .trace { display:grid; grid-template-columns: 3fr 2fr; align-items:center; gap:16px }
     pre { margin:0; background:#18333e; color:white; padding:14px 0; border-radius:14px; font-size:clamp(12px,1.7vw,16px); line-height:1.55; overflow:auto }
-    pre span { display:block; padding:0 10px }
-    .active { background:#ffdf99; color:#18333e; border-radius:3px }
+    .line { display:block; padding:0 10px }
+    .active { background:#394e56; box-shadow:inset 3px 0 #ffcd72 }
+    .part.active { background:#49535b; box-shadow:0 2px #ffcd72 }
+    #java button { font:inherit; background:none; padding:0; border:0; border-radius:2px; vertical-align:baseline }
+    #java button:is(:hover,:focus-visible) { background:#0b212a; text-decoration:underline; text-underline-offset:3px; outline:1px solid currentColor }
+    .keyword { color:#ffb5d8 }
+    .type { color:#83f0d7 }
+    .method { color:#ffda8b }
+    .variable { color:#a9deff }
+    .number { color:#ffc3a0 }
+    .operator { color:#e4c4ff }
+    #hint { position:fixed; z-index:5; width:min(300px, calc(100vw - 24px)); padding:12px 16px;
+      color:#18333e; background:#fff9e9; border:1px solid #deb96d; border-radius:10px;
+      box-shadow:0 5px 20px #10253030; line-height:1.45; font-size:.95rem }
     svg { width:100%; max-height:310px }
     .readout { margin:16px 0; min-height:7em }
     h2:first-child { margin-top:0 }
@@ -34,6 +46,8 @@
   <section class="panel">
     <h2>Die Methode Schritt für Schritt</h2>
     <p>Wir rufen <code>quadrat(40)</code> auf. Jede Seite ist also 40 cm lang. Mit „Weiter“ siehst du, was Kalle tut. Der Pfeil zeigt seine Blickrichtung.</p>
+    <p>Was bedeutet der Code? Zeige mit der Maus auf ein farbiges Wort oder tippe es an.</p>
+    <div id="hint" role="tooltip" hidden></div>
     <div class="trace">
       <pre><code id="java">public void quadrat(double breite) {
   this.fahre(breite/2);
@@ -65,17 +79,6 @@
     </div>
     <p><a href="https://github.com/tbrambach/kalle01a/blob/main/src/main/java/de/kalle/Roboter.java">Originalcode in Roboter.java auf GitHub</a></p>
   </section>
-  <section class="panel">
-    <h2>Was bedeutet die erste Zeile?</h2>
-    <p><code>public void quadrat(double breite)</code> ist der <strong>Methodenkopf</strong>. Eine Methode fasst mehrere Anweisungen unter einem Namen zusammen.</p>
-    <ul class="steps">
-      <li><code>public</code> bedeutet „öffentlich“. Auch andere Klassen dürfen die Methode aufrufen.</li>
-      <li><code>void</code> bedeutet, dass die Methode keinen Wert zurückgibt.</li>
-      <li><code>quadrat</code> ist der Name der Methode.</li>
-      <li><code>breite</code> ist ein <strong>Parameter</strong>. Er bekommt beim Aufruf den Wert 40. Der <strong>Datentyp</strong> <code>double</code> erlaubt auch Zahlen mit Nachkommastellen.</li>
-    </ul>
-    <p><code>this</code> steht für das aktuelle Roboterobjekt. Mit <code>this.fahre(breite/2)</code> fährt dieser Roboter 20 cm vorwärts. Mit <code>this.drehe(90)</code> dreht er sich auf der Stelle um 90° nach links.</p>
-  </section>
   <section class="panel" id="schleife">
     <h2>Wie funktioniert die for-Schleife?</h2>
     <p>Eine <strong>Schleife</strong> wiederholt Anweisungen. Hier zählt die Variable <code>i</code> mit. Deshalb nennen wir diese Schleife eine <strong>Zählschleife</strong>.</p>
@@ -87,7 +90,7 @@
       <dt>1. Initialisierung · <code>int i = 0</code></dt>
       <dd>Java legt die <strong>Zählvariable</strong> <code>i</code> an und setzt sie auf 0. Das passiert nur einmal. <code>int</code> steht für ganze Zahlen.</dd>
       <dt>2. Schleifenbedingung · <code>i &lt; 3</code></dt>
-      <dd>Ist <code>i</code> kleiner als 3? Wenn ja, geht es mit Schritt 3 weiter. Wenn nein, geht es hinter der Schleife weiter.</dd>
+      <dd>Die for-Schleife ist <strong>kopfgesteuert</strong>. Java prüft vor jedem Durchlauf, ob <code>i</code> kleiner als 3 ist. Wenn ja, geht es mit Schritt 3 weiter. Ist die Bedingung schon bei der ersten Prüfung falsch, führt Java den Schleifenrumpf kein einziges Mal aus.</dd>
       <dt>3. Schleifenrumpf · <code>{ … }</code></dt>
       <dd>Die geschweiften Klammern umschließen zwei Anweisungen. Kalle dreht sich nach links und fährt eine ganze Seite. Das ist ein <strong>Schleifendurchlauf</strong>.</dd>
       <dt>4. Aktualisierung · <code>i++</code></dt>

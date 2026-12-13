@@ -1,8 +1,92 @@
 const byId = id => document.getElementById(id);
 const code = byId('java');
+const explanations = {
+  public: ['keyword', '„Öffentlich“ bedeutet, dass auch andere Klassen diese Methode aufrufen dürfen.'],
+  void: ['type', 'Die Methode gibt keinen Wert zurück. Sie bewegt Kalle.'],
+  quadrat: ['method', 'quadrat ist der Name der Methode. Eine Methode fasst mehrere Anweisungen zusammen. Die erste Zeile heißt Methodenkopf.'],
+  double: ['type', 'Der Datentyp double erlaubt auch Zahlen mit Nachkommastellen.'],
+  breite: ['variable', 'Der Parameter breite gibt die Seitenlänge in Zentimetern an. Beim Aufruf quadrat(40) bekommt er den Wert 40.'],
+  this: ['keyword', 'this steht für das aktuelle Roboterobjekt. Hier ist das Kalle. Der Punkt verbindet das Objekt mit dem Namen der Methode.'],
+  for: ['keyword', 'Die for-Schleife ist kopfgesteuert. Java prüft die Bedingung vor jedem Durchlauf. Hier sind es drei Durchläufe.'],
+  int: ['type', 'Der Datentyp int steht für ganze Zahlen.'],
+  i: ['variable', 'Die Zählvariable i zählt die fertigen Durchläufe. Sie startet bei 0.'],
+  '=': ['operator', 'Die Zuweisung gibt i den Startwert 0. Das passiert nur einmal.'],
+  '<': ['operator', 'Der Vergleich prüft, ob i kleiner als 3 ist. Bei 3 endet die Schleife.'],
+  '++': ['operator', 'Inkrementieren heißt, den Wert um 1 zu erhöhen. Das passiert nach jedem Durchlauf.'],
+  '/': ['operator', 'Der Schrägstrich steht für Division. 40 geteilt durch 2 ergibt 20.'],
+  '0': ['number', '0 ist der Startwert der Zählvariable i.'],
+  '3': ['number', 'Bei 3 endet die Schleife. Kalle fährt die Seiten bei i gleich 0, 1 und 2.'],
+  '2': ['number', 'Kalle fährt die halbe Seitenlänge, also 20 cm.'],
+  '90': ['number', '90 Grad sind eine Vierteldrehung nach links.'],
+  '180': ['number', '180 Grad sind eine halbe Drehung.']
+};
+
+const hint = byId('hint');
+let anchor;
+function hideHint() {
+  if (anchor) anchor.removeAttribute('aria-describedby');
+  anchor = null;
+  hint.hidden = true;
+}
+function showHint(button, message) {
+  hideHint();
+  anchor = button;
+  hint.textContent = message;
+  hint.hidden = false;
+  button.setAttribute('aria-describedby', 'hint');
+  const box = button.getBoundingClientRect();
+  const left = Math.min(box.left, document.documentElement.clientWidth - hint.offsetWidth - 12);
+  hint.style.left = Math.max(12, left) + 'px';
+  hint.style.top = (box.top > hint.offsetHeight + 12 ? box.top - hint.offsetHeight : box.bottom) + 'px';
+}
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') hideHint();
+});
+document.addEventListener('pointerdown', event => {
+  if (event.target !== anchor && event.target !== hint) hideHint();
+});
+window.addEventListener('resize', hideHint);
+window.addEventListener('scroll', hideHint, true);
+hint.onmouseleave = hideHint;
+
+function highlight(parent, fragment, source) {
+  for (const token of fragment.split(/(\w+|\+\+|[=</])/)) {
+    let entry = explanations[token];
+    if (token === 'fahre') {
+      entry = ['method', source.includes('/2') ? 'Kalle fährt eine halbe Seite vorwärts, also 20 cm.' : 'Kalle fährt eine ganze Seite vorwärts, also 40 cm.'];
+    }
+    if (token === 'drehe') {
+      entry = ['method', 'Kalle dreht sich auf der Stelle um ' + (source.includes('180') ? 180 : 90) + '° nach links.'];
+    }
+    if (!entry) {
+      parent.append(token);
+      continue;
+    }
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = entry[0];
+    button.textContent = token;
+    button.onmouseenter = button.onfocus = button.onclick = () => showHint(button, entry[1]);
+    button.onmouseleave = event => {
+      if (anchor === button && event.relatedTarget !== hint && document.activeElement !== button) hideHint();
+    };
+    button.onblur = () => { if (anchor === button) hideHint(); };
+    parent.append(button);
+  }
+}
+
+const parts = new Map();
 const lines = code.textContent.split('\n').map(text => {
   const line = document.createElement('span');
-  line.textContent = text;
+  line.className = 'line';
+  text.split(/(int i = 0|i < 3|i\+\+)/).forEach((fragment, index) => {
+    if (index % 2 === 0) return highlight(line, fragment, text);
+    const part = document.createElement('span');
+    part.className = 'part';
+    parts.set(fragment, part);
+    highlight(part, fragment, text);
+    line.append(part);
+  });
   return line;
 });
 code.replaceChildren(...lines);
@@ -48,15 +132,7 @@ function show(index) {
   current = index;
   const state = steps[index];
   lines.forEach((line, n) => line.classList.toggle('active', n === state.line && !state.part));
-  const header = lines[4];
-  header.textContent = header.textContent;
-  if (state.part) {
-    const [before, after] = header.textContent.split(state.part);
-    const mark = document.createElement('mark');
-    mark.className = 'active';
-    mark.textContent = state.part;
-    header.replaceChildren(before, mark, after);
-  }
+  parts.forEach((element, part) => element.classList.toggle('active', part === state.part));
   byId('weg').setAttribute('points', state.points);
   const position = state.points.split(' ').pop();
   byId('kalle').setAttribute('transform', 'translate(' + position + ') rotate(' + -state.angle + ')');
