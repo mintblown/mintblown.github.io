@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalle fährt ein Quadrat · IF EF</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .trace { display:grid; grid-template-columns: 3fr 2fr; align-items:center; gap:16px }
+    pre { margin:0; background:#18333e; color:white; padding:14px 0; border-radius:14px; font-size:clamp(12px,1.7vw,16px); line-height:1.55; overflow:auto }
+    pre span { display:block; padding:0 10px }
+    .active { background:#ffdf99; color:#18333e; border-radius:3px }
+    svg { width:100%; max-height:310px }
+    .readout { margin:16px 0; min-height:7em }
+    h2:first-child { margin-top:0 }
+    dt { font-weight:bold; margin-top:1em; color:#126b64 }
+    dd { margin:0 }
+    @media(max-width:740px) {
+      .trace { grid-template-columns:100%; gap:8px }
+      svg { max-height:160px }
+      pre { font-size:clamp(10px,2.95vw,14px) }
+      button { padding:8px 10px }
+    }
+  </style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="../index.html">✳ IF EF · Informatik</a><a href="#schleife">Aufbau der for-Schleife</a></header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">Kalle · Java</p>
+    <h1>Kalle fährt ein Quadrat</h1>
+    <p>Ein Quadrat hat vier Seiten. Warum fährt Kalle die Schleife nur dreimal durch? Verfolge seinen Weg von der Mitte aus.</p>
+  </section>
+  <section class="panel">
+    <h2>Die Methode Schritt für Schritt</h2>
+    <p>Wir rufen <code>quadrat(40)</code> auf. Jede Seite ist also 40 cm lang. Mit „Weiter“ siehst du, was Kalle tut. Der Pfeil zeigt seine Blickrichtung.</p>
+    <div class="trace">
+      <pre><code id="java">public void quadrat(double breite) {
+  this.fahre(breite/2);
+  this.drehe(90);
+  this.fahre(breite/2);
+  for (int i = 0; i &lt; 3; i++) {
+    this.drehe(90);
+    this.fahre(breite);
+  }
+  this.drehe(90);
+  this.fahre(breite/2);
+  this.drehe(90);
+  this.fahre(breite/2);
+  this.drehe(180);
+}</code></pre>
+      <svg viewBox="0 0 280 280" role="img" aria-label="Kalles Weg vom Mittelpunkt um das Quadrat und zurück">
+        <path d="M40 40H240V240H40Z" fill="#eff7f5" stroke="#92aaa8" stroke-width="2" stroke-dasharray="6 5"/>
+        <circle cx="140" cy="140" r="5" fill="#18333e"/>
+        <text x="140" y="176" text-anchor="middle" fill="#375961">Start und Ziel</text>
+        <polyline id="weg" fill="none" stroke="#126b64" stroke-width="6" stroke-linejoin="round"/>
+        <path id="kalle" d="M0 -21L15 15L0 9L-15 15Z" transform="translate(140 140)" fill="#d95018" stroke="white" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="readout" aria-live="polite" aria-atomic="true"><strong id="step"></strong><div id="info"></div></div>
+    <div class="controls">
+      <button class="secondary" id="reset">Zum Start</button>
+      <button class="secondary" id="back">Zurück</button>
+      <button id="next">Weiter →</button>
+    </div>
+    <p><a href="https://github.com/tbrambach/kalle01a/blob/main/src/main/java/de/kalle/Roboter.java">Originalcode in Roboter.java auf GitHub</a></p>
+  </section>
+  <section class="panel">
+    <h2>Was bedeutet die erste Zeile?</h2>
+    <p><code>public void quadrat(double breite)</code> ist der <strong>Methodenkopf</strong>. Eine Methode fasst mehrere Anweisungen unter einem Namen zusammen.</p>
+    <ul class="steps">
+      <li><code>public</code> bedeutet „öffentlich“. Auch andere Klassen dürfen die Methode aufrufen.</li>
+      <li><code>void</code> bedeutet, dass die Methode keinen Wert zurückgibt.</li>
+      <li><code>quadrat</code> ist der Name der Methode.</li>
+      <li><code>breite</code> ist ein <strong>Parameter</strong>. Er bekommt beim Aufruf den Wert 40. Der <strong>Datentyp</strong> <code>double</code> erlaubt auch Zahlen mit Nachkommastellen.</li>
+    </ul>
+    <p><code>this</code> steht für das aktuelle Roboterobjekt. Mit <code>this.fahre(breite/2)</code> fährt dieser Roboter 20 cm vorwärts. Mit <code>this.drehe(90)</code> dreht er sich auf der Stelle um 90° nach links.</p>
+  </section>
+  <section class="panel" id="schleife">
+    <h2>Wie funktioniert die for-Schleife?</h2>
+    <p>Eine <strong>Schleife</strong> wiederholt Anweisungen. Hier zählt die Variable <code>i</code> mit. Deshalb nennen wir diese Schleife eine <strong>Zählschleife</strong>.</p>
+    <div class="readout" style="min-height:0"><code>for (int i = 0; i &lt; 3; i++) {<br>
+    &nbsp;&nbsp;this.drehe(90);<br>
+    &nbsp;&nbsp;this.fahre(breite);<br>}</code></div>
+    <p>Im <strong>Schleifenkopf</strong> stehen drei Teile in runden Klammern. Zwei Semikolons trennen sie. Java führt die Schritte in dieser Reihenfolge aus.</p>
+    <dl>
+      <dt>1. Initialisierung · <code>int i = 0</code></dt>
+      <dd>Java legt die <strong>Zählvariable</strong> <code>i</code> an und setzt sie auf 0. Das passiert nur einmal. <code>int</code> steht für ganze Zahlen.</dd>
+      <dt>2. Schleifenbedingung · <code>i &lt; 3</code></dt>
+      <dd>Ist <code>i</code> kleiner als 3? Wenn ja, geht es mit Schritt 3 weiter. Wenn nein, geht es hinter der Schleife weiter.</dd>
+      <dt>3. Schleifenrumpf · <code>{ … }</code></dt>
+      <dd>Die geschweiften Klammern umschließen zwei Anweisungen. Kalle dreht sich nach links und fährt eine ganze Seite. Das ist ein <strong>Schleifendurchlauf</strong>.</dd>
+      <dt>4. Aktualisierung · <code>i++</code></dt>
+      <dd>Java erhöht <code>i</code> um 1. Das heißt <strong>Inkrementieren</strong>. Jetzt geht es zurück zu Schritt 2.</dd>
+    </dl>
+    <h3>Vier Prüfungen, drei Durchläufe</h3>
+    <table>
+      <thead><tr><th>i</th><th>i &lt; 3</th><th>Was passiert?</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>wahr</td><td>1. Durchlauf · linke Seite</td></tr>
+        <tr><td>1</td><td>wahr</td><td>2. Durchlauf · untere Seite</td></tr>
+        <tr><td>2</td><td>wahr</td><td>3. Durchlauf · rechte Seite</td></tr>
+        <tr><td>3</td><td>falsch</td><td>Die Schleife endet.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Und die vierte Seite?</strong> Vor der Schleife fährt Kalle die linke Hälfte der oberen Seite. Nach der Schleife fährt er die rechte Hälfte. Zusammen sind das 20 cm + 20 cm = 40 cm. Dann fährt Kalle zurück in die Mitte und dreht sich um 180°.</p>
+  </section>
+  <details>
+    <summary>Teste dich selbst. Was ändert sich bei <code>i &lt;= 3</code>?</summary>
+    <p>Auch bei 3 ist die Bedingung jetzt wahr. Kalle führt den Schleifenrumpf viermal aus. Er fährt von der oberen rechten Ecke bis zur oberen linken Ecke. Der restliche Code führt ihn dann nicht mehr zur Mitte zurück.</p>
+  </details>
+</main>
+<footer><a href="../../impressum.html">Impressum</a></footer>
+<script src="quadrat.js"></script>
+</body>
+</html>
