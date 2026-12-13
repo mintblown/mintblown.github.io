@@ -1,0 +1,35 @@
+.intro { padding: clamp(14px, 4vw, 42px) 0 20px; }
+.intro h1 { max-width: none; }
+.intro p:last-child { max-width: 62ch; line-height: 1.55; }
+.viewer { background: #101b2c; color: #e8f4ff; border: 1px solid #273952; border-radius: 20px; overflow: hidden; }
+.viewport { position: relative; background: #050912; }
+#scene { display: block; width: 100%; aspect-ratio: 16 / 9; touch-action: none; cursor: grab; }
+#scene:active { cursor: grabbing; }
+.scene-note { position: absolute; inset: auto 16px 8px; max-width: fit-content; padding: 8px 11px; background: #172941; border-radius: 7px; }
+.controls, .sliders { padding: 16px 18px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.controls button { font: inherit; font-weight: bold; color: inherit; background: #233750; border: 1px solid #526f8d; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+.controls button:first-child { color: #142638; background: #b7e5ff; }
+.orbit-option { display: flex; align-items: center; gap: 6px; padding: 8px 4px; }
+.sliders { column-gap: 22px; }
+.sliders label { flex: 1 1 230px; }
+.sliders output { margin-left: 8px; color: #b7e5ff; }
+input[type=range] { display: block; width: 100%; margin: 8px 0 0; }
+.viewer input { accent-color: #9cddff; }
+#hint { margin: 14px 18px 16px; color: #b5c8de; font-size: .9rem; }
+.viewer :focus-visible { outline: 3px solid #ffd47c; outline-offset: -3px; }
+.observe { margin: 20px 0; background: white; border: 1px solid #dce5e5; border-radius: 18px; padding: clamp(16px, 3vw, 26px); line-height: 1.55; }
+.observe h2 { margin-top: 0; }
+.observe li { margin: 7px 0; }
+.observe summary { cursor: pointer; font-weight: bold; }
+.credits { color: #52636c; font-size: .9rem; }
+@media (max-width: 550px) { #scene { aspect-ratio: 6 / 5; } }
+.sliders input:not([type=range]), .sliders select {
+  display: block;
+  max-width: 100%;
+  margin-top: 6px;
+  padding: 6px;
+  font: inherit;
+  color-scheme: dark;
+}
+.observations { display: flex; flex-wrap: wrap; gap: 12px 30px; }
+.observations dd { margin: 0; font-weight: bold; }

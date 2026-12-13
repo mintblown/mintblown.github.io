@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schleifen in Java · IF EF</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="grundlagen.css">
+  <script defer src="grundlagen.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="../index.html">✳ IF EF · Informatik</a><a href="../index.html">Zur Kursübersicht</a></header>
+<main>
+<section class="hero">
+  <p class="eyebrow">Java · Grundlagen</p>
+  <h1>Schleifen in Java</h1>
+  <p>Implementieren Sie eine Wiederholung mit for, while und do-while und vergleichen Sie die Abläufe.</p>
+</section>
+<nav aria-label="Java-Lernseiten"><a href="logik.html">Boolesche Ausdrücke</a> <a href="fallunterscheidungen.html">Fallunterscheidungen</a> <a href="schleifen.html" aria-current="page">Schleifen</a></nav>
+
+<section class="panel">
+  <h2>1. Startwert, Bedingung und Änderung festlegen</h2>
+  <p>Geben Sie die Streckennummern von 1 bis <code>anzahl</code> aus. Bei <code>anzahl = 3</code> soll das Programm 1, 2 und 3 ausgeben. Starten Sie bei <code>i = 1</code>, wiederholen Sie solange <code>i &lt;= anzahl</code> gilt und erhöhen Sie <code>i</code> nach jeder Ausgabe mit <code>i++</code>.</p>
+</section>
+<section class="panel">
+  <h2>2. Alle drei Varianten schreiben</h2>
+  <p>Probieren Sie die Varianten einzeln in der IDE aus. Setzen Sie jeweils <code>int anzahl = 3;</code> vor die Schleife.</p>
+  <h3><code>for</code> bündelt die Zählsteuerung</h3>
+  <p>Der Kopf enthält Startwert, Bedingung und Änderung. Die Bedingung wird vor jedem Durchlauf geprüft. Die Änderung folgt nach dem Schleifenrumpf.</p>
+  <pre><code>for (int i = 1; i &lt;= anzahl; i++) {
+    System.out.println(i);
+}</code></pre>
+  <h3><code>while</code> prüft vor dem Rumpf</h3>
+  <p>Setzen Sie den Startwert vor die Schleife und aktualisieren Sie <code>i</code> im Rumpf. Wenn die erste Prüfung falsch ergibt, bleibt die Ausgabe leer.</p>
+  <pre><code>int i = 1;
+while (i &lt;= anzahl) {
+    System.out.println(i);
+    i++;
+}</code></pre>
+  <h3><code>do-while</code> prüft nach dem Rumpf</h3>
+  <p>Der Rumpf wird mindestens einmal ausgeführt. Hinter der Bedingung steht ein Semikolon.</p>
+  <pre><code>int i = 1;
+do {
+    System.out.println(i);
+    i++;
+} while (i &lt;= anzahl);</code></pre>
+</section>
+<section class="panel">
+  <h2>3. Einen Ablauf Schritt für Schritt verfolgen</h2>
+  <p>Sagen Sie die Ausgabe voraus. Starten Sie die gewählte Variante und beobachten Sie die Prüfung, Ausgabe und Änderung von <code>i</code>. Vergleichen Sie alle drei Schleifen mit <code>anzahl = 0</code>.</p>
+  <form id="loop-config">
+    <div class="controls">
+      <label for="loop-type">Schleifentyp</label>
+      <select id="loop-type"><option>for</option><option>while</option><option>do-while</option></select>
+      <label for="count">Anzahl (0–10)</label>
+      <input id="count" type="number" min="0" max="10" step="1" value="3" required>
+      <button>Ablauf starten</button>
+      <button id="loop-step" type="button" class="secondary" disabled>Nächster Schritt</button>
+    </div>
+  </form>
+  <ol id="loop-trace" class="steps"></ol>
+  <p id="loop-output" class="readout" role="status">Starten Sie den Ablauf, um die Ausgabe zu verfolgen.</p>
+</section>
+<section class="panel">
+  <h2>4. Die Schleifen in der IDE anwenden</h2>
+  <ul>
+    <li><code>for</code> · Schreiben Sie die vier Wiederholungen für ein Quadrat. In jeder Wiederholung fährt der Roboter eine Seite und dreht um 90°.</li>
+    <li><code>while</code> · Beginnen Sie mit 30 cm Reststrecke. Fahren Sie jeweils 10 cm und verringern Sie die Reststrecke. Prüfen Sie vor der Fahrt, ob noch Strecke übrig ist.</li>
+    <li><code>do-while</code> · Simulieren Sie einen Startcheck, der mindestens einmal stattfindet. Geben Sie „Startcheck“ aus und zählen Sie die Versuche. Wiederholen Sie bis einschließlich zum dritten Versuch.</li>
+  </ul>
+  <details><summary>Welche Variante passt wann?</summary><p>Bei fester Anzahl bietet sich <code>for</code> an. Wenn eine Bedingung den Start und das Ende bestimmt, eignet sich <code>while</code>. Ist der erste Durchlauf immer nötig, passt <code>do-while</code>.</p></details>
+</section>
+</main>
+<footer>Informatik · Einführungsphase NRW · <a href="../../impressum.html">Impressum</a></footer>
+</body>
+</html>

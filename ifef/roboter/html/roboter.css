@@ -1,0 +1,49 @@
+pre, textarea {
+  background: #f0f5f4;
+  border-radius: 10px;
+  padding: 14px;
+  overflow: auto;
+  font: .9rem/1.6 ui-monospace, monospace;
+}
+.method-check { margin-block: 20px; }
+.method-check label, fieldset label { display: block; }
+.method-check input { width: min(100%, 480px); font-family: monospace; }
+fieldset { border: 1px solid #dce5e5; border-radius: 10px; }
+fieldset input { width: auto; margin: 0 .4em 0 0; }
+fieldset label { padding-block: 4px; }
+.workbench {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  border: 1px solid #8caba7;
+  margin-bottom: 12px;
+}
+figure { margin: 0; }
+figcaption { margin-bottom: 8px; }
+.uml-class {
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid #8caba7;
+  border-radius: 8px;
+  background: #f0f5f4;
+  overflow: hidden;
+}
+.uml-class strong { display: block; padding: 8px 14px; text-align: center; }
+.uml-attributes { min-height: 18px; border-block: 1px solid #8caba7; }
+.uml-class ul { list-style: none; margin: 0; padding: 8px 14px; overflow-wrap: anywhere; }
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #8caba7;
+  border-radius: 8px;
+}
+@media (max-width: 760px) {
+  .workbench { grid-template-columns: 1fr; }
+}

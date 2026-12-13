@@ -1,0 +1,8 @@
+nav a[aria-current="page"] { font-weight: bold; }
+pre {
+  background: #f0f5f4;
+  border-radius: 10px;
+  padding: 14px;
+  overflow-x: auto;
+}
+caption { text-align: left; }

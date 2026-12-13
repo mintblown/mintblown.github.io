@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roboter programmieren · IF EF</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="roboter.css">
+  <script defer src="roboter.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../../index.html">✳ IF EF · Informatik</a>
+  <a href="../../index.html">Zur Kursübersicht</a>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">Java · Klassen und Objekte</p>
+    <h1>Roboter programmieren</h1>
+    <p>Implementieren Sie zwei Methoden, zeichnen Sie ein Klassendiagramm und testen Sie eigene Fahrfiguren für <code>Main.program()</code>.</p>
+  </section>
+  <nav aria-label="Lernschritte">
+    <a href="#aufbau">1 · Aufbau</a>
+    <a href="#methoden">2 · Methoden</a>
+    <a href="#klassendiagramm">3 · Klassendiagramm</a>
+    <a href="#fahrflaeche">4 · Fahrfläche</a>
+  </nav>
+
+  <section class="panel" id="aufbau">
+    <h2>1. Klasse und Steuerung unterscheiden</h2>
+    <p>Ein Objekt der Klasse <code>Roboter</code> hält im Attribut <code>steuerung</code> eine Referenz auf eine <code>Robotersteuerung</code>. Diese führt Fahr- und Drehbefehle aus. Wer den Roboter benutzen möchte, ruft die öffentlichen Methoden von <code>Roboter</code> auf.</p>
+    <pre><code>public class Roboter {
+    private Robotersteuerung steuerung;
+
+    // Die vorhandene Initialisierung der Steuerung bleibt hier erhalten.
+
+    public void fahre(double geschwindigkeit, double strecke) {
+        // Ihr Auftrag
+    }
+
+    public void drehe(double winkel) {
+        // Ihr Auftrag
+    }
+}</code></pre>
+    <p>Verwenden Sie in Ihrer IDE die Initialisierung aus der Projektvorlage. Falls Sie die Klasse neu anlegen, muss <code>steuerung</code> vor dem ersten Methodenaufruf auf ein Steuerungsobjekt verweisen. Wenn Ihr Projekt das Objekt von außen bereitstellt, können Sie es im Konstruktor mit <code>this.steuerung = steuerung;</code> übernehmen.</p>
+    <details><summary>Was bedeutet die Methodensignatur?</summary>
+      <p><code>public</code> erlaubt den Aufruf aus anderen Klassen. <code>void</code> bedeutet, dass es keinen Rückgabewert gibt. <code>double</code> erlaubt Dezimalzahlen, etwa <code>12.5</code>. Die Steuerung erwartet zusätzlich einen Wert vom Typ <code>Direction</code> für die Drehrichtung.</p>
+    </details>
+  </section>
+
+  <section class="panel" id="methoden">
+    <h2>2. Befehle an die Steuerung weitergeben</h2>
+    <p>Schreiben Sie für <code>fahre</code> eine Java-Anweisung, die beide Parameter an die Steuerung weitergibt.</p>
+    <form class="method-check">
+      <label for="drive-code">Rumpf von <code>fahre</code></label>
+      <input id="drive-code" type="text" spellcheck="false" autocomplete="off" required>
+      <button type="submit">Prüfen</button>
+      <p class="status" role="status"></p>
+    </form>
+    <details><summary>Tipp für <code>fahre</code></summary>
+      <p>Beginnen Sie mit dem Empfänger <code>steuerung</code>, gefolgt von einem Punkt und dem Methodennamen. Setzen Sie die Parameter in der Reihenfolge der Signatur in Klammern und schließen Sie die Anweisung mit einem Semikolon ab.</p>
+    </details>
+    <h3>Den Drehwinkel in Richtung und Betrag aufteilen</h3>
+    <p><code>Roboter.drehe</code> erhält nur <code>winkel</code>. Ein positiver Winkel dreht nach links, ein negativer nach rechts. Bei 0 bleibt der Roboter in seiner Ausrichtung. Entscheiden Sie mit <code>if</code> und <code>else if</code>, welchen Steuerungsaufruf Sie brauchen.</p>
+    <table>
+      <thead><tr><th scope="col">Winkel</th><th scope="col">Richtung</th><th scope="col">Betrag in Grad</th></tr></thead>
+      <tbody>
+        <tr><td>90</td><td>links</td><td>90</td></tr>
+        <tr><td>−45</td><td>rechts</td><td>45</td></tr>
+        <tr><td>0</td><td>keine Drehung</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <details><summary>Tipp für <code>drehe</code></summary>
+      <p>Prüfen Sie zuerst <code>winkel &gt; 0</code> und dann <code>winkel &lt; 0</code>. Übergeben Sie an die Steuerung zuerst die passende <code>Direction</code>-Konstante und danach den Winkelbetrag. Wenn <code>winkel</code> negativ ist, macht <code>-winkel</code> daraus einen positiven Betrag.</p>
+    </details>
+    <p>Setzen Sie beide Methoden in <code>Roboter.java</code> um und lassen Sie die IDE das Projekt kompilieren. Prüfen Sie beim Fahren die Reihenfolge der beiden <code>double</code>-Werte. Java kann vertauschte Werte hier trotzdem akzeptieren.</p>
+  </section>
+
+  <section class="panel" id="klassendiagramm">
+    <h2>3. Das UML-Klassendiagramm ergänzen</h2>
+    <p>Übernehmen Sie den vorgegebenen Kasten für <code>Robotersteuerung</code> und zeichnen Sie daneben den Kasten für <code>Roboter</code>. Tragen Sie anhand Ihrer <code>Roboter.java</code> das Attribut und die beiden Methoden ein.</p>
+    <figure class="uml-example">
+      <figcaption>Vorgabe · Schnittstelle der Robotersteuerung</figcaption>
+      <div class="uml-class">
+        <strong>Robotersteuerung</strong>
+        <div class="uml-attributes" aria-hidden="true"></div>
+        <ul>
+          <li><code>+ fahre(geschwindigkeit: double, strecke: double): void</code></li>
+          <li><code>+ drehe(richtung: Direction, grad: double): void</code></li>
+        </ul>
+      </div>
+    </figure>
+    <p>So wird aus Java ein UML-Eintrag. Die Beispiele stammen aus einer Klasse <code>Lampe</code>.</p>
+    <ul>
+      <li><strong>Attribut:</strong> <code>private boolean an;</code> wird zu <code>− an: boolean</code>.</li>
+      <li><strong>Methode:</strong> <code>public void dimme(int stufe)</code> wird zu <code>+ dimme(stufe: int): void</code>.</li>
+    </ul>
+    <details>
+      <summary>Tipp 1 · Den Klassenkasten aufteilen</summary>
+      <p>Orientieren Sie sich an der Vorgabe. Oben steht der Klassenname, in der Mitte stehen die Attribute und unten die Methoden.</p>
+    </details>
+    <details>
+      <summary>Tipp 2 · Attribute und Methoden eintragen</summary>
+      <p>Sehen Sie im Code nach, welche Attribute ein Objekt speichert und welche Methoden zur Aufgabe gehören. Übernehmen Sie Namen, Typen und Sichtbarkeit. In UML steht <code>+</code> für <code>public</code> und <code>−</code> für <code>private</code>. Bei Methoden stehen die Parameter in Klammern und der Rückgabetyp dahinter.</p>
+    </details>
+    <details>
+      <summary>Tipp 3 · Den Typ des Attributs finden</summary>
+      <p>Lesen Sie die Deklaration von <code>steuerung</code> in Ihrem Code. Welcher Typ steht vor dem Attributnamen? Mit diesem Typ im Attributbereich wird im Diagramm sichtbar, auf welche Klasse sich das Attribut bezieht.</p>
+    </details>
+    <details>
+      <summary>Tipp 4 · Platz für Erweiterungen lassen</summary>
+      <p>Lassen Sie Platz unter den Methoden und neben den Klassenkästen. Speichern Sie eine bearbeitbare Version des Diagramms oder zeichnen Sie zunächst mit Bleistift. Stellen Sie sich vor, später kommt eine weitere Fahrmethode oder eine Klasse für einen Abstandssensor hinzu. Zeigen Sie auf die Stelle, an der jeweils der neue Eintrag oder Kasten Platz hätte.</p>
+    </details>
+    <fieldset>
+      <legend>Selbstcheck am eigenen Diagramm</legend>
+      <label><input type="checkbox"> Klassennamen, Sichtbarkeiten und Typen stimmen mit dem Java-Code überein.</label>
+      <label><input type="checkbox"> Der Typ des Attributs zeigt, welche Steuerung der Roboter verwendet.</label>
+      <label><input type="checkbox"> Ich kann später eine Methode oder einen weiteren Klassenkasten ergänzen.</label>
+    </fieldset>
+  </section>
+
+  <section class="panel" id="fahrflaeche">
+    <h2>4. Figuren in <code>Main.program()</code> planen</h2>
+    <p>Die Fläche ist 100 × 70 cm groß. Der Roboter startet in der Mitte und blickt in dieser Simulation nach rechts. Die Strecke wird hier in Zentimetern angegeben. Die Geschwindigkeitszahl gehört zum Java-Aufruf. Die Vorschau zeigt den Weg ohne Zeitverlauf.</p>
+    <ol class="steps">
+      <li><strong>Rechter Winkel.</strong> Probieren Sie den Startcode aus. Ändern Sie <code>90</code> in <code>-90</code> und sagen Sie vorher, wo der Roboter landet.</li>
+      <li><strong>Rechteck.</strong> Fahren Sie ein Rechteck mit 30 cm und 20 cm Seitenlänge. Kommt der Roboter zum Ausgangspunkt zurück und zeigt er wieder nach rechts?</li>
+      <li><strong>Dreieck.</strong> Fahren Sie ein gleichseitiges Dreieck mit 25 cm Seitenlänge. Welchen Winkel braucht der Roboter an jeder Ecke?</li>
+      <li><strong>Eigene Figur.</strong> Entwerfen Sie eine Figur mit mindestens fünf Strecken. Prüfen Sie, ob der ganze Weg auf der Fläche bleibt.</li>
+    </ol>
+    <details><summary>Tipp zum Dreieck</summary>
+      <p>Der Innenwinkel beträgt 60°. Der Roboter fährt auf die Ecke zu und muss sich um den Außenwinkel drehen. Innenwinkel und Außenwinkel ergeben zusammen 180°.</p>
+    </details>
+    <div class="workbench">
+      <div>
+        <label for="program">Befehle für den Roboter</label>
+        <p id="editor-help">Geben Sie einen direkten Aufruf pro Zeile ein. Verwenden Sie eine positive Geschwindigkeit und Strecken ab 0. <code>roboter.drehe(90);</code> dreht nach links, <code>roboter.drehe(-90);</code> nach rechts. Die Vorschau akzeptiert <code>//</code>-Kommentare und Dezimalzahlen mit Punkt.</p>
+        <textarea id="program" aria-describedby="editor-help" rows="9" spellcheck="false">roboter.fahre(20, 25);
+roboter.drehe(90);
+roboter.fahre(20, 15);</textarea>
+        <div class="controls">
+          <button type="button" id="run">Weg anzeigen</button>
+          <button type="button" class="secondary" id="step">Ein Befehl weiter</button>
+          <button type="button" class="secondary" id="reset">Zur Startposition</button>
+        </div>
+      </div>
+      <figure>
+        <figcaption>Fahrfläche · 1 Rasterfeld entspricht 10 cm</figcaption>
+        <canvas id="surface" width="600" height="420" role="img" aria-label="Roboterfahrfläche mit Startpunkt in der Mitte, Fahrspur und Roboterposition"></canvas>
+        <p class="readout" id="result" role="status"></p>
+      </figure>
+    </div>
+    <p>Übernehmen Sie Ihre Befehle in der IDE in den Rumpf von <code>Main.program()</code>. Nutzen Sie den Namen Ihrer vorhandenen Robotervariablen. Prüfen Sie vor der ersten echten Fahrt Startausrichtung, Maßeinheiten und eine geeignete Geschwindigkeit.</p>
+  </section>
+</main>
+<footer>Informatik · Einführungsphase NRW · <a href="../../../impressum.html">Impressum</a></footer>
+</body>
+</html>

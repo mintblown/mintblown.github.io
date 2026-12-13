@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mausefallenauto · Physik Klasse 9</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="auto.css">
+  <script defer src="modell.js"></script>
+  <script defer src="auto.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">↔</span> Kräfte und Bewegung</a><a href="../../index.html">Zur Kursübersicht</a></header>
+<main class="auto-main">
+  <section class="hero">
+    <p class="eyebrow">Physik · Klasse 9</p>
+    <h1>Mausefallenauto</h1>
+    <p>Was bringt das Auto weiter? Verändere Hebel, Räder und Wicklung und vergleiche, wie die Räder die Kraft auf den Boden übertragen.</p>
+  </section>
+  <section class="auto-panel" aria-labelledby="setup-title">
+    <h2 id="setup-title">Fahrzeug einstellen</h2>
+    <p>Untergrund im Modell: harte Kunststoffräder auf trockenen, glatten Fliesen.</p>
+    <div class="parameter">
+      <label for="lever"><span>Hebellänge <i>L</i> / cm <output id="lever-value" for="lever"></output></span><input id="lever" type="range" min="5" max="30" value="16"></label>
+      <label for="wheel"><span>Raddurchmesser <i>d</i> / cm <output id="wheel-value" for="wheel"></output></span><input id="wheel" type="range" min="4" max="20" value="8"></label>
+      <label for="spool"><span>Wicklungsradius <i>r</i> / mm <output id="spool-value" for="spool"></output></span><input id="spool" type="range" min="2" max="20" value="8"></label>
+      <label for="offset"><span>Abstand Drehpunkt–Antriebsachse <i>a</i> / cm <output id="offset-value" for="offset"></output></span><input id="offset" type="range" min="5" max="32" value="15"></label>
+    </div>
+    <div class="auto-controls">
+      <button id="run" type="button">Fahrt starten</button>
+      <button id="reset" type="button">Zum Start</button>
+      <button id="slip-example" type="button">Beispiel mit Schlupf</button>
+      <label class="slow-control" for="slow-start">
+        <input id="slow-start" type="checkbox">
+        Anfahren in Zeitlupe (0,05×)
+      </label>
+      <span id="phase" role="status">Bereit</span>
+    </div>
+  </section>
+  <section class="auto-panel" aria-labelledby="detail-title">
+    <h2 id="detail-title">Fahrzeugdetail</h2>
+    <figure>
+      <canvas id="detail" width="960" height="360" role="img" aria-label="Seitenansicht von Fahrzeug, Hebel, Seil, Rädern und Bodenmarken"></canvas>
+      <figcaption>Orange zeigt den Hebel, Blau das Seil und den Kraftpfeil. Die farbigen Markierungen am Antriebsrad und am Boden zeigen Schlupf. Wenn das Rad greift, treffen die Marken am Kontaktpunkt zusammen. Beim Durchdrehen wandern sie gegeneinander.</figcaption>
+    </figure>
+    <dl class="measurements">
+      <div><dt>Federwinkel <i>θ</i> / °</dt><dd id="spring-angle"></dd></div>
+      <div><dt>Federkraft <i>F</i><sub>F</sub> / N</dt><dd id="spring-force"></dd></div>
+      <div><dt>Winkel Hebel–Seil <i>φ</i> / °</dt><dd id="rope-angle"></dd></div>
+      <div><dt>Winkelfaktor |sin <i>φ</i>| / 1</dt><dd id="angle-factor"></dd></div>
+      <div><dt>Seilzug im Modell <i>F</i><sub>S</sub> / N</dt><dd id="rope-force"></dd></div>
+      <div><dt>Übersetzung Rad zu Wicklung <i>R</i>/<i>r</i> / 1</dt><dd id="ratio"></dd></div>
+    </dl>
+  </section>
+  <section class="auto-panel" aria-labelledby="track-title">
+    <h2 id="track-title">Fahrstrecke</h2>
+    <figure>
+      <canvas id="track" width="960" height="120" role="img" aria-label="Fahrstrecke mit Startmarke, Fahrzeug und Maßstab in Metern"></canvas>
+      <figcaption>Fahrstrecke <i>s</i> / m</figcaption>
+    </figure>
+    <dl class="measurements track-values">
+      <div><dt>Fahrstrecke <i>s</i> / m</dt><dd id="distance"></dd></div>
+      <div><dt>Geschwindigkeit <i>v</i> / m/s</dt><dd id="speed"></dd></div>
+      <div><dt>Reiner Antriebsweg ohne Schlupf <i>s</i><sub>ideal</sub> / m</dt><dd id="ideal"></dd></div>
+    </dl>
+  </section>
+  <section class="auto-panel" aria-labelledby="tasks-title">
+    <h2 id="tasks-title">Drei Versuche</h2>
+    <ol>
+      <li><strong>Hebel und Seilwinkel.</strong> Vergleiche 10 cm und 25 cm Hebellänge bei gleichem Drehpunktabstand. Pausiere während der Fahrt und vergleiche Seilwinkel und Seilzug. Bei welchem Winkel ist der Winkelfaktor am größten?</li>
+      <li><strong>Übersetzung und Räder.</strong> Vergleiche zuerst 5 mm und 15 mm Wicklungsradius. Lass die Räder gleich groß. Stelle danach den ersten Wicklungsradius wieder ein und vergrößere nur die Räder. Vergleiche jeweils das Anfahren und den idealen Antriebsweg.</li>
+      <li><strong>Haftung und Strecke.</strong> Starte das Beispiel mit Schlupf. Beobachte die Marken am Hinterrad und verringere anschließend nur den Wicklungsradius. Starte die Fahrt erneut. Wann stimmen Radbewegung und Bodenbewegung wieder überein?</li>
+    </ol>
+    <details>
+      <summary>Wie rechnet das Modell?</summary>
+      <p>Der Raddurchmesser <i>d</i> ergibt den Radius <i>R</i> = <i>d</i>/2. Pro Meter abgewickeltem Seil dreht sich das Rad am Umfang um <i>R</i>/<i>r</i> Meter. Dieser Umfangsweg entspricht beim Rollen ohne Schlupf dem zurückgelegten Weg.</p>
+      <p>Die Federkraft steigt linear von 2 N bei 0° auf 7 N bei 180°. Für die Umrechnung auf andere Hebellängen bezieht das Modell diese Kraft auf einen Referenzhebel von 3 cm. Den Seilzug schätzt es als Federkraft mal Verhältnis aus Referenz- und eingestellter Hebellänge mal |sin <i>φ</i>|. So schwächt ein ungünstiger Seilwinkel in dieser Näherung den Antrieb. Die senkrechte Kraftkomponente ist bei 90° am größten. Die Kraftprojektion beschreibt den Einfluss des Winkels auf das Drehmoment. In dieser Simulation dient sie als Faktor für den Seilzug. <a href="https://openstax.org/books/university-physics-volume-1/pages/12-2-examples-of-static-equilibrium">OpenStax · Drehmoment</a></p>
+      <p>Der Drehpunkt liegt 3 cm über der Antriebsachse. Der Hebel startet bei 180°. Sobald der gerade Seilabschnitt seine größte Länge erreicht, endet der Antrieb und das Auto rollt aus. Der ideale Antriebsweg berücksichtigt diesen Seilweg und die Übersetzung. Die gemessene Fahrstrecke berücksichtigt auch Schlupf und Ausrollen.</p>
+      <p>Für harte Kunststoffräder auf trockenen, glatten Fliesen setzt das Modell einen Haftreibungskoeffizienten von 0,25 und einen Gleitreibungskoeffizienten von 0,18 an. Das sind Beispielwerte. Die tatsächliche Reibung hängt vom Kunststoff und von der Oberfläche der Fliesen ab.</p>
+      <p>Das Modell verwendet eine Fahrzeugmasse von 240 g, eine feste Last auf der Antriebsachse und einen konstanten Rollwiderstand von 0,025 N. Sobald die für das Rollen nötige Kraft die Haftgrenze übersteigt, kann sich das Antriebsrad schneller drehen, als sich das Fahrzeug vorwärtsbewegt.</p>
+    </details>
+  </section>
+</main>
+<footer>Physik Klasse 9 · Kräfte und Bewegung · <a href="../../../impressum.html">Impressum</a></footer>
+</body>
+</html>

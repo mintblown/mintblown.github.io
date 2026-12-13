@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boolesche Ausdrücke verknüpfen · IF EF</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="grundlagen.css">
+  <script defer src="grundlagen.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="../index.html">✳ IF EF · Informatik</a><a href="../index.html">Zur Kursübersicht</a></header>
+<main>
+<section class="hero">
+  <p class="eyebrow">Java · Grundlagen</p>
+  <h1>Boolesche Ausdrücke verknüpfen</h1>
+  <p>Übersetzen Sie Regeln in Java und überprüfen Sie jede Eingabekombination mit einer Wahrheitstabelle.</p>
+</section>
+<nav aria-label="Java-Lernseiten"><a href="logik.html" aria-current="page">Boolesche Ausdrücke</a> <a href="fallunterscheidungen.html">Fallunterscheidungen</a> <a href="schleifen.html">Schleifen</a></nav>
+
+<section class="panel">
+  <h2>1. Die Regel in einzelne Aussagen zerlegen</h2>
+  <p>Ein Roboter darf fahren, wenn er eingeschaltet ist und der Weg frei ist oder der Testmodus aktiv ist. Klären Sie zuerst, ob der Testmodus auch bei ausgeschaltetem Roboter gelten soll.</p>
+  <ul>
+    <li><code>a</code> steht für „eingeschaltet“.</li>
+    <li><code>b</code> steht für „Weg frei“.</li>
+    <li><code>c</code> steht für „Testmodus aktiv“.</li>
+  </ul>
+  <p>Jede Variable ist vom Typ <code>boolean</code> und hat den Wert <code>true</code> oder <code>false</code>.</p>
+</section>
+<section class="panel">
+  <h2>2. Operatoren und Klammern setzen</h2>
+  <p><code>&amp;&amp;</code> bedeutet UND, <code>||</code> bedeutet einschließendes ODER und <code>!</code> bedeutet NICHT. Java wertet <code>!</code> vor <code>&amp;&amp;</code> und <code>&amp;&amp;</code> vor <code>||</code> aus. Mit Klammern machen Sie die gewünschte Gruppierung sichtbar.</p>
+  <p><code>(a &amp;&amp; b) || c</code> erlaubt die Fahrt bei aktivem Testmodus. <code>a &amp;&amp; (b || c)</code> verlangt auch im Testmodus, dass der Roboter eingeschaltet ist. Mit <code>a &amp;&amp; b &amp;&amp; !c</code> ist eine Fahrt nur außerhalb des Testmodus erlaubt.</p>
+  <details><summary>Eine Zeile gemeinsam rechnen</summary>
+    <p>Setzen Sie für <code>a</code> und <code>b</code> jeweils <code>false</code> und für <code>c</code> den Wert <code>true</code> ein. Bei der ersten Formel ergibt die Klammer <code>false</code>. Danach liefert <code>false || true</code> das Ergebnis <code>true</code>. Bei der zweiten Formel ergibt die Klammer <code>true</code>. Danach liefert <code>false &amp;&amp; true</code> das Ergebnis <code>false</code>.</p>
+  </details>
+</section>
+<section class="panel">
+  <h2>3. Eine Wahrheitstabelle ausfüllen</h2>
+  <p>Drei Eingänge ergeben acht Zeilen. Setzen Sie pro Zeile die Eingabewerte ein, berechnen Sie Klammern und Negationen und wählen Sie den Ausgang. Prüfen Sie danach die Tabelle.</p>
+  <p><label for="expression">Java-Ausdruck</label>
+    <select id="expression">
+      <option value="either">(a &amp;&amp; b) || c</option>
+      <option value="enabled">a &amp;&amp; (b || c)</option>
+      <option value="normal">a &amp;&amp; b &amp;&amp; !c</option>
+    </select>
+  </p>
+  <form id="truth-check">
+    <div class="table-wrap">
+      <table>
+        <caption>Alle Kombinationen für a, b und c</caption>
+        <thead><tr><th scope="col">Zeile</th><th scope="col">a</th><th scope="col">b</th><th scope="col">c</th><th scope="col">Ergebnis</th></tr></thead>
+        <tbody id="truth-rows"></tbody>
+      </table>
+    </div>
+    <button>Ergebnisse prüfen</button>
+    <p class="status" role="status"></p>
+  </form>
+</section>
+<section class="panel">
+  <h2>4. Eine eigene Regel in Java prüfen</h2>
+  <p>Formulieren Sie eine eigene Fahrregel mit drei Aussagen. Schreiben Sie die Wahrheitstabelle aus der Regel heraus und setzen Sie danach den Java-Ausdruck um. Weisen Sie das Ergebnis einer Variablen zu, etwa <code>boolean darfFahren = a &amp;&amp; (b || c);</code>. Testen Sie in der IDE alle acht Kombinationen und vergleichen Sie die Ausgabe mit Ihrer Tabelle.</p>
+</section>
+</main>
+<footer>Informatik · Einführungsphase NRW · <a href="../../impressum.html">Impressum</a></footer>
+</body>
+</html>

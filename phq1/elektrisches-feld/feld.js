@@ -55,30 +55,43 @@ function pointCharge(ctx, { cx, cy, q }) {
 }
 
 function traceField(ctx, charges, width, height) {
-  const start = charges[0];
+  const [start, opposite] = charges;
   const direction = start.q;
   for (let i = 0; i < 12; i++) {
     const angle = i * Math.PI / 6;
     let x = start.cx + 16 * Math.cos(angle);
     let y = start.cy + 16 * Math.sin(angle);
     let arrow;
-    ctx.beginPath();
-    ctx.moveTo(x, y);
+    let leavesView = false;
+    const points = [[x, y]];
     for (let step = 0; step < 380; step++) {
       const [ex, ey] = fieldAt(x, y, charges);
       const magnitude = Math.hypot(ex, ey);
       if (magnitude < 1e-12) break;
       x += direction * 2 * ex / magnitude;
       y += direction * 2 * ey / magnitude;
-      ctx.lineTo(x, y);
+      points.push([x, y]);
       if (step === 20) arrow = [x, y, Math.atan2(ey, ex)];
-      if (x < 0 || x > width || y < 0 || y > height ||
-          charges.some(({ cx, cy }) => Math.hypot(x - cx, y - cy) < 14)) break;
+      leavesView = x < 0 || x > width || y < 0 || y > height;
+      if (leavesView || charges.some(({ cx, cy }) => Math.hypot(x - cx, y - cy) < 14)) break;
     }
-    ctx.stroke();
+    strokeFieldLine(ctx, points);
     if (arrow) arrowhead(ctx, ...arrow);
+    if (opposite && leavesView) {
+      // The equal, opposite charges mirror the off-screen continuation.
+      const reflectX = x => start.cx + opposite.cx - x;
+      strokeFieldLine(ctx, points.map(([x, y]) => [reflectX(x), y]));
+      if (arrow) arrowhead(ctx, reflectX(arrow[0]), arrow[1], -arrow[2]);
+    }
   }
   for (const charge of charges) pointCharge(ctx, charge);
+}
+
+function strokeFieldLine(ctx, [[x, y], ...points]) {
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  for (const [px, py] of points) ctx.lineTo(px, py);
+  ctx.stroke();
 }
 
 function drawField(type) {

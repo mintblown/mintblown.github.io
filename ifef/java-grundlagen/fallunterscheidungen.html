@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fallunterscheidungen in Java · IF EF</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="grundlagen.css">
+  <script defer src="grundlagen.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="../index.html">✳ IF EF · Informatik</a><a href="../index.html">Zur Kursübersicht</a></header>
+<main>
+<section class="hero">
+  <p class="eyebrow">Java · Grundlagen</p>
+  <h1>Fallunterscheidungen in Java</h1>
+  <p>Planen Sie Bedingungen, ordnen Sie die Zweige und testen Sie die Grenzfälle.</p>
+</section>
+<nav aria-label="Java-Lernseiten"><a href="logik.html">Boolesche Ausdrücke</a> <a href="fallunterscheidungen.html" aria-current="page">Fallunterscheidungen</a> <a href="schleifen.html">Schleifen</a></nav>
+
+<section class="panel">
+  <h2>1. Fälle mit Beispielen festlegen</h2>
+  <p>Ein Roboter reagiert auf einen Abstand in Zentimetern. Unter 10 cm stoppt er, ab 10 cm und unter 25 cm fährt er langsam. Ab 25 cm fährt er normal.</p>
+  <p>Notieren Sie vor dem Programmieren das erwartete Ergebnis für 9, 10, 24 und 25 cm. Gerade an den Grenzen entscheidet das Vergleichszeichen über den Zweig.</p>
+</section>
+<section class="panel">
+  <h2>2. Bedingungen übersetzen und ordnen</h2>
+  <p>Mit <code>if</code> prüfen Sie die erste Bedingung, mit <code>else if</code> eine weitere und mit <code>else</code> behandeln Sie alle übrigen Eingaben. Sobald ein Zweig ausgeführt wird, ist die Kette beendet.</p>
+  <pre><code>int abstand = 10;
+if (abstand &lt; 10) {
+    System.out.println("Stopp");
+} else if (abstand &lt; 25) {
+    System.out.println("Langsam");
+} else {
+    System.out.println("Normal");
+}</code></pre>
+  <details><summary>Warum steht im zweiten Zweig nur eine Obergrenze?</summary>
+    <p>Die zweite Prüfung findet erst statt, wenn <code>abstand &lt; 10</code> falsch war. Damit ist bereits klar, dass der Abstand mindestens 10 cm beträgt.</p>
+  </details>
+  <p>Für genau zwei Fälle reicht <code>if</code> mit <code>else</code>. Ist eine Aktion nur bei erfüllter Bedingung nötig, reicht ein einzelnes <code>if</code>. Mit zwei eigenständigen <code>if</code>-Anweisungen können beide Blöcke ausgeführt werden.</p>
+</section>
+<section class="panel">
+  <h2>3. Den ausgeführten Zweig vorhersagen</h2>
+  <p>Wählen Sie einen Abstand und sagen Sie die Ausgabe voraus. Die Rückmeldung zeigt auch, welche Bedingungen geprüft wurden.</p>
+  <form id="branch-check">
+    <div class="controls">
+      <label for="distance">Abstand / cm</label>
+      <input id="distance" type="number" min="0" max="1000" step="1" value="10" required>
+      <label for="branch">Meine Vorhersage</label>
+      <select id="branch" required>
+        <option value="">Bitte wählen</option><option>Stopp</option><option>Langsam</option><option>Normal</option>
+      </select>
+      <button>Vorhersage prüfen</button>
+    </div>
+    <p class="status" role="status"></p>
+  </form>
+</section>
+<section class="panel">
+  <h2>4. Eine eigene Fallunterscheidung implementieren</h2>
+  <p>Schreiben Sie in der IDE eine Fallunterscheidung für einen Drehwinkel. Bei einem negativen Winkel soll „rechts“, bei einem positiven „links“ und bei 0 „keine Drehung“ ausgegeben werden. Testen Sie mit <code>-90</code>, <code>0</code> und <code>45</code>.</p>
+  <details><summary>Tipp für die Übertragung</summary><p>Prüfen Sie zuerst <code>winkel &lt; 0</code> und danach <code>winkel &gt; 0</code>. Welcher Fall bleibt für <code>else</code> übrig?</p></details>
+</section>
+</main>
+<footer>Informatik · Einführungsphase NRW · <a href="../../impressum.html">Impressum</a></footer>
+</body>
+</html>

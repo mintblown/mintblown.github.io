@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Erde, Mond und Sonnenlicht · Physik 8</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="szene.css">
+  <script defer src="astronomy.browser.min.js"></script>
+  <script defer src="ephemeriden.js"></script>
+  <script defer src="szene.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="../index.html">Physik · Klasse 8</a><a href="../index.html">Zur Kursübersicht</a></header>
+<main>
+  <section class="intro">
+    <p class="eyebrow">3D-Experiment</p>
+    <h1>Erde, Mond und Sonnenlicht</h1>
+    <p>Der Mond umkreist die Erde. Beobachte, wie Sonnenlicht auf beide Himmelskörper fällt und sich die Mondphase aus Sicht der Erde verändert.</p>
+  </section>
+  <section class="viewer" aria-label="Steuerbare WebGL-Szene">
+    <div class="viewport">
+      <canvas id="scene" tabindex="0" role="img" aria-label="Erde und Mond in der Umlaufbahn. Mit den Pfeiltasten lässt sich der Blick drehen." aria-describedby="hint"></canvas>
+      <p class="scene-note" id="scene-note">WebGL-Szene wird geladen …</p>
+    </div>
+    <div class="controls">
+      <button id="play" type="button">Umlauf starten</button>
+      <button id="overview" type="button">Blick von oben</button>
+      <button id="earth-view" type="button">Blick von der Erde</button>
+      <button id="sun-view" type="button">Sonne ins Bild</button>
+      <button id="reset" type="button">Jetzt</button>
+      <label class="orbit-option"><input id="show-orbit" type="checkbox" checked> Umlaufbahn anzeigen</label>
+    </div>
+    <div class="sliders">
+      <label for="time">Datum und Uhrzeit (UTC)<input id="time" type="datetime-local" min="1900-01-01T00:00" max="2100-12-31T23:59" required></label>
+      <label for="rate">Zeit pro Animationssekunde<select id="rate"><option value="60">1 Minute</option><option value="900">15 Minuten</option><option value="21600" selected>6 Stunden</option><option value="86400">1 Tag</option></select></label>
+      <label for="zoom">Zoom<input id="zoom" type="range" min="0.8" max="2.4" value="1" step="0.05"></label>
+    </div>
+    <div class="controls">
+      <button id="solar-example" type="button">Sonnenfinsternis · 8. April 2024</button>
+      <button id="lunar-example" type="button">Mondfinsternis · 8. November 2022</button>
+      <label class="orbit-option"><input id="true-scale" type="checkbox"> Maßstabgetreuer Abstand</label>
+    </div>
+    <p id="hint">Ziehe mit Maus oder Finger über die Szene oder nutze die Pfeiltasten, um die Ansicht zu drehen.</p>
+  </section>
+  <section class="observe" aria-labelledby="observe-title">
+    <h2 id="observe-title">Beobachte den Mond</h2>
+    <dl class="observations">
+      <div><dt>Mondphase · sonnenzugewandter Anteil aus Erdsicht</dt><dd id="lit"></dd></div>
+      <div><dt>Abstand zwischen Erde und Mond</dt><dd id="moon-distance"></dd></div>
+      <div><dt>Finsternis im Modell</dt><dd id="eclipse"></dd></div>
+    </dl>
+    <ol>
+      <li>Wähle „Blick von oben“ und starte den Umlauf. In welche Richtung zeigen die hellen Seiten von Erde und Mond?</li>
+      <li>Vergleiche die beiden Finsternis-Beispiele. Bei welcher Finsternis fällt der Schatten auf die Erde und bei welcher auf den Mond?</li>
+      <li>Wähle bei der Sonnenfinsternis „Blick von der Erde“. Die Kamera zeigt die Sonne aus dem Schattengebiet. Ändere die Uhrzeit und beobachte, wie viel von der Sonnenscheibe der Mond verdeckt. Das Modell folgt dabei dem Schatten und zeigt keinen festen Beobachtungsort.</li>
+    </ol>
+    <details>
+      <summary>Was zeigt das Modell?</summary>
+      <p>Die Positionen von Sonne und Mond, die Erdrotation und die Ausrichtung der Mondkarte werden für die gewählte UTC-Zeit berechnet. Die Sonne erscheint am Himmel mit ihrer scheinbaren Größe von der Erde aus gesehen. Mit „Sonne ins Bild“ blickst du von der Nachtseite der Erde aus in ihre Richtung. Für Kern- und Halbschatten verwendet das Modell die tatsächliche Sonnengröße und Entfernung.</p>
+      <p>Die Übersichtsansicht verkürzt den Mondabstand. Aktiviere den maßstabgetreuen Abstand, um das Größenverhältnis zur Entfernung zu sehen. Für die Schatten nutzt das Modell in beiden Ansichten die tatsächlichen Abstände. Die Bahnlinie zeigt einen Orientierungskreis in der momentanen Bahnebene. Eine rötliche Färbung des verfinsterten Mondes deutet den Einfluss der Erdatmosphäre an.</p>
+      <p>Die Darstellung verstärkt den Helligkeitsunterschied im Halbschatten, damit er leichter zu erkennen ist.</p>
+    </details>
+  </section>
+  <section class="observe credits" aria-labelledby="credits-title">
+    <h2 id="credits-title">Credits und Quellen</h2>
+    <ul>
+      <li><strong>Erdtextur</strong> · NASA Scientific Visualization Studio, Eric Sokolowsky; Blue-Marble-Daten von Reto Stöckli (NASA/GSFC). <a href="https://science.nasa.gov/svs/blue-marble-a-seamless-image-mosaic-of-the-earth-wms/">NASA Blue Marble</a></li>
+      <li><strong>Mondtextur</strong> · NASA Scientific Visualization Studio, Ernie Wright und Noah Petro; Bilddaten von LRO/LROC. <a href="https://svs.gsfc.nasa.gov/4720/">NASA CGI Moon Kit</a></li>
+      <li><strong>Ephemeriden</strong> · Don Cross, Astronomy Engine 2.1.19. <a href="https://github.com/cosinekitty/astronomy/blob/v2.1.19/LICENSE">MIT-Lizenz</a></li>
+      <li><strong>Finsternisbeispiele</strong> · <a href="https://eclipse.gsfc.nasa.gov/SEsearch/SEdata.php?Ecl=20240408">NASA · Sonnenfinsternis 2024</a> und <a href="https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html">NASA · Mondfinsterniskatalog</a></li>
+    </ul>
+  </section>
+</main>
+<footer>Physik · Klasse 8 · <a href="../../impressum.html">Impressum</a></footer>
+</body>
+</html>

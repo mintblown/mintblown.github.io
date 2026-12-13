@@ -1,0 +1,50 @@
+.auto-main { max-width: 1080px; }
+.auto-main .hero { margin-bottom: 24px; }
+.auto-panel {
+  background: white;
+  border: 1px solid #dce5e5;
+  border-radius: 20px;
+  padding: clamp(14px, 3vw, 26px);
+  margin: 16px 0;
+}
+.auto-panel h2 { margin: 0 0 14px; }
+.parameter, .measurements {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+}
+.parameter label, .measurements > div {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #eef5f3;
+}
+.parameter label { display: flex; flex-direction: column; gap: 6px; }
+.parameter output, .measurements dd { font-weight: bold; font-variant-numeric: tabular-nums; }
+.parameter input { width: 100%; margin: 0; accent-color: #126b64; }
+.auto-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.auto-controls button {
+  font: inherit;
+  font-weight: bold;
+  color: #174e4a;
+  background: #e4f0ed;
+  border: 1px solid #a6c4be;
+  padding: 9px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.auto-controls button:first-child { color: white; background: #126b64; }
+.auto-controls button:focus-visible, .parameter input:focus-visible, summary:focus-visible {
+  outline: 3px solid #bb632d;
+  outline-offset: 3px;
+}
+#phase { font-weight: bold; padding-inline: 5px; }
+.slow-control { display: inline-flex; align-items: center; gap: 6px; padding: 5px; }
+.slow-control input { accent-color: #126b64; }
+.auto-panel figure { margin: 0; }
+.auto-panel canvas { display: block; width: 100%; height: auto; border: 1px solid #c9ddda; border-radius: 10px; }
+.auto-panel figcaption { margin-top: 8px; }
+.measurements { margin: 14px 0 0; }
+.measurements dd { margin: 4px 0 0; }
+.auto-panel li { margin-block: 8px; }
+.auto-panel details { padding: 12px; background: #f0f5f4; border-radius: 10px; }
+.auto-panel summary { cursor: pointer; font-weight: bold; }
