@@ -1,0 +1,35 @@
+h1 { font-size:clamp(1.7rem,4vw,2.7rem); margin:0 }
+p { line-height:1.55 }
+.bench { display:grid; grid-template-columns:196px minmax(0,1fr); gap:16px }
+aside, section, details { background:white; border:1px solid var(--line); border-radius:20px; padding:14px }
+h2 { font-size:1.1rem; margin:4px 0 12px }
+#parts { display:grid; gap:5px }
+button { font:600 .91rem Arial,sans-serif; color:inherit; background:#fffaf3; border:1px solid var(--line); border-radius:10px; padding:10px; cursor:pointer }
+button:disabled { opacity:.45; cursor:default }
+button:enabled:hover, button[aria-pressed=true] { border-color:var(--accent); background:#ffe5cf }
+#parts button { display:flex; align-items:center; gap:7px; padding:2px; touch-action:none; cursor:grab }
+#parts svg { width:48px; height:37px; flex:none; pointer-events:none }
+.tools,.bar,.scale { display:flex; align-items:center; gap:6px; flex-wrap:wrap }
+#example { margin-left:auto }
+#board { display:block; width:100%; margin:10px 0; background:#fafafa; border-radius:14px; touch-action:none; user-select:none }
+.cell { fill:white; stroke:#dbe2e4; cursor:pointer }
+.cell:hover,.cell:focus-visible,.cell.target { fill:#ffeedb; stroke:#c56639; outline:none }
+.cell.selected { fill:#ffe4c5; stroke:#b55440; stroke-width:2 }
+.symbol { pointer-events:none }
+.ghost { position:fixed; width:72px; height:72px; pointer-events:none; background:#fff9; border-radius:50%; transform:translate(-50%,-50%) }
+.bar { justify-content:space-between; padding:5px; font-size:.94rem }
+.scale span { width:115px; height:10px; border-radius:8px; background:linear-gradient(90deg,#df3535,#9245ae,#235be0) }
+#help { min-height:3em }
+summary { font-weight:bold; cursor:pointer }
+@media(max-width:850px) {
+  .bench { grid-template-columns:1fr; gap:8px }
+  #parts { grid-template-columns:repeat(5,minmax(0,1fr)) }
+  #parts button { flex-direction:column; font-size:clamp(9px,2.3vw,13px); gap:0 }
+  #parts svg { height:32px; width:34px }
+  aside,section { padding:7px }
+  h2 { display:none }
+  .tools button { padding:8px 6px; font-size:.8rem }
+  #example { margin-left:0 }
+}
+.files { margin-top:10px; padding-top:12px; border-top:1px solid var(--line) }
+#fileStatus { font-size:.9rem; overflow-wrap:anywhere }

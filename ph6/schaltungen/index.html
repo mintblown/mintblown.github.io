@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schaltungen im Quadratraster · Physik 6</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="brand-mark">ϟ</span> Physik Klasse 6</a>
+  <a class="all-projects" href="../index.html">Zur Übersicht</a>
+</header>
+<main class="home-main">
+  <h1>Schaltungen im Quadratraster</h1>
+  <p>Ziehe ein Bauteil ins Raster oder wähle es aus und tippe auf ein Feld. Die Simulation läuft von selbst.</p>
+  <p id="simpleHint"><strong>Einfacher Stromkreis</strong> · Tippe auf den Schalter. Was passiert mit der Lampe?</p>
+  <p id="ampelHint" hidden><strong>Die Ampel</strong> · Tippe auf die beiden Umschalter. Welche Schalterstellungen ergeben Rot, Rot-Gelb, Grün und Gelb?</p>
+  <div class="bench">
+    <aside><h2>Bauteile</h2><div id="parts"></div></aside>
+    <section aria-label="Schaltung">
+      <div class="tools">
+        <button id="rotate">↻ Drehen</button>
+        <button id="toggle">Schalten</button>
+        <button id="remove">Entfernen</button>
+        <button id="undo">↶ Zurück</button>
+        <button id="example">Ampel laden</button>
+        <button id="clear">Leeren</button>
+      </div>
+      <svg id="board" viewBox="0 0 816 512" aria-label="Schaltungsraster"></svg>
+      <div class="bar">
+        <strong id="status" role="status"></strong>
+        <div class="scale" aria-label="Spannung gegenüber dem Minuspol">+ 4,5 V <span></span> 0 V −</div>
+      </div>
+      <div class="tools files">
+        <button id="exportPlan">Als JSON speichern</button>
+        <button id="importPlan">JSON laden</button>
+        <input id="planFile" type="file" accept=".json,application/json" hidden>
+        <span id="fileStatus" role="status"></span>
+      </div>
+    </section>
+  </div>
+  <p id="help"></p>
+  <details open>
+    <summary>Was zeigen die Farben?</summary>
+    <p>Rot steht für den Pluspol, Blau für den Minuspol. Die Farbe zeigt die Spannung gegenüber dem Minuspol. Alle Leiter, die direkt miteinander verbunden sind, haben im Modell dasselbe elektrische Potential. Sie haben deshalb dieselbe Farbe.</p>
+    <p>Schau auf die beiden Anschlüsse einer Lampe. Haben sie dasselbe Potential, liegen an der Lampe 0 V an. Sie bleibt dunkel. Das passiert zum Beispiel, wenn ein Leiter die Lampe überbrückt.</p>
+    <p>Die Farben zeigen das Potential im geschlossenen Stromkreis. Auch in einem farbigen Leiter kann der Strom null sein. Grau bedeutet, dass hier kein Potential angezeigt wird. Bei einem Kurzschluss stoppt die Simulation.</p>
+  </details>
+</main>
+<footer><a href="../../impressum.html">Impressum</a></footer>
+<script src="simulation.js"></script>
+<script src="editor.js"></script>
+<script src="files.js"></script>
+</body>
+</html>
