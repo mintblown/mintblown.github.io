@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Primzahlen prüfen · IF EF</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .trace { display:grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items:start; gap:16px }
+    pre { position:relative; margin:0; background:#18333e; color:white; padding:14px 0; border-radius:14px; font-size:clamp(12px,1.25vw,14px); line-height:1.55; overflow:auto }
+    .line { display:block; padding:0 10px }
+    .active { background:#394e56; box-shadow:inset 3px 0 #ffcd72 }
+    .part.active { background:#49535b; box-shadow:0 2px #ffcd72 }
+    #java button { font:inherit; background:none; padding:0; border:0; border-radius:2px; vertical-align:baseline }
+    #java button:is(:hover,:focus-visible) { background:#0b212a; text-decoration:underline; text-underline-offset:3px; outline:1px solid currentColor }
+    .keyword { color:#ffb5d8 }
+    .type { color:#83f0d7 }
+    .method { color:#ffda8b }
+    .variable { color:#a9deff }
+    .number { color:#ffc3a0 }
+    .operator { color:#e4c4ff }
+    #hint { position:fixed; z-index:5; width:min(300px, calc(100vw - 24px)); padding:12px 16px;
+      color:#18333e; background:#fff9e9; border:1px solid #deb96d; border-radius:10px;
+      box-shadow:0 5px 20px #10253030; line-height:1.45; font-size:.95rem }
+    .comment { color:#b6cacb }
+    .string { color:#bdeca9 }
+    .line { min-height:1.55em; white-space:pre-wrap; overflow-wrap:anywhere }
+    #java button { white-space:inherit; max-width:100%; text-align:left }
+    .table-wrap { max-height:330px; overflow:auto }
+    table { font-size:.9rem; margin:0; font-variant-numeric:tabular-nums }
+    td, th { padding:5px }
+    th { position:sticky; top:0; background:#eff7f5 }
+    tbody tr:last-child { background:#fff1cf }
+    #info { white-space:pre-line; min-height:5em; margin:6px 0 }
+    .controls { gap:6px; margin:12px 0 }
+    button, select { padding:8px 10px }
+    @media(max-width:850px) {
+      .trace { grid-template-columns:100% }
+      pre { font-size:clamp(11px,2.4vw,14px); max-height:40vh }
+      .line { padding-left:6px }
+    }
+  </style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="../index.html">✳ IF EF · Informatik</a></header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">Java · while-Schleife</p>
+    <h1>Ist die Zahl eine Primzahl?</h1>
+    <p>Eine Primzahl hat genau zwei positive Teiler. Welche Zahlen prüft das Programm, bevor es sich entscheidet?</p>
+  </section>
+  <section class="panel">
+    <h2>Primzahltest Schritt für Schritt</h2>
+    <p>Zeige auf farbige Codeteile oder tippe sie an. Mit „Weiter“ führst du einen Schritt aus. Die gelbe Tabellenzeile zeigt die Werte danach. Ein Strich bedeutet, dass die Variable noch keinen Wert hat.</p>
+    <div id="hint" role="tooltip" hidden></div>
+    <div class="trace">
+      <pre><code id="java">public class Main {
+    public static void main(String[] args) {
+        int n = 23;
+        boolean istPrimzahl = true;
+
+        // Fallunterscheidung: 0, 1 und negative Zahlen sind keine Primzahlen.
+        if (n &lt; 2) {
+            istPrimzahl = false;
+        }
+
+        // Schleife: alle möglichen Teiler von 2 bis Wurzel(n) prüfen.
+        int teiler = 2;
+        while (teiler * teiler &lt;= n) {
+            if (n % teiler == 0) {
+                istPrimzahl = false;
+            }
+            teiler++;
+        }
+
+        if (istPrimzahl) {
+            System.out.println(n + " ist eine Primzahl.");
+        } else {
+            System.out.println(n + " ist keine Primzahl.");
+        }
+    }
+}</code></pre>
+      <div>
+        <label>Startwert für n <select id="start"><option>23</option><option>24</option><option>25</option><option>2</option><option>1</option><option>0</option><option>-3</option></select></label>
+        <div class="controls">
+          <button class="secondary" id="reset">Zum Start</button>
+          <button class="secondary" id="back">Zurück</button>
+          <button id="next">Weiter →</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true"><strong id="step"></strong><p id="info"></p></div>
+        <h3>Variablenprotokoll</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Schritt</th><th>n</th><th>istPrimzahl</th><th>teiler</th></tr></thead>
+            <tbody id="log"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+  <details>
+    <summary>Warum reicht die Prüfung bis zur Quadratwurzel?</summary>
+    <p>Teiler treten paarweise auf. Zum Beispiel gilt 24 = 4 · 6. Wären beide Faktoren größer als √24, wäre ihr Produkt größer als 24. Es genügt also, den kleineren Faktor zu finden.</p>
+    <p>Teste 25. Bei 5 · 5 sind beide Faktoren gleich. Deshalb muss die Schleife auch bei Gleichheit noch laufen.</p>
+  </details>
+</main>
+<footer><a href="../../impressum.html">Impressum</a></footer>
+<script src="primzahl.js"></script>
+</body>
+</html>
