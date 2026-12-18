@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 500" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0a2141"/><stop offset=".48" stop-color="#226080"/><stop offset="1" stop-color="#8dced4"/></linearGradient>
+ <linearGradient id="snow" x2=".2" y2="1"><stop stop-color="#f9fcff"/><stop offset="1" stop-color="#a8d7e6"/></linearGradient>
+ <linearGradient id="light" x2="0" y2="1"><stop stop-color="#62ffd6" stop-opacity="0"/><stop offset="1" stop-color="#76ffcd" stop-opacity=".68"/></linearGradient>
+ <pattern id="stars" width="147" height="96" patternUnits="userSpaceOnUse" fill="white">
+ <circle cx="7" cy="24" r="1.6"/><circle cx="70" cy="36" r="1"/><circle cx="130" cy="12" r="1.3"/><circle cx="42" cy="83" r="1.3"/><circle cx="95" cy="68" r="2"/><path d="M37 9l2 6 5 1-5 1-2 6-1-6-6-1 6-1z"/>
+ </pattern>
+ <g id="fir">
+ <path fill="#154358" d="M-3 0v-12h-20l12-22h-7l12-23h-6L0-85l12 28H6l12 23h-7l12 22H3V0Z"/>
+ <path fill="#eaffff" d="M0-85l11 25-11-6-11 6zm-5 29 5 4 5-4 11 19-16-7-16 7zm-5 24 10 5 10-5 10 16-20-6-20 6z"/>
+ </g>
+ <g id="grove"><use xlink:href="#fir" transform="translate(-28 -6) scale(.7)"/><use xlink:href="#fir"/><use xlink:href="#fir" transform="translate(22 5) scale(.56)"/></g>
+ <g id="house" stroke="#193650" stroke-width="3" stroke-linejoin="round">
+ <path fill="#bf3c40" d="M-34 0v-44L0-74l34 30V0Z"/><path fill="#913744" d="M15-54v-20h10v33"/>
+ <path fill="white" d="M-44-44 0-84l44 40-6 7L0-68l-38 31Z"/>
+ <path fill="#ffdd85" d="M-24-32h14v16h-14zm34 0h14v16H10zM-6 0v-23H6V0Z"/>
+ <circle cy="-46" r="6" fill="#ffda77"/>
+ </g>
+ <g id="village">
+ <ellipse rx="87" ry="12" fill="#a2c6db"/>
+ <use xlink:href="#grove" transform="translate(-50 -3) scale(.8)"/>
+ <use xlink:href="#house" transform="translate(42 -8) scale(.73)"/>
+ <use xlink:href="#house" transform="translate(-11)"/>
+ <use xlink:href="#fir" transform="translate(41 6) scale(.5)"/>
+ </g>
+ <g id="windows" fill="#ffe38d"><path d="M0 0h8v13H0zm18 0h8v13h-8zm18 0h8v13h-8zm18 0h8v13h-8z"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H1000V500H0z"/>
+<path fill="url(#light)" d="M0 0H800Q440 5 362 64T0 114Z"/>
+<path fill="url(#light)" d="M100 0H950Q700 12 540 74T100 105Z"/>
+<path fill="url(#stars)" d="M0 0H1000V268H0z"/>
+<circle cx="665" cy="66" r="50" fill="#ffe599" opacity=".14"/><circle cx="665" cy="66" r="35" fill="#fff3cd"/>
+<path fill="#81abc6" d="M0 109 79 48l69 47 67-56 104 82 48-67 130 79 44-50 103 91 91-75 78 66 127-98 60 41v226H0Z"/>
+<path fill="white" d="m148 95 67-56 66 52-47-21-9 13-16-20-24 23 3-11zm349 38 44-50 64 57-59-33-4 11-9-10zM884 110l56-43 60 41-53-18-9 9-12-10z"/>
+<path fill="#527e9b" d="M0 126Q145 55 345 136T727 152T1000 142V450H0Z"/>
+<path fill="url(#snow)" d="M0 164Q120 97 296 137T540 224Q594 136 1000 200V500H0Z"/>
+<path fill="#8bbcd2" d="M0 232Q106 179 221 248T515 293Q339 398 0 308Z"/>
+<path fill="url(#snow)" d="M0 284Q254 219 479 287T1000 240V500H0Z"/>
+<path fill="#edfaff" d="M0 370Q163 306 278 376T656 379T1000 334V500H0Z"/>
+<path fill="#c6e6f4" d="M0 457Q142 397 322 449T672 430T1000 413V500H0Z"/>
+<use xlink:href="#village" x="125" y="146"/>
+<use xlink:href="#village" x="380" y="153"/>
+<use xlink:href="#village" x="129" y="387"/>
+<use xlink:href="#grove" x="25" y="270"/><use xlink:href="#grove" x="248" y="183"/>
+<use xlink:href="#grove" x="493" y="220"/><use xlink:href="#grove" x="646" y="215"/>
+<use xlink:href="#grove" x="467" y="409"/><use xlink:href="#grove" x="988" y="355"/>
+<use xlink:href="#grove" transform="translate(17 508) scale(1.4)"/><use xlink:href="#grove" transform="translate(292 507) scale(1.2)"/><use xlink:href="#grove" transform="translate(665 510) scale(1.55)"/><use xlink:href="#grove" transform="translate(947 515) scale(1.1)"/>
+<!-- Nordpol -->
+<g transform="translate(291 304)">
+<ellipse rx="55" ry="9" fill="#93b9ce"/><path stroke="#b42539" stroke-width="11" d="M0 0v-98"/><path stroke="#fff" stroke-dasharray="10 10" stroke-width="11" d="M0 0v-98"/>
+<circle cy="-101" r="10" fill="#f3bf52" stroke="#624739" stroke-width="2"/>
+<path fill="#bc253c" d="M5-90h52l-12 11 12 11H5Z"/></g>
+<!-- Dortmunder U -->
+<g transform="translate(755 331)">
+<path fill="#4a4560" d="M-42 0v-111h17v-39h68V0Z"/><path fill="#92545b" d="M-42 0v-111h80V0Z"/>
+<path fill="#263951" d="M-25-150H43v39h-68z"/><path stroke="#ffd053" stroke-width="13" fill="none" d="M-11-201v28a20 20 0 0 0 40 0v-28"/>
+<path stroke="#fff" stroke-width="6" d="M-28-150h74M-46-111h88"/>
+<use xlink:href="#windows" x="-33" y="-89"/><use xlink:href="#windows" x="-33" y="-61"/><use xlink:href="#windows" x="-33" y="-33"/>
+<path fill="#ffc475" d="M-18-142h53v20h-53z"/>
+</g>
+<g transform="translate(886 337)">
+<path fill="#71504a" d="M-10 0v-40h20V0Z"/>
+<path fill="#075843" stroke="#083b3d" stroke-width="4" d="M0-219 43-141H27l34 59H44l40 65H-84l40-65h-17l34-59h-16Z"/>
+<path fill="none" stroke="#ffdd69" stroke-width="5" stroke-dasharray="1 9" stroke-linecap="round" d="M-27-162q27 19 54 0M-37-122q32 29 74 0M-47-81q46 37 94 0M-69-41q68 38 138 0"/>
+<g fill="#e53944" stroke="#ffce96" stroke-width="2"><circle cx="-18" cy="-136" r="7"/><circle cx="12" cy="-97" r="8"/><circle cx="-27" cy="-54" r="8"/><circle cx="35" cy="-49" r="7"/></g>
+<path fill="#ffdf72" stroke="#fff5bf" stroke-width="3" d="M0-248 7-229 28-228 12-214 18-194 0-206-18-194-12-214-28-228-7-229Z"/>
+</g>
+</svg>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interaktives Stationenlernen zu Caesar, Passwortalphabet und Gartenzaun-Verschlüsselung.">
+  <title>Weihnachtsmission nach Dortmund · Lernlandkarte</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="ciphers.js" defer></script>
+  <script src="learn.js" defer></script>
+  <script src="mission.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a href="../../index.html">← Alle Projekte</a><a href="../../impressum.html">Impressum</a></header>
+  <main>
+    <header class="intro">
+      <p class="eyebrow">Stationenlernen · Verschlüsselung</p>
+      <h1>Weihnachtsmission <span>nach Dortmund</span></h1>
+      <p class="mission-intro">Der Weihnachtsmann wartet am großen Weihnachtsbaum beim Dortmunder U. Elf Finn soll ihn mit dem Schlitten abholen. Doch der Waschbär Knack lauert am Weg und will die geheime Nachricht lesen.</p>
+      <p><strong>Tipp</strong> · Übe zuerst in den drei Elfendörfern. Wenn du die Verfahren schon kennst, kannst du <a href="#mission">direkt zur Hauptmission</a> gehen.</p>
+    </header>
+    <section class="atlas" aria-labelledby="map-title">
+      <div class="map-header">
+        <h2 id="map-title">Vom Nordpol nach Dortmund</h2>
+        <strong id="progress"></strong>
+      </div>
+      <div class="map" id="map">
+        <svg class="route" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+          <path class="learning-route" id="path-caesar" d="M350 310 Q166 284 125 146"/>
+          <path class="learning-route" id="path-password" d="M350 310 Q434 235 380 153"/>
+          <path class="learning-route" id="path-fence" d="M350 310 Q235 389 129 387"/>
+          <path id="route" d="M350 310 C448 318 482 238 561 258 S659 396 816 349"/>
+        </svg>
+        <a class="place pole" href="#mission">Nordpol</a>
+        <span class="place city">Dortmund</span>
+        <a class="pin learning-pin learning-pin-caesar" href="learn-caesar.html">1 · Frosttal</a>
+        <a class="pin learning-pin learning-pin-password" href="learn-password.html">2 · Sternheim</a>
+        <a class="pin learning-pin learning-pin-fence" href="learn-fence.html">3 · Tannengrün</a>
+        <div class="figure figure-messenger" id="messenger" aria-hidden="true"></div>
+        <div class="spy-post" id="thief" aria-hidden="true" hidden><span>Knack</span></div>
+        <div class="figure santa" id="santa" aria-hidden="true"></div>
+      </div>
+      <nav class="map-legend learning-legend" aria-label="Elfendörfer">
+        <a href="learn-caesar.html"><b>1 · Frosttal</b> · Caesar-Scheibe</a>
+        <a href="learn-password.html"><b>2 · Sternheim</b> · Caesar mit Passwort</a>
+        <a href="learn-fence.html"><b>3 · Tannengrün</b> · Gartenzaun</a>
+      </nav>
+      <div class="journey-status">
+        <p id="journey-summary" role="status">Finn wartet mit dem Schlitten am Nordpol.</p>
+        <a href="#mission" id="return-to-mission">Zur Nachricht am Nordpol ↓</a>
+      </div>
+    </section>
+    <noscript><p>Aktiviere JavaScript für die Weihnachtsmission.</p></noscript>
+    <section id="mission" class="panel mission" aria-labelledby="mission-title">
+      <p class="eyebrow">Nordpol · Finns Auftrag</p>
+      <h2 id="mission-title">Verschlüssle die Nachricht für den Weihnachtsmann</h2>
+      <blockquote>Wir holen dich ab</blockquote>
+      <p>Verschlüssle die Nachricht zuerst mit <strong>Caesar mit Passwort (C3 STERN)</strong>. Verschlüssle das Ergebnis danach mit dem <strong>Gartenzaun (4 Zeilen)</strong>. Erst dann ist die Nachricht vollständig verschlüsselt. Sonst fängt Knack den Elfen ab.</p>
+      <p id="visit-note"></p>
+      <fieldset id="workshop">
+        <legend>Deine Werkzeuge</legend>
+        <details id="mission-wheel">
+          <summary>Caesar-Scheibe für C3 öffnen</summary>
+          <div class="wheel-demo mission-wheel" id="wheel-demo"></div>
+        </details>
+        <details id="password-workshop">
+          <summary>Tabelle für C3 STERN bauen</summary>
+          <p>Trage die untere Zeile deiner Tabelle hier ein. Schreib zuerst STERN. Hänge ab D alle Buchstaben an, die noch fehlen.</p>
+          <form id="password-form" autocomplete="off">
+            <label for="password-row">Untere Zeile deiner Tabelle</label>
+            <input id="password-row" spellcheck="false" autocapitalize="characters" aria-describedby="password-status">
+            <div id="password-preview"></div>
+            <button type="submit">Tabelle prüfen</button>
+          </form>
+          <p id="password-status" class="lesson-readout" role="status"></p>
+        </details>
+        <div class="key-list" id="method-buttons" aria-label="Verschlüsselung wählen">
+          <button type="button" data-add="caesar">Caesar · C3</button>
+          <button type="button" data-add="password">Caesar mit Passwort · C3 STERN</button>
+          <button type="button" data-add="fence">Gartenzaun · 4 Zeilen</button>
+        </div>
+        <p class="step-source">Klartext <strong class="cipher-text" id="mission-source"></strong></p>
+        <ol class="steps" id="steps"></ol>
+        <div class="actions">
+          <button type="button" class="primary" id="send" disabled>Finn losschicken</button>
+          <a href="#map-title" id="show-map">Zur Karte ↑</a>
+        </div>
+      </fieldset>
+      <div class="mission-result" id="result" role="status"></div>
+    </section>
+  </main>
+</body>
+</html>
